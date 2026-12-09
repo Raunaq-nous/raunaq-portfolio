@@ -1,7 +1,7 @@
 // How the AI builds are grouped. Builds sit in three tiers: platform builds (the stronger, connected
 // ones that make up one platform), AI builds (stand-alone tools) and fun builds. Within a tier, calm
-// mode groups by the segment of work or life a build serves; nerd mode groups by the tech stack or
-// skill stack it mostly exercises. Every room sits in exactly one bucket per mode.
+// mode groups by the segment of work or life a build serves; nerd mode groups by the type of AI
+// technology it mostly uses. Every room sits in exactly one bucket per mode.
 
 export type BuildTier = 'platform' | 'ai' | 'fun';
 
@@ -33,45 +33,46 @@ export const calmBuckets: (Bucket & { tier: BuildTier })[] = [
   { id: 'self', tier: 'fun', label: 'Personal productivity', blurb: 'Tasks, habits and focus, with the score kept.' },
 ];
 
-/** Nerd: tech stack or skill stack, across every tier. */
+/** Nerd: the type of AI technology a build mostly uses, across every tier. */
 export const nerdBuckets: Bucket[] = [
-  { id: 'agents', label: 'Multi-agent LLM systems', blurb: 'Planner, specialist and reviewer agents (LangChain, Anthropic API) with evals and cross-checks.' },
-  { id: 'rag', label: 'Retrieval and cited evidence', blurb: 'Vector search, source-linked answers and evidence trails.' },
-  { id: 'quant', label: 'Optimization, simulation and quant models', blurb: 'Monte Carlo, constraint solvers, schedule and cost engines in Python.' },
-  { id: 'viz3d', label: '3D, maps and visual interfaces', blurb: 'Three.js, D3 and MapLibre: models and maps you can walk through.' },
-  { id: 'fullstack', label: 'Full-stack TypeScript products', blurb: 'Next.js or React with Express, Postgres and Drizzle, shipped as real apps.' },
+  { id: 'llm-agents', label: 'LLM agents and orchestration', blurb: 'Planner, specialist and reviewer agents that read, research and draft, with code doing the arithmetic.' },
+  { id: 'rag', label: 'Retrieval and cited evidence', blurb: 'Retrieval-augmented generation over documents and records, every answer tied to its source page.' },
+  { id: 'probabilistic', label: 'Simulation and probabilistic forecasting', blurb: 'Monte Carlo, reference-class forecasting and statistical benchmarks that put ranges on a number.' },
+  { id: 'generative', label: 'Optimization and generative design', blurb: 'Constraint solvers and generators that enumerate schedules, layouts and 3D models and pick on evidence.' },
+  { id: 'vision', label: 'Computer vision and document AI', blurb: 'Reading images, scans and site imagery: OCR, extraction and recognising what was built.' },
+  { id: 'deterministic', label: 'Deterministic engines and traceable maths', blurb: 'Rule-based engines where every number shows its formula and inputs, no model in the loop.' },
 ];
 
 /** Tier and bucket ids per room, keyed by portfolio slug. */
 export const roomBuckets: Record<string, { tier: BuildTier; calm: string; nerd: string }> = {
   // platform builds
-  'opportunity-map': { tier: 'platform', calm: 'p-find', nerd: 'agents' },
-  'generative-concepts': { tier: 'platform', calm: 'p-find', nerd: 'quant' },
-  costline: { tier: 'platform', calm: 'p-find', nerd: 'quant' },
-  'generative-scheduler': { tier: 'platform', calm: 'p-plan', nerd: 'quant' },
-  'digital-twin': { tier: 'platform', calm: 'p-plan', nerd: 'viz3d' },
-  't-minus': { tier: 'platform', calm: 'p-plan', nerd: 'fullstack' },
-  'risk-analysis': { tier: 'platform', calm: 'p-test', nerd: 'quant' },
+  'opportunity-map': { tier: 'platform', calm: 'p-find', nerd: 'llm-agents' },
+  'generative-concepts': { tier: 'platform', calm: 'p-find', nerd: 'generative' },
+  costline: { tier: 'platform', calm: 'p-find', nerd: 'deterministic' },
+  'generative-scheduler': { tier: 'platform', calm: 'p-plan', nerd: 'generative' },
+  'digital-twin': { tier: 'platform', calm: 'p-plan', nerd: 'generative' },
+  't-minus': { tier: 'platform', calm: 'p-plan', nerd: 'generative' },
+  'risk-analysis': { tier: 'platform', calm: 'p-test', nerd: 'probabilistic' },
   precedent: { tier: 'platform', calm: 'p-test', nerd: 'rag' },
-  'outturn-forecast': { tier: 'platform', calm: 'p-test', nerd: 'quant' },
-  forensic: { tier: 'platform', calm: 'p-test', nerd: 'quant' },
+  'outturn-forecast': { tier: 'platform', calm: 'p-test', nerd: 'probabilistic' },
+  forensic: { tier: 'platform', calm: 'p-test', nerd: 'probabilistic' },
   hindsight: { tier: 'platform', calm: 'p-test', nerd: 'rag' },
-  pit: { tier: 'platform', calm: 'p-test', nerd: 'fullstack' },
-  cockpit: { tier: 'platform', calm: 'p-deliver', nerd: 'viz3d' },
-  pulse: { tier: 'platform', calm: 'p-deliver', nerd: 'agents' },
-  cartograph: { tier: 'platform', calm: 'p-deliver', nerd: 'agents' },
+  pit: { tier: 'platform', calm: 'p-test', nerd: 'rag' },
+  cockpit: { tier: 'platform', calm: 'p-deliver', nerd: 'vision' },
+  pulse: { tier: 'platform', calm: 'p-deliver', nerd: 'llm-agents' },
+  cartograph: { tier: 'platform', calm: 'p-deliver', nerd: 'llm-agents' },
   // AI builds
-  abacus: { tier: 'ai', calm: 'money', nerd: 'agents' },
-  groundwork: { tier: 'ai', calm: 'money', nerd: 'quant' },
-  yardstick: { tier: 'ai', calm: 'money', nerd: 'quant' },
-  watchtower: { tier: 'ai', calm: 'delivery', nerd: 'agents' },
-  blueprint: { tier: 'ai', calm: 'delivery', nerd: 'agents' },
+  abacus: { tier: 'ai', calm: 'money', nerd: 'llm-agents' },
+  groundwork: { tier: 'ai', calm: 'money', nerd: 'llm-agents' },
+  yardstick: { tier: 'ai', calm: 'money', nerd: 'probabilistic' },
+  watchtower: { tier: 'ai', calm: 'delivery', nerd: 'llm-agents' },
+  blueprint: { tier: 'ai', calm: 'delivery', nerd: 'llm-agents' },
   needle: { tier: 'ai', calm: 'research', nerd: 'rag' },
-  'first-draft': { tier: 'ai', calm: 'research', nerd: 'agents' },
-  'haus-nous': { tier: 'ai', calm: 'research', nerd: 'fullstack' },
-  'bhoomi-setu': { tier: 'ai', calm: 'land', nerd: 'viz3d' },
+  'first-draft': { tier: 'ai', calm: 'research', nerd: 'llm-agents' },
+  'haus-nous': { tier: 'ai', calm: 'research', nerd: 'llm-agents' },
+  'bhoomi-setu': { tier: 'ai', calm: 'land', nerd: 'vision' },
   // fun builds
-  hitman: { tier: 'fun', calm: 'sport', nerd: 'fullstack' },
-  maate: { tier: 'fun', calm: 'family', nerd: 'fullstack' },
-  'momentum-os': { tier: 'fun', calm: 'self', nerd: 'fullstack' },
+  hitman: { tier: 'fun', calm: 'sport', nerd: 'probabilistic' },
+  maate: { tier: 'fun', calm: 'family', nerd: 'vision' },
+  'momentum-os': { tier: 'fun', calm: 'self', nerd: 'deterministic' },
 };

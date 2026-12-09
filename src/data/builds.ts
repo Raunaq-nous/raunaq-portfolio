@@ -18,7 +18,7 @@ export interface Build {
 export const builds: Build[] = [
   {
     id: 'financial-modelling',
-    origin: 'bain',
+    origin: 'independent',
     name: 'Abacus',
     status: 'LIVE',
     type: 'TOOL',
@@ -43,7 +43,7 @@ The whole cycle runs in minutes. The same analysis used to take a weekend of man
   },
   {
     id: 'solar-cost',
-    origin: 'bain',
+    origin: 'independent',
     name: 'Groundwork',
     status: 'LIVE',
     type: 'TOOL',
@@ -66,12 +66,12 @@ The whole cycle runs in minutes. The same analysis used to take a weekend of man
   },
   {
     id: 'scheduling',
-    origin: 'bain',
-    name: 'Digital Twin in Action',
+    origin: 'independent',
+    name: 'Generative Digital Twin',
     status: 'LIVE',
     type: 'TOOL',
     tags: ['React', 'FastAPI', 'D3.js', 'Multi-objective optimization'],
-    calm: 'Hands you a workable schedule for a huge project and untangles the dependency mess that breaks normal planning tools. Fast enough to use during the kickoff.',
+    calm: 'The project in 4D, generated from the schedule and kept true from the first plan to the operating asset. It reads a construction schedule, recognises the kind of facility it describes and builds a 3D model you can play forward in time, with every element traced back to the activities that create it.',
     nerd: '`multi-objective scheduler`. Dependency resolution plus visual timelines. React, FastAPI, D3.js.',
     process: `Architecture:
 
@@ -87,11 +87,11 @@ THE SOLVE PROCESS:
 5. Generate risk-adjusted schedule with Monte Carlo simulation on task durations
 
 The D3.js layer is not decoration. It is the interface for project managers to override and adjust. Click a task, see its dependency chain. Drag to reschedule, watch cascading impacts in real time.`,
-    punchline: 'Turns a week of schedule analysis into something that runs while you are in the kickoff meeting.',
+    punchline: 'The project in 4D, generated from the schedule and the model, and kept true by site imagery from the first plan to the operating asset.',
   },
   {
     id: 'capital-allocation',
-    origin: 'bain',
+    origin: 'independent',
     name: 'Watchtower',
     status: 'LIVE',
     type: 'TOOL',
@@ -114,7 +114,7 @@ The D3.js layer is not decoration. It is the interface for project managers to o
   },
   {
     id: 'rag-engine',
-    origin: 'bain',
+    origin: 'independent',
     name: 'Needle',
     status: 'LIVE',
     type: 'TOOL',
@@ -139,7 +139,7 @@ Built for environments where "I think the contract says..." is not good enough. 
   },
   {
     id: 'workplan',
-    origin: 'bain',
+    origin: 'independent',
     name: 'Blueprint',
     status: 'LIVE',
     type: 'TOOL',
@@ -195,11 +195,11 @@ Built in TypeScript/Next.js with Tailwind CSS. The design principle: it should f
   {
     id: 'survey',
     origin: 'aranca',
-    name: 'Pulse',
+    name: 'Alignment Room',
     status: 'LIVE',
     type: 'PLATFORM',
     tags: ['Python', 'AI agents', 'Research automation'],
-    calm: 'The whole survey, minus the weeks. Give it a question and it designs the survey, gathers responses, and writes up what it found.',
+    calm: 'Owners, contractors, lenders, insurers and regulators each hold part of the truth, and problems surface only when they reach the report. Alignment Room puts every stakeholder on one live readiness check: it plans the pulse and readiness surveys from a plain goal, writes and validates the questions, and collates where the parties disagree while it is still cheap to fix.',
     nerd: '`survey pipeline`. End-to-end design, collection, automated insight reporting via agents. Python.',
     process: `End-to-end pipeline:
 
@@ -214,12 +214,12 @@ Built in TypeScript/Next.js with Tailwind CSS. The design principle: it should f
 5. EXPORT: Report in your format. Charts that are actually readable. Data tables that do not need reformatting.
 
 Compresses what used to be a 3-4 week survey cycle into hours.`,
-    punchline: 'Compresses a multi-week survey research cycle into something that runs in hours.',
+    punchline: 'Every stakeholder on one live readiness check, so problems surface while they are still cheap.',
     github: 'https://github.com/Raunaq-nous/Survey-Tool',
   },
   {
     id: 'solar-benchmark',
-    origin: 'bain',
+    origin: 'independent',
     name: 'Yardstick',
     status: 'LIVE',
     type: 'TOOL',
@@ -318,7 +318,7 @@ Compresses what used to be a 3-4 week survey cycle into hours.`,
   },
   {
     id: 'pit',
-    origin: 'bain',
+    origin: 'independent',
     name: 'Project Intelligence Toolkit',
     status: 'LIVE',
     type: 'PLATFORM',
@@ -331,11 +331,11 @@ Compresses what used to be a 3-4 week survey cycle into hours.`,
   {
     id: 'cartograph',
     origin: 'independent',
-    name: 'Cartograph',
+    name: 'Asset Potential',
     status: 'LIVE',
     type: 'PLATFORM',
     tags: ['Python', 'Multi-agent', 'Anthropic API', 'Deterministic value model', 'Evals'],
-    calm: 'Maps how work actually gets done inside a business, then prices what it would cost to do it differently. Every figure traces back to the evidence behind it, so whoever presents a page can say where the number came from and how much of it is evidenced versus assumed.',
+    calm: 'The gap between what an asset earns and what it could, in dollars a year. It maps how the work around the asset really gets done, designs a better way to run it, and prices the change with deterministic, evidence-cited arithmetic, so every figure traces back to its source.',
     nerd: '`evidence-backed transformation engine`. Specialist agents map current and future state across a process taxonomy, score each process on nine dimensions, and a reconciler nets overlapping savings at portfolio level instead of double counting them. Models estimate, code computes: the value arithmetic is deterministic Python. Every claim carries evidence IDs, confidence is computed rather than self-reported, and each run pins its models, prompts and inputs in a manifest. Golden-set evals gate every change. React run viewer.',
     process: `Design principles:
 
@@ -346,7 +346,7 @@ Compresses what used to be a 3-4 week survey cycle into hours.`,
 3. THE PORTFOLIO RECONCILES: Per-process results roll up to a portfolio view that adds up. Overlapping savings are netted, not double counted.
 
 4. RUNS ARE REPRODUCIBLE: Every run pins its models, prompts, schema version and inputs in a manifest, so any figure can be re-derived.`,
-    punchline: 'Where did this number come from? Cartograph always knows.',
+    punchline: 'The gap between what an asset earns and what it could, in dollars a year.',
   },
   {
     id: 'opportunity-map',
@@ -598,11 +598,11 @@ Compresses what used to be a 3-4 week survey cycle into hours.`,
   {
     id: 't-minus',
     origin: 'independent',
-    name: 'T-MINUS',
+    name: 'Stage Gate Assistant',
     status: 'MOCKUP',
     type: 'TOOL',
     tags: ['Next.js', 'React', 'TypeScript', 'Deterministic engines', 'Synthetic data'],
-    calm: 'Every few years a plant stops on purpose for about two weeks, and most of those stops run late or over. T-MINUS plans the stop backwards from the day the plant shuts: what goes in, what it costs, whether it fits the window, and whether the site is ready. It is a working mockup on invented data, built to show how the planning should feel.',
+    calm: 'Gates are passed on incomplete documents and opinion, so weak projects reach the final investment decision and strong ones wait. Stage Gate Assistant designs each gate, assembles the evidence it needs and makes the project gate-ready. Its first working form plans a plant turnaround backwards from the day the plant stops, with six gates that open only when the evidence is in.',
     nerd: '`turnaround planning mockup`. Next.js and React over deterministic engines in TypeScript: scope decisions, outage economics, a resource-constrained schedule check, readiness meters and stage gates. Every number comes from a selector or an engine, and the data is synthetic by rule.',
     process: `How it works:
 
@@ -615,7 +615,7 @@ Compresses what used to be a 3-4 week survey cycle into hours.`,
 4. SCHEDULE CHECK: The chosen scope is placed hour by hour against the crews that exist, to test whether it fits the window.
 
 5. READINESS AND STAGE GATES: Readiness meters per discipline, and six gates from strategy to close-out that open only when the evidence is in.`,
-    punchline: 'A turnaround planned backwards from the day the plant stops.',
+    punchline: 'Designs each stage gate, assembles the evidence it needs, and makes the project gate-ready.',
     github: 'https://github.com/Raunaq-nous/Rundown',
   },
   {
