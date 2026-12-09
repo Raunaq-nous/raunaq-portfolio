@@ -43,16 +43,16 @@ export interface Education {
 export const battles: Battle[] = [
   {
     id: 'bain',
-    highlights: [{ label: 'Sectors', value: 'Oil & gas, solar, nuclear, mining and infrastructure' }, { label: 'Stakeholders', value: 'C-suite and board-level decisions' }, { label: 'Built alongside', value: 'An AI toolkit for the analytical work: financial modeling, scheduling, document intelligence, portfolio monitoring, benchmarking' }],
+    highlights: [{ label: 'Sectors', value: 'Oil & gas, solar, nuclear, mining and infrastructure' }, { label: 'Stakeholders', value: 'C-suite and board-level decisions' }],
     company: 'Bain & Company',
     role: 'Project Leader',
     period: 'Jun 2025 – Present',
     location: 'Mumbai / Gurugram',
     status: 'CURRENT',
     section: 'NOW',
-    tags: ['strategy', 'energy', 'AI', 'consulting'],
+    tags: ['strategy', 'energy', 'consulting'],
     industries: ['Oil & Gas', 'Solar', 'Nuclear', 'Mining', 'Infrastructure'],
-    description: `Leading cross-functional teams on advisory engagements across energy, infrastructure, and mining, working directly with C-suites and boards on high-stakes investment decisions. Simultaneously building an AI toolkit that makes the analytical work faster and more rigorous.`,
+    description: `Leading cross-functional teams on advisory engagements across energy, infrastructure, and mining, working directly with C-suites and boards on high-stakes investment decisions.`,
     keyProjects: [
       { industry: 'Oil & Gas', description: 'Advisory work for an oil and gas business in South America, at C-suite and board level.', problem: 'Investment decisions', geos: ['south-america'] },
       { industry: 'Nuclear', description: 'Advisory work on nuclear energy in the United Kingdom.', problem: 'Capital projects', geos: ['uk'] },
@@ -60,14 +60,7 @@ export const battles: Battle[] = [
       { industry: 'Solar & Renewables', description: 'Advisory work on solar and renewable energy in the United States.', problem: 'Investment decisions', geos: ['usa'] },
     ],
     problemStatements: ['Investment decision modeling', 'Portfolio performance tracking', 'Schedule and cost overrun prevention'],
-    frameworks: ['Financial modeling', 'Multi-agent AI', 'Decision analysis', 'Performance benchmarking'],
-    tools: [
-      { label: 'Financial Modeling Engine', url: 'https://github.com/Raunaq-nous/FInancial-Modelling' },
-      { label: 'Scheduling Platform', url: 'https://github.com/Raunaq-nous/Solar-Cost-Modelling' },
-      { label: 'Document Intelligence (RAG)', url: 'https://github.com/Raunaq-nous/Universal-RAG' },
-      { label: 'Portfolio Tracker', url: 'https://github.com/Raunaq-nous/Capital-Projects-Watcher' },
-      { label: 'Project Benchmarking', url: 'https://github.com/Raunaq-nous/Solar-Project-Benchmarking' },
-    ],
+    frameworks: ['Financial modeling', 'Decision analysis', 'Performance benchmarking'],
   },
   {
     id: 'aranca',
