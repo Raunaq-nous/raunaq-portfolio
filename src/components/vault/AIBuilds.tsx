@@ -85,10 +85,10 @@ export default function AIBuilds() {
   return (
     <section id="builds" className="force-dark crt relative overflow-hidden pt-24 lg:pt-28" aria-labelledby="builds-title">
       <div className="wrap grid gap-6 lg:grid-cols-12">
-        <SectionLabel n="01" calm="AI builds" path="builds" cmd="ls ./vault" className="lg:col-span-3" />
+        <SectionLabel n="01" calm="Product builds" path="builds" cmd="ls ./vault" className="lg:col-span-3" />
         <div className="lg:col-span-9">
           <h2 id="builds-title" className="headline text-[clamp(44px,6vw,96px)]">
-            AI builds
+            Product builds
           </h2>
           <p className="mt-5 max-w-xl text-[16px] leading-snug text-grey-1">
             {vaultBuilds.length} rooms, one per build. Walk in and the interface on the back wall lifts from 2D into 3D. The codebase runs along the left wall, layer by layer with the AI features, and the videos hang on the right: walkthrough, product launch, demo.

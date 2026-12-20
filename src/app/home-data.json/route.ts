@@ -5,6 +5,7 @@ import { brainLinks, brainNodes, brainRegions } from '@/data/brain';
 import { battles } from '@/data/battles';
 import { buildVideos, mediaFor, memories } from '@/data/assets';
 import { projects } from '@/data/projects';
+import { BLUEPRINT_OF, renderBlueprint } from '@/lib/blueprints';
 import { places } from '@/data/geo';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,6 +53,12 @@ export function GET() {
       .map((a) => ({ src: strip(a!.src), alt: a!.alt })),
     videos: buildVideos[p.slug] ?? {},
     tour: readTour(p.slug),
+    blueprint: BLUEPRINT_OF[p.slug]
+      ? (() => {
+          const r = renderBlueprint(BLUEPRINT_OF[p.slug]);
+          return { preamble: r.preambleHtml, sections: r.sections };
+        })()
+      : null,
   }));
   const brain = {
     regions: brainRegions,

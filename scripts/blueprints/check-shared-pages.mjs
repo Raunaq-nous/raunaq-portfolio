@@ -6,7 +6,7 @@ const OUT = process.argv[2] || 'out';
 const decode = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d))).replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 const mdText = (s) => norm(s.replace(/<!--[\s\S]*?-->/g, '').replace(/\\([*_|#\\])/g, (_, c) => `\u0000${c.charCodeAt(0)}\u0000`).replace(/!?\[([^\]]*)\]\((?:[^()\s]|\((?:[^()\s])*\))*\)/g, '$1').replace(/\*\*|__/g, '').replace(/(^|[^\w*])\*([^*\s][^*]*?)\*(?=[^\w*]|$)/g, '$1$2').replace(/`/g, '').replace(/\{#[\w-]+\}/g, '').replace(/^#+ /, '').replace(/^\s*(?:[-*]|\d+\.) /, '').replace(/\u0000(\d+)\u0000/g, (_, n) => String.fromCharCode(Number(n))));
-const pages = { _index: 'blueprints', _across: 'blueprints/across', _bibliography: 'blueprints/bibliography' };
+const pages = { _index: 'work', _across: 'work', _bibliography: 'work' };
 let bad = 0;
 for (const [file, route] of Object.entries(pages)) {
   const md = fs.readFileSync(`content/blueprints/${file}.md`, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');

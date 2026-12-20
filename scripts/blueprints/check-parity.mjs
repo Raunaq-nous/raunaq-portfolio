@@ -8,6 +8,8 @@ import fs from 'node:fs';
 const OUT = process.argv[2] || 'out';
 const PACK = process.argv[3] || '.blueprints-pack/BLUEPRINTS_BUILD_PACK.md';
 const STORE = '.blueprints-pack/internal';
+// each blueprint lives on its build's page
+const BUILD_OF = { learning: 'hyper-personalized-learning', career: 'career-os', prediction: 'hitman', records: 'bhoomi-setu', portfolio: 'portfolio-dashboard', workplan: 't-minus', approvals: 'approval-workflow-agents', value: 'cartograph', opportunity: 'opportunity-finder', simulator: 'future-probability-simulator', readiness: 'readiness-checker', twin: 'generative-scheduler', benchmark: 'benchmark-library', cost: 'costline' };
 
 const decode = (s) =>
   s
@@ -47,8 +49,8 @@ const withheldIds = fs.existsSync(`${STORE}/manifest.json`) ? JSON.parse(fs.read
 let failures = 0;
 const rows = [];
 for (const ch of chapters) {
-  const html = fs.readFileSync(`${OUT}/blueprints/${ch.slug}/index.html`, 'utf8');
-  const art = html.match(/<article data-blueprint-slug="[\w-]+">([\s\S]*?)<\/article>/)[1];
+  const html = fs.readFileSync(`${OUT}/work/${BUILD_OF[ch.slug]}/index.html`, 'utf8');
+  const art = html.match(/<article[^>]*data-blueprint-slug="[\w-]+"[^>]*>([\s\S]*?)<\/article>/)[1];
   const formulas = [...art.matchAll(/<pre class="bp-formula"[^>]*><code>([\s\S]*?)<\/code><\/pre>/g)].map((m) => norm(decode(m[1])));
   const visible = norm(decode(art.replace(/<div class="bp-gap-role"[\s\S]*?<\/div>/g, ' ').replace(/<\/?(?:a|em|strong|code|span|sup|sub|b|i)(?:\s[^>]*)?>/g, '').replace(/<[^>]+>/g, ' ')));
   const isPublic = visible.includes('Security specifics withheld pending review.');
