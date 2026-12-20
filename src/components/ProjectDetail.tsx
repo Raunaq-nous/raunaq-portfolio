@@ -22,8 +22,8 @@ function Section({ n, title, children }: { n: string; title: string; children: R
   );
 }
 
-// Builds that have a written blueprint (content/blueprints).
-const BLUEPRINT: Record<string, string> = { 'bhoomi-setu': 'records', hitman: 'prediction', cartograph: 'value', 'generative-scheduler': 'twin', costline: 'cost', 't-minus': 'workplan', 'career-os': 'career' };
+// Builds whose blueprint is shown further down their page (content/blueprints).
+const HAS_BLUEPRINT = new Set(['hyper-personalized-learning', 'career-os', 'hitman', 'bhoomi-setu', 'portfolio-dashboard', 't-minus', 'approval-workflow-agents', 'cartograph', 'opportunity-finder', 'future-probability-simulator', 'readiness-checker', 'generative-scheduler', 'benchmark-library', 'costline']);
 
 export default function ProjectDetail({ slug }: { slug: string }) {
   const project = getProject(slug)!;
@@ -84,10 +84,10 @@ export default function ProjectDetail({ slug }: { slug: string }) {
                   Live demo <span aria-hidden>↗</span>
                 </a>
               )}
-              {BLUEPRINT[project.slug] && (
-                <Link href={`/blueprints/${BLUEPRINT[project.slug]}/`} className="label link-quiet text-paper">
-                  Blueprint <span aria-hidden>→</span>
-                </Link>
+              {HAS_BLUEPRINT.has(project.slug) && (
+                <a href="#blueprint" className="label link-quiet text-paper">
+                  Blueprint <span aria-hidden>↓</span>
+                </a>
               )}
               {project.github && (
                 <a href={project.github} target="_blank" rel="noopener noreferrer" className="label link-quiet text-paper">

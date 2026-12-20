@@ -14,7 +14,7 @@ export interface Bucket {
 
 export const tiers: { id: BuildTier; label: string; blurb: string }[] = [
   { id: 'platform', label: 'Platform builds', blurb: 'The connected tools that cover a capital project from first signal to operating asset.' },
-  { id: 'ai', label: 'AI builds', blurb: 'Stand-alone tools built because a problem at work needed one.' },
+  { id: 'ai', label: 'Applied builds', blurb: 'Stand-alone tools built because a problem at work needed one.' },
   { id: 'fun', label: 'Fun builds', blurb: 'Built for the joy of it: cricket, routines, family.' },
 ];
 
@@ -71,6 +71,14 @@ export const roomBuckets: Record<string, { tier: BuildTier; calm: string; nerd: 
   'first-draft': { tier: 'ai', calm: 'research', nerd: 'llm-agents' },
   'haus-nous': { tier: 'ai', calm: 'research', nerd: 'llm-agents' },
   'bhoomi-setu': { tier: 'ai', calm: 'land', nerd: 'vision' },
+  'hyper-personalized-learning': { tier: 'ai', calm: 'research', nerd: 'llm-agents' },
+  'portfolio-dashboard': { tier: 'platform', calm: 'p-deliver', nerd: 'deterministic' },
+  'approval-workflow-agents': { tier: 'platform', calm: 'p-deliver', nerd: 'llm-agents' },
+  'opportunity-finder': { tier: 'platform', calm: 'p-find', nerd: 'rag' },
+  'future-probability-simulator': { tier: 'platform', calm: 'p-test', nerd: 'probabilistic' },
+  'readiness-checker': { tier: 'platform', calm: 'p-test', nerd: 'rag' },
+  'benchmark-library': { tier: 'platform', calm: 'p-test', nerd: 'probabilistic' },
+  'career-os': { tier: 'ai', calm: 'research', nerd: 'llm-agents' },
   // fun builds
   hitman: { tier: 'fun', calm: 'sport', nerd: 'probabilistic' },
   maate: { tier: 'fun', calm: 'family', nerd: 'vision' },

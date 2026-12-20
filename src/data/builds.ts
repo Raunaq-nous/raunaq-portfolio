@@ -1,7 +1,7 @@
 export interface Build {
   id: string;
   name: string;
-  status: 'LIVE' | 'SPECIFIED' | 'MOCKUP';
+  status: 'LIVE' | 'SPECIFIED' | 'MOCKUP' | 'BUILT';
   type: 'TOOL' | 'PLATFORM';
   tags: string[];
   calm: string;
@@ -647,5 +647,82 @@ Compresses what used to be a 3-4 week survey cycle into hours.`,
 
 9. READINESS AND SAFETY: Readiness thresholds and safety performance in the same view`,
     punchline: 'Every project on one screen, with drift flagged before the monthly report.',
+  },
+  {
+    id: 'hyper-personalized-learning',
+    origin: 'independent',
+    name: 'Hyper-Personalized Learning',
+    status: 'BUILT',
+    type: 'TOOL',
+    tags: ['Python', 'Static HTML', 'Web Speech API', 'Spaced repetition'],
+    calm: 'Generic courses don\'t stick, go stale, and can\'t show their evidence. A learning book written for one person, from their own world, that shows the evidence beside every claim and schedules review of what they are about to forget.',
+    nerd: '`forgetting curve`. Python build pipeline → one self-contained HTML file; browser speech synthesis. L1–L2 for one reader; learning outcomes not yet measured.',
+    punchline: 'A learning book written for one person, from their own world, that shows the evidence beside every claim and schedules review of what they are about to forget.',
+  },
+  {
+    id: 'portfolio-dashboard',
+    origin: 'independent',
+    name: 'Portfolio Dashboard',
+    status: 'BUILT',
+    type: 'TOOL',
+    tags: ['React', 'Serverless', 'Earned value', 'Reconciliation tests'],
+    calm: '"Watermelon reporting": green outside, red inside. Shows which projects in a portfolio are slipping, why, and who owns the fix, with every number computed from records and never typed in.',
+    nerd: '`earned value management (comparing work done with plan and spend); sum-then-divide aggregation`. React web app on serverless (code run per request by the host, with no server to manage) hosting; reconciliation suite; health-check route. L1 (illustrative anonymised data).',
+    punchline: 'Shows which projects in a portfolio are slipping, why, and who owns the fix, with every number computed from records and never typed in.',
+  },
+  {
+    id: 'approval-workflow-agents',
+    origin: 'independent',
+    name: 'Approval Workflow Agents',
+    status: 'BUILT',
+    type: 'TOOL',
+    tags: ['Agents', 'Rules engine', 'Queueing', 'Human in the loop'],
+    calm: 'Approvals are slow because of preparation work and queues, not the decision itself. Agents prepare each deliverable in a multi-stage approval process, rules escalate only by exception, and a named person decides at every gate, with a calculation trace behind every number.',
+    nerd: '`little\'s law`. One engine framework, cloned by code parsing; single-file pages for demos. L1; a five-day proof on real data is the next step.',
+    punchline: 'Agents prepare each deliverable in a multi-stage approval process, rules escalate only by exception, and a named person decides at every gate, with a calculation trace behind every number.',
+  },
+  {
+    id: 'opportunity-finder',
+    origin: 'independent',
+    name: 'Opportunity Finder',
+    status: 'BUILT',
+    type: 'TOOL',
+    tags: ['Monorepo', 'PostgreSQL', 'Record linkage', 'Evidence capture'],
+    calm: 'Research for outreach must be verified, current and governed. Verifies each fact with two independent sources and a highlighted screenshot, keeps a human decision with its reason, then drafts outreach in an approved format through the approved AI route only.',
+    nerd: '`record linkage (fellegi–sunter)`. A 47,000-line monorepo (one repository holding all services) with a 46-table database; enterprise sign-on; an artifact version. L2 path; pilot capped at 50 users with zero scanner findings.',
+    punchline: 'Verifies each fact with two independent sources and a highlighted screenshot, keeps a human decision with its reason, then drafts outreach in an approved format through the approved AI route only.',
+  },
+  {
+    id: 'future-probability-simulator',
+    origin: 'independent',
+    name: 'Future Probability Simulator',
+    status: 'BUILT',
+    type: 'TOOL',
+    tags: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'Monte Carlo'],
+    calm: 'Single-point dates ignore uncertainty, parallel paths and risks. Turns a plan and its list of risks into the odds of every finish date and budget, after first checking that the plan is fit to forecast, so decisions use a P50 and a P90 (percentiles: a P90 date has a 90% chance of being met) instead of one hopeful date.',
+    nerd: '`critical path method`. Python (FastAPI) and React; managed PostgreSQL with token login; private networking. Deployed with L2 gates still open; client data blocked until four gaps close.',
+    punchline: 'Turns a plan and its list of risks into the odds of every finish date and budget, after first checking that the plan is fit to forecast, so decisions use a P50 and a P90 (percentiles: a P90 date has a 90% chance of being met) instead of one hopeful date.',
+  },
+  {
+    id: 'readiness-checker',
+    origin: 'independent',
+    name: 'Readiness Checker',
+    status: 'BUILT',
+    type: 'TOOL',
+    tags: ['Python', 'Local-first', 'Keyword retrieval', 'Rule scoring'],
+    calm: 'Readiness reviews need consistent reading of thousands of pages, with traceable evidence. Reads a project\'s document set and scores how ready it is against a published standard, with a verified quote, file and page behind every rating, and keeps working when AI is switched off.',
+    nerd: '`bm25 and hybrid retrieval`. Python, local-first; keyword retrieval; tiered models through a gateway (a single controlled route for all model calls); 158 traced rules. Speed and traceability proven; expert agreement not yet.',
+    punchline: 'Reads a project\'s document set and scores how ready it is against a published standard, with a verified quote, file and page behind every rating, and keeps working when AI is switched off.',
+  },
+  {
+    id: 'benchmark-library',
+    origin: 'independent',
+    name: 'Benchmark Library',
+    status: 'BUILT',
+    type: 'TOOL',
+    tags: ['TypeScript', 'Express', 'PostgreSQL', 'Reference class forecasting'],
+    calm: 'Plans are made from the inside view, and historical data is scattered, inconsistent and unevenly licensed. An outside view on any plan: a licence-aware library of completed efforts that shows how comparable work actually turned out, and refuses to answer when the evidence is too thin.',
+    nerd: '`reference class forecasting`. TypeScript and Express services over a shared PostgreSQL database with ORM migrations; 32 engines. Method reproduced independently; no outcome record yet.',
+    punchline: 'An outside view on any plan: a licence-aware library of completed efforts that shows how comparable work actually turned out, and refuses to answer when the evidence is too thin.',
   },
 ];

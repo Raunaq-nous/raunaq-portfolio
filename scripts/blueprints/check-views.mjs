@@ -11,6 +11,7 @@ try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(
 const { default: AxeBuilder } = await import('@axe-core/playwright');
 
 const BASE = process.argv[2] || 'http://localhost:8765/raunaq-portfolio';
+const BUILD_OF = { learning: 'hyper-personalized-learning', career: 'career-os', prediction: 'hitman', records: 'bhoomi-setu', portfolio: 'portfolio-dashboard', workplan: 't-minus', approvals: 'approval-workflow-agents', value: 'cartograph', opportunity: 'opportunity-finder', simulator: 'future-probability-simulator', readiness: 'readiness-checker', twin: 'generative-scheduler', benchmark: 'benchmark-library', cost: 'costline' };
 const SLUGS = fs.readdirSync('content/blueprints').filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => f.replace('.md', ''));
 // A5: which sections each view shows ("Open gaps and fixes", the research tables and "Problems and learnings" show in all)
 const A5 = {
@@ -40,7 +41,7 @@ const browser = await chromium.launch();
 {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   for (const slug of SLUGS) {
-    await page.goto(`${BASE}/blueprints/${slug}/`);
+    await page.goto(`${BASE}/work/${BUILD_OF[slug]}/`);
     await page.waitForSelector('[data-blueprint][data-active-view]');
     const all = await page.$$eval('.bp-sec[data-section]', (els) => els.map((e) => e.getAttribute('data-section')));
     for (const view of ['full', ...ROLES]) {
@@ -65,12 +66,12 @@ const browser = await chromium.launch();
     }
   }
   // ?view= deep link
-  await page.goto(`${BASE}/blueprints/records/?view=ai`);
+  await page.goto(`${BASE}/work/bhoomi-setu/?view=ai`);
   await page.waitForSelector('[data-active-view="ai"]');
   const sel = await page.getAttribute('#bp-view-ai', 'aria-selected');
   sel === 'true' ? pass('?view=ai selects AI engineer') : fail('?view=ai did not select AI engineer');
   // keyboard: arrows move and select, focus follows, aria-selected stays in sync
-  await page.goto(`${BASE}/blueprints/records/`);
+  await page.goto(`${BASE}/work/bhoomi-setu/`);
   await page.waitForSelector('[data-active-view="full"]');
   await page.focus('#bp-view-full');
   await page.keyboard.press('ArrowRight');
@@ -92,7 +93,7 @@ const browser = await chromium.launch();
   st = await page.evaluate(() => document.querySelector('[data-blueprint]')?.dataset.activeView);
   st === 'ai' ? pass('keyboard: Space selects the focused view') : fail('keyboard Space ' + st);
   // print: everything visible even with a role view selected
-  await page.goto(`${BASE}/blueprints/simulator/?view=deployment`);
+  await page.goto(`${BASE}/work/future-probability-simulator/?view=deployment`);
   await page.waitForSelector('[data-active-view="deployment"]');
   await page.emulateMedia({ media: 'print' });
   const pAll = await page.$$eval('.bp-sec[data-section]', (els) => els.length);
@@ -106,7 +107,7 @@ const browser = await chromium.launch();
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   for (const slug of SLUGS) {
-    await page.goto(`${BASE}/blueprints/${slug}/?view=product`);
+    await page.goto(`${BASE}/work/${BUILD_OF[slug]}/?view=product`);
     const all = await page.$$eval('.bp-sec[data-section]', (els) => els.length);
     const shown = (await visibleSections(page)).length;
     const gaps = await page.$eval('.bp-gaps-full', (e) => getComputedStyle(e).display !== 'none');
@@ -115,7 +116,7 @@ const browser = await chromium.launch();
   await ctx.close();
 }
 // ---------- accessibility (light = calm, dark = nerd) and 375 px
-const PAGES = ['blueprints/', 'blueprints/across/', 'blueprints/bibliography/', ...SLUGS.map((s) => `blueprints/${s}/`)];
+const PAGES = ['work/', ...SLUGS.map((s) => `work/${BUILD_OF[s]}/`)];
 for (const mode of ['calm', 'nerd']) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await ctx.addInitScript((m) => { try { localStorage.setItem('site-mode', m); } catch (e) {} }, mode);
@@ -123,7 +124,7 @@ for (const mode of ['calm', 'nerd']) {
   for (const p of PAGES) {
     await page.goto(`${BASE}/${p}`);
     await page.waitForSelector('main');
-    const r = await new AxeBuilder({ page }).include('main').analyze();
+    const r = await new AxeBuilder({ page }).include(p === 'work/' ? '.bp-prose' : '#blueprint').analyze();
     const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     bad.length === 0 ? pass(`axe ${mode} ${p}: 0 serious or critical`) : fail(`axe ${mode} ${p}: ${bad.map((v) => `${v.id} (${v.nodes.length})`).join(', ')}`);
   }

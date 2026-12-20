@@ -181,7 +181,7 @@ the 3D atlas at `/atlas/`) still comes from Next.
 
 ## Blueprints
 
-Fourteen tool blueprints live in `content/blueprints/` as Markdown (one file per tool, plus `_index.md`, `_across.md` and `_bibliography.md`). Next.js renders them at build time (`src/lib/blueprints.ts`) into `/blueprints/`, `/blueprints/<slug>/`, `/blueprints/across/` and `/blueprints/bibliography/`.
+Fourteen build blueprints live in `content/blueprints/` as Markdown (one file per build, plus `_index.md`, `_across.md` and `_bibliography.md`). Each blueprint is shown inside its build: in the build's room on the home page (Blueprint tab) and at the end of its project page (`/work/<build>/#blueprint`), readable in five role views. The shared method, "Across all fourteen" and the sources sit on the work page (`/work/#top`, `#across`, `#sources`). Old `/blueprints/` links forward there.
 
 - `npm run build` builds the public site. Passages marked internal show "Security specifics withheld pending review."
 - `BLUEPRINTS_INTERNAL=1 npm run build` builds the internal edition. It reads the withheld passages from the git-ignored `.blueprints-pack/internal/` folder, which only exists on the owner's machine.

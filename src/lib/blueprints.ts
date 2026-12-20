@@ -108,12 +108,33 @@ export function resolveVisibility(md: string): { md: string; withheld: number } 
   return { md, withheld };
 }
 
+/** Blueprint slug -> the build (portfolio project slug) it belongs to. */
+export const BUILD_OF: Record<string, string> = {
+  learning: 'hyper-personalized-learning',
+  career: 'career-os',
+  prediction: 'hitman',
+  records: 'bhoomi-setu',
+  portfolio: 'portfolio-dashboard',
+  workplan: 't-minus',
+  approvals: 'approval-workflow-agents',
+  value: 'cartograph',
+  opportunity: 'opportunity-finder',
+  simulator: 'future-probability-simulator',
+  readiness: 'readiness-checker',
+  twin: 'generative-scheduler',
+  benchmark: 'benchmark-library',
+  cost: 'costline',
+};
+export const BLUEPRINT_OF: Record<string, string> = Object.fromEntries(Object.entries(BUILD_OF).map(([b, p]) => [p, b]));
+const SHARED_IDS = ['top', 'headlines', 'method', 'across'];
+
+// Links inside the content: a blueprint anchor goes to that build's page; the shared anchors go to the
+// work page, which carries the shared method, "Across all fourteen" and the sources.
 function href(h: string, slugs: Set<string>, page: string) {
   if (h.startsWith('#')) {
     const id = h.slice(1);
-    if (slugs.has(id)) return `${BASE}/blueprints/${id}/`;
-    if (['top', 'headlines', 'method'].includes(id) && page !== 'index') return `${BASE}/blueprints/#${id}`;
-    if (id === 'across' && page !== 'across') return `${BASE}/blueprints/across/`;
+    if (slugs.has(id) && BUILD_OF[id]) return `${BASE}/work/${BUILD_OF[id]}/#blueprint`;
+    if (SHARED_IDS.includes(id) && !['index', 'across', 'bibliography'].includes(page)) return `${BASE}/work/#${id}`;
   }
   return h;
 }
@@ -197,7 +218,7 @@ export function renderBlueprint(slug: string) {
   const { fm, body } = readFile(slug);
   const meta = parseFrontMatter(fm) as unknown as BlueprintMeta;
   const { md, withheld } = resolveVisibility(body);
-  const marked = makeMarked(slug, -1);
+  const marked = makeMarked(slug, 0);
   const { preamble, sections } = splitSections(md);
   const out: RenderedSection[] = sections.map((s) => {
     const tag = s.views || '';
@@ -223,7 +244,7 @@ export function renderBlueprint(slug: string) {
 export function renderPage(name: '_index' | '_across' | '_bibliography') {
   const { fm, body } = readFile(name);
   const meta = parseFrontMatter(fm) as { slug: string; title: string };
-  const marked = makeMarked(meta.slug, name === '_across' ? -1 : 0);
+  const marked = makeMarked(meta.slug, name === '_across' ? 0 : 1);
   let src = body;
   if (name === '_bibliography') src = linkUsedIn(src);
   return { meta, html: marked.parse(src) as string };
