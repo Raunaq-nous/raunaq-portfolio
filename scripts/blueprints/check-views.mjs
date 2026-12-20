@@ -11,7 +11,7 @@ try { ({ chromium } = require('playwright')); } catch { ({ chromium } = require(
 const { default: AxeBuilder } = await import('@axe-core/playwright');
 
 const BASE = process.argv[2] || 'http://localhost:8765/raunaq-portfolio';
-const BUILD_OF = { learning: 'hyper-personalized-learning', career: 'career-os', prediction: 'hitman', records: 'bhoomi-setu', portfolio: 'portfolio-dashboard', workplan: 't-minus', approvals: 'approval-workflow-agents', value: 'cartograph', opportunity: 'opportunity-finder', simulator: 'future-probability-simulator', readiness: 'readiness-checker', twin: 'generative-scheduler', benchmark: 'benchmark-library', cost: 'costline' };
+const BUILD_OF = { learning: 'hyper-personalized-learning', career: 'career-os', prediction: 'hitman', records: 'bhoomi-setu', portfolio: 'portfolio-dashboard', workplan: 't-minus', approvals: 'approval-workflow-agents', value: 'cartograph', opportunity: 'opportunity-map', simulator: 'risk-analysis', readiness: 'readiness-checker', twin: 'generative-scheduler', benchmark: 'precedent', cost: 'costline' };
 const SLUGS = fs.readdirSync('content/blueprints').filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => f.replace('.md', ''));
 // A5: which sections each view shows ("Open gaps and fixes", the research tables and "Problems and learnings" show in all)
 const A5 = {
@@ -93,7 +93,7 @@ const browser = await chromium.launch();
   st = await page.evaluate(() => document.querySelector('[data-blueprint]')?.dataset.activeView);
   st === 'ai' ? pass('keyboard: Space selects the focused view') : fail('keyboard Space ' + st);
   // print: everything visible even with a role view selected
-  await page.goto(`${BASE}/work/future-probability-simulator/?view=deployment`);
+  await page.goto(`${BASE}/work/risk-analysis/?view=deployment`);
   await page.waitForSelector('[data-active-view="deployment"]');
   await page.emulateMedia({ media: 'print' });
   const pAll = await page.$$eval('.bp-sec[data-section]', (els) => els.length);
