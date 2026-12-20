@@ -1,5 +1,6 @@
-import Redirect from '@/components/Redirect';
+import MovedRedirect from '@/components/blueprints/MovedRedirect';
 
-export default function Page() {
-  return <Redirect to="/work/digital-twin/" label="Go to Generative Digital Twin" />;
+// Old address for the Generative Digital Twin.
+export default function Moved() {
+  return <MovedRedirect to="/#build/digital-twin" label="Go to Generative Digital Twin" />;
 }

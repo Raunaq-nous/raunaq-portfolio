@@ -6,7 +6,7 @@ import { asset } from '@/lib/asset';
 import { MemoryLayer } from '../atlas/MemoryLayer';
 
 /*
- * The AI builds vault, built like the Memory Palace and lit like the tesseract in Interstellar.
+ * The product builds vault, built like the Memory Palace and lit like the tesseract in Interstellar.
  * Every build has its own deep room: warm shelf strata run along its walls, floor and ceiling,
  * with shafts of light and dust in the air. Inside:
  *   back wall   the interface capture, lifted from 2D into 3D the palace way

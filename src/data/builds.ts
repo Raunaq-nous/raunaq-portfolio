@@ -256,7 +256,7 @@ Compresses what used to be a 3-4 week survey cycle into hours.`,
   {
     id: 'hitman',
     origin: 'independent',
-    name: 'Hitman',
+    name: 'Prediction Scorer',
     status: 'LIVE',
     type: 'PLATFORM',
     tags: ['proprietary algorithm', 'prediction', 'analytics', 'cricket'],
@@ -598,11 +598,11 @@ Compresses what used to be a 3-4 week survey cycle into hours.`,
   {
     id: 't-minus',
     origin: 'independent',
-    name: 'Stage Gate Assistant',
+    name: 'Work Plan Optimizer',
     status: 'MOCKUP',
     type: 'TOOL',
     tags: ['Next.js', 'React', 'TypeScript', 'Deterministic engines', 'Synthetic data'],
-    calm: 'Gates are passed on incomplete documents and opinion, so weak projects reach the final investment decision and strong ones wait. Stage Gate Assistant designs each gate, assembles the evidence it needs and makes the project gate-ready. Its first working form plans a plant turnaround backwards from the day the plant stops, with six gates that open only when the evidence is in.',
+    calm: 'Gates are passed on incomplete documents and opinion, so weak projects reach the final investment decision and strong ones wait. Work Plan Optimizer designs each gate, assembles the evidence it needs and makes the project gate-ready. Its first working form plans a plant turnaround backwards from the day the plant stops, with six gates that open only when the evidence is in.',
     nerd: '`turnaround planning mockup`. Next.js and React over deterministic engines in TypeScript: scope decisions, outage economics, a resource-constrained schedule check, readiness meters and stage gates. Every number comes from a selector or an engine, and the data is synthetic by rule.',
     process: `How it works:
 

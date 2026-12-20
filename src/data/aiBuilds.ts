@@ -1,4 +1,4 @@
-// The AI builds vault: every build except Career Simulation (which lives with the curiosities), split
+// The product builds vault: every build except Career Simulation (which lives with the curiosities), split
 // into two wings. Work builds came out of consulting problems or professional ones; fun builds
 // are the ones made for the joy of it.
 import { projects, type Project } from './projects';
@@ -36,6 +36,6 @@ export const vaultBuilds: VaultBuild[] = ORDER.map((slug) => projects.find((p) =
   });
 
 export const wings: { id: Wing; label: string; blurb: string }[] = [
-  { id: 'work', label: 'AI builds', blurb: 'Built because a problem at work needed a tool that did not exist.' },
+  { id: 'work', label: 'Product builds', blurb: 'Built because a problem at work needed a tool that did not exist.' },
   { id: 'fun', label: 'Fun builds', blurb: 'Built for the joy of it: cricket, routines, family.' },
 ];
