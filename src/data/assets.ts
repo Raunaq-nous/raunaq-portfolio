@@ -179,7 +179,7 @@ export const memories: Memory[] = [
 ];
 
 // ---------------------------------------------------------------- build videos
-// Three video screens hang on the left wall of every room in the AI builds vault. Add a file under
+// Three video screens hang on the left wall of every room in the product builds vault. Add a file under
 // public/media/projects/<slug>/ and list it here; empty slots show as placeholders.
 export type BuildVideoKind = 'walkthrough' | 'launch' | 'demo';
 

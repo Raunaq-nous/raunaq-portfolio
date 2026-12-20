@@ -176,7 +176,7 @@ export default function CuriosityPlate({ motif, code, title, className = '' }: {
         canvas.height = Math.round(H * dpr);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // The AI builds palette: warm black, light blue points, gold highlights.
+      // The product builds palette: warm black, light blue points, gold highlights.
       const blue = '158 199 235';
       const gold = '242 201 138';
       ctx.fillStyle = '#0b0806';

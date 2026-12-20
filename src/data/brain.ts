@@ -52,7 +52,7 @@ export const brainRegions: BrainRegion[] = [
   { id: 'industries', label: 'Industries', side: 'left', letter: 'I' },
   { id: 'methods', label: 'Methods and problems', side: 'left', letter: 'M' },
   { id: 'stack', label: 'Stack', side: 'left', letter: 'S' },
-  { id: 'builds', label: 'AI builds', side: 'left', letter: 'B' },
+  { id: 'builds', label: 'Product builds', side: 'left', letter: 'B' },
   ...modelFamilies
     .filter((f) => f.side === 'left')
     .map((f, i) => ({ id: f.id, label: f.label, side: 'left' as const, letter: ['T', 'Y', 'Q', 'E', 'W'][i] })),

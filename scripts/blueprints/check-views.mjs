@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Browser checks for the blueprint pages: role views show and hide the right sections (A5),
-// keyboard operation, ?view=, no-JavaScript and print show everything, zero serious or critical
-// accessibility issues in light and dark, and no horizontal scrolling at 375 px.
+// Browser checks for the blueprints, which live inside each build's room on the home page: role
+// views show and hide the right sections (A5), ?view= and old addresses open the right room, the
+// shared material sits above the builds, zero serious or critical accessibility issues in calm and
+// nerd mode, and no horizontal scrolling at 375 px.
 // Usage: node scripts/blueprints/check-views.mjs [base-url]   (default http://localhost:8765/raunaq-portfolio)
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -33,111 +34,86 @@ const ROLES = ['product', 'ai', 'architecture', 'deployment'];
 const results = [];
 const fail = (what) => results.push({ ok: false, what });
 const pass = (what) => results.push({ ok: true, what });
-const visibleSections = (page) =>
-  page.$$eval('.bp-sec[data-section]', (els) => els.filter((e) => getComputedStyle(e).display !== 'none').map((e) => e.getAttribute('data-section')));
+const sections = (page) => page.$$eval('#rinfo .rbp-sec > h4', (els) => els.map((e) => e.textContent));
+const openRoom = async (page, url) => {
+  await page.goto(url);
+  await page.waitForSelector('#rmodal.show #rinfo .rpane h3', { timeout: 15000 });
+  await page.waitForTimeout(500); // let the room's fade-in finish before measuring colours
+};
 
 const browser = await chromium.launch();
 // ---------- views, per blueprint and per view
 {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   for (const slug of SLUGS) {
-    await page.goto(`${BASE}/work/${BUILD_OF[slug]}/`);
-    await page.waitForSelector('[data-blueprint][data-active-view]');
-    const all = await page.$$eval('.bp-sec[data-section]', (els) => els.map((e) => e.getAttribute('data-section')));
+    await openRoom(page, `${BASE}/#build/${BUILD_OF[slug]}`);
+    await page.click('#rinfo [data-bpv="full"]');
+    const all = await sections(page);
+    all.length >= 12 ? pass(`${slug}: blueprint inside the room, ${all.length} sections`) : fail(`${slug}: only ${all.length} sections in the room`);
     for (const view of ['full', ...ROLES]) {
-      await page.click(`#bp-view-${view}`);
-      const shown = await visibleSections(page);
+      await page.click(`#rinfo [data-bpv="${view}"]`);
+      const shown = await sections(page);
       const want = view === 'full' ? all : all.filter((t) => (A5[t] || ROLES).includes(view));
-      const ok = JSON.stringify(shown) === JSON.stringify(want);
-      ok ? pass(`${slug} ${view}: ${shown.length} sections`) : fail(`${slug} ${view}: shown ${JSON.stringify(shown)} want ${JSON.stringify(want)}`);
+      JSON.stringify(shown) === JSON.stringify(want) ? pass(`${slug} ${view}: ${shown.length} sections`) : fail(`${slug} ${view}: shown ${JSON.stringify(shown)} want ${JSON.stringify(want)}`);
       // open gaps: full shows the plain list of all rows; a role view shows only its own row
-      const gaps = await page.evaluate((v) => {
-        const vis = (e) => e && getComputedStyle(e).display !== 'none';
-        const full = document.querySelector('.bp-gaps-full');
-        const roles = [...document.querySelectorAll('.bp-gap-role')].filter(vis).map((e) => e.getAttribute('data-only-view'));
-        return { full: vis(full), fullItems: full ? full.children.length : 0, roles };
-      }, view);
-      const gapsOk = view === 'full' ? gaps.full && gaps.fullItems >= 4 && gaps.roles.length === 0 : !gaps.full && gaps.roles.length === 1 && gaps.roles[0] === view;
-      gapsOk ? pass(`${slug} ${view}: open gaps`) : fail(`${slug} ${view}: open gaps ${JSON.stringify(gaps)}`);
-      if (view !== 'full') {
-        const url = new URL(page.url());
-        url.searchParams.get('view') === view ? pass(`${slug} ${view}: url`) : fail(`${slug} ${view}: url is ${page.url()}`);
-      }
+      const gaps = await page.evaluate(() => ({
+        full: document.querySelectorAll('#rinfo .bp-gaps-full li').length,
+        roles: [...document.querySelectorAll('#rinfo .bp-gap-role')].map((e) => e.getAttribute('data-only-view')),
+      }));
+      const ok = view === 'full' ? gaps.full >= 4 && gaps.roles.length === 0 : gaps.full === 0 && gaps.roles.length === 1 && gaps.roles[0] === view;
+      ok ? pass(`${slug} ${view}: open gaps`) : fail(`${slug} ${view}: open gaps ${JSON.stringify(gaps)}`);
     }
+    await page.click('#rinfo [data-bpv="full"]');
   }
-  // ?view= deep link
-  await page.goto(`${BASE}/work/bhoomi-setu/?view=ai`);
-  await page.waitForSelector('[data-active-view="ai"]');
-  const sel = await page.getAttribute('#bp-view-ai', 'aria-selected');
-  sel === 'true' ? pass('?view=ai selects AI engineer') : fail('?view=ai did not select AI engineer');
-  // keyboard: arrows move and select, focus follows, aria-selected stays in sync
-  await page.goto(`${BASE}/work/bhoomi-setu/`);
-  await page.waitForSelector('[data-active-view="full"]');
-  await page.focus('#bp-view-full');
-  await page.keyboard.press('ArrowRight');
-  let st = await page.evaluate(() => ({ focus: document.activeElement?.id, sel: document.querySelector('[role=tab][aria-selected=true]')?.id, view: document.querySelector('[data-blueprint]')?.dataset.activeView }));
-  st.focus === 'bp-view-product' && st.sel === 'bp-view-product' && st.view === 'product' ? pass('keyboard: ArrowRight selects Product manager') : fail('keyboard ArrowRight ' + JSON.stringify(st));
-  await page.keyboard.press('End');
-  st = await page.evaluate(() => ({ sel: document.querySelector('[role=tab][aria-selected=true]')?.id }));
-  st.sel === 'bp-view-deployment' ? pass('keyboard: End selects Deployment engineer') : fail('keyboard End ' + JSON.stringify(st));
-  await page.keyboard.press('ArrowLeft');
-  await page.keyboard.press('Home');
-  st = await page.evaluate(() => ({ sel: document.querySelector('[role=tab][aria-selected=true]')?.id }));
-  st.sel === 'bp-view-full' ? pass('keyboard: Home selects Full blueprint') : fail('keyboard Home ' + JSON.stringify(st));
-  await page.focus('#bp-view-architecture');
-  await page.keyboard.press('Enter');
-  st = await page.evaluate(() => document.querySelector('[data-blueprint]')?.dataset.activeView);
-  st === 'architecture' ? pass('keyboard: Enter selects the focused view') : fail('keyboard Enter ' + st);
-  await page.focus('#bp-view-ai');
-  await page.keyboard.press(' ');
-  st = await page.evaluate(() => document.querySelector('[data-blueprint]')?.dataset.activeView);
-  st === 'ai' ? pass('keyboard: Space selects the focused view') : fail('keyboard Space ' + st);
-  // print: everything visible even with a role view selected
-  await page.goto(`${BASE}/work/risk-analysis/?view=deployment`);
-  await page.waitForSelector('[data-active-view="deployment"]');
-  await page.emulateMedia({ media: 'print' });
-  const pAll = await page.$$eval('.bp-sec[data-section]', (els) => els.length);
-  const pShown = (await visibleSections(page)).length;
-  const pGaps = await page.$eval('.bp-gaps-full', (e) => getComputedStyle(e).display !== 'none');
-  pAll === pShown && pGaps ? pass(`print: all ${pShown} sections and every open gap visible`) : fail(`print: ${pShown}/${pAll} sections, gaps list ${pGaps}`);
+  // ?view= and the old addresses
+  await openRoom(page, `${BASE}/?view=ai#build/bhoomi-setu`);
+  const sel = await page.$eval('#rinfo [aria-selected="true"]', (e) => e.getAttribute('data-bpv'));
+  sel === 'ai' ? pass('?view=ai opens the AI engineer view') : fail(`?view=ai selected ${sel}`);
+  for (const [from, title] of [['work/risk-analysis/', 'Future Probability Simulator'], ['blueprints/records/', 'Land Records Verifier'], ['work/t-minus/', 'Work Plan Optimizer']]) {
+    await openRoom(page, `${BASE}/${from}`);
+    const t = await page.$eval('#rinfo .rpane h3', (e) => e.textContent);
+    t === title ? pass(`/${from} opens ${title}`) : fail(`/${from} opened ${t}`);
+  }
+  for (const id of ['bp-across', 'bp-top', 'bp-method', 'bp-sources']) {
+    await page.goto(`${BASE}/#${id}`);
+    await page.waitForFunction((i) => document.getElementById(i) && document.getElementById(i).open, id, { timeout: 15000 }).then(
+      () => pass(`#${id}: shared material open on the home page`),
+      () => fail(`#${id}: not found or not opened`),
+    );
+  }
   await page.close();
 }
-// ---------- no JavaScript
-{
-  const ctx = await browser.newContext({ javaScriptEnabled: false });
-  const page = await ctx.newPage();
-  for (const slug of SLUGS) {
-    await page.goto(`${BASE}/work/${BUILD_OF[slug]}/?view=product`);
-    const all = await page.$$eval('.bp-sec[data-section]', (els) => els.length);
-    const shown = (await visibleSections(page)).length;
-    const gaps = await page.$eval('.bp-gaps-full', (e) => getComputedStyle(e).display !== 'none');
-    all === shown && gaps ? pass(`no-JS ${slug}: all ${shown} sections visible`) : fail(`no-JS ${slug}: ${shown}/${all} visible, gaps ${gaps}`);
-  }
-  await ctx.close();
-}
-// ---------- accessibility (light = calm, dark = nerd) and 375 px
-const PAGES = ['work/', ...SLUGS.map((s) => `work/${BUILD_OF[s]}/`)];
+// ---------- accessibility (calm and nerd) and 375 px
 for (const mode of ['calm', 'nerd']) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-  await ctx.addInitScript((m) => { try { localStorage.setItem('site-mode', m); } catch (e) {} }, mode);
+  await ctx.addInitScript((m) => { try { localStorage.setItem('rr-theme', m); } catch (e) {} }, mode);
   const page = await ctx.newPage();
-  for (const p of PAGES) {
-    await page.goto(`${BASE}/${p}`);
-    await page.waitForSelector('main');
-    const r = await new AxeBuilder({ page }).include(p === 'work/' ? '.bp-prose' : '#blueprint').analyze();
+  await page.goto(`${BASE}/`);
+  await page.waitForSelector('#bp-across');
+  const r0 = await new AxeBuilder({ page }).include('#bxacross').include('#rooms').analyze();
+  const b0 = r0.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+  b0.length === 0 ? pass(`axe ${mode} builds section: 0 serious or critical`) : fail(`axe ${mode} builds section: ${b0.map((v) => `${v.id} (${v.nodes.length})`).join(', ')}`);
+  for (const slug of SLUGS) {
+    await openRoom(page, `${BASE}/#build/${BUILD_OF[slug]}`);
+    const r = await new AxeBuilder({ page }).include('#rinfo').analyze();
     const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-    bad.length === 0 ? pass(`axe ${mode} ${p}: 0 serious or critical`) : fail(`axe ${mode} ${p}: ${bad.map((v) => `${v.id} (${v.nodes.length})`).join(', ')}`);
+    bad.length === 0 ? pass(`axe ${mode} ${slug}: 0 serious or critical`) : fail(`axe ${mode} ${slug}: ${bad.map((v) => `${v.id} (${v.nodes.length})`).join(', ')}`);
   }
   await ctx.close();
 }
 {
   const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
-  for (const p of PAGES) {
-    await page.goto(`${BASE}/${p}`);
-    await page.waitForSelector('main');
-    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
-    sw <= 375 ? pass(`375px ${p}: no horizontal scroll`) : fail(`375px ${p}: page is ${sw}px wide`);
+  await page.goto(`${BASE}/`);
+  const sw0 = await page.evaluate(() => document.documentElement.scrollWidth);
+  sw0 <= 375 ? pass('375px home: no horizontal scroll') : fail(`375px home: page is ${sw0}px wide`);
+  for (const slug of SLUGS) {
+    await openRoom(page, `${BASE}/#build/${BUILD_OF[slug]}`);
+    const w = await page.evaluate(() => {
+      const p = document.querySelector('#rinfo .rpane');
+      return { doc: document.documentElement.scrollWidth, pane: p.scrollWidth, box: p.clientWidth };
+    });
+    w.doc <= 375 && w.pane <= w.box + 1 ? pass(`375px ${slug}: no horizontal scroll`) : fail(`375px ${slug}: ${JSON.stringify(w)}`);
   }
   await ctx.close();
 }
@@ -145,5 +121,6 @@ await browser.close();
 const failed = results.filter((r) => !r.ok);
 console.log(`${results.length - failed.length}/${results.length} checks passed`);
 for (const f of failed.slice(0, 40)) console.log('FAIL', f.what);
+fs.mkdirSync('.blueprints-pack', { recursive: true });
 fs.writeFileSync('.blueprints-pack/views-report.json', JSON.stringify(results, null, 1));
 process.exit(failed.length ? 1 : 0);

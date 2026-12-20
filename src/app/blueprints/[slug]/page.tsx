@@ -5,6 +5,7 @@ export function generateStaticParams() {
   return blueprintSlugs().map((slug) => ({ slug }));
 }
 
+// Old blueprint addresses open the build's room on the home page.
 export default function Moved({ params }: { params: { slug: string } }) {
-  return <MovedRedirect to={`/work/${BUILD_OF[params.slug]}/#blueprint`} label="Go to the build" />;
+  return <MovedRedirect to={`/#build/${BUILD_OF[params.slug]}`} label="Go to the build" />;
 }
