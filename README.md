@@ -181,9 +181,9 @@ the 3D atlas at `/atlas/`) still comes from Next.
 
 ## Blueprints
 
-Fourteen build blueprints live in `content/blueprints/` as Markdown (one file per build, plus `_index.md`, `_across.md` and `_bibliography.md`). Each blueprint is shown inside its build: in the build's room on the home page (Blueprint tab) and at the end of its project page (`/work/<build>/#blueprint`), readable in five role views. The shared method, "Across all fourteen" and the sources sit on the work page (`/work/#top`, `#across`, `#sources`). Old `/blueprints/` links forward there.
+Fourteen build blueprints live in `content/blueprints/` as Markdown (one file per build, plus `_index.md`, `_across.md` and `_bibliography.md`). Everything is on the one home page: each blueprint is shown inside its build's room (open a build card, or go to `/#build/<build>`), readable in five role views, and the shared method, "Across all fourteen" and the sources sit at the top of Product builds (`/#bp-across`, `#bp-top`, `#bp-method`, `#bp-sources`). The old `/work/`, `/blueprints/`, `/builds/`, `/atlas/`, `/curiosities/`, `/past-battles/` and `/research/` addresses forward to the matching place on the home page.
 
 - `npm run build` builds the public site. Passages marked internal show "Security specifics withheld pending review."
 - `BLUEPRINTS_INTERNAL=1 npm run build` builds the internal edition. It reads the withheld passages from the git-ignored `.blueprints-pack/internal/` folder, which only exists on the owner's machine.
 - `node scripts/blueprints/split-pack.mjs` regenerates the content files from the build pack (kept in the git-ignored `.blueprints-pack/`); `node scripts/blueprints/verify-split.mjs` proves they are a byte-exact split.
-- Checks: `check-parity.mjs <out>` (every heading, table row, formula and number), `check-shared-pages.mjs <out>`, `check-views.mjs <base-url>` (views, keyboard, `?view=`, no-JavaScript, print, accessibility, 375 px) and `check-links.py` (also run by the "Blueprint link check" workflow).
+- Checks: `check-parity.mjs <out>` (every heading, table row, formula and number, read from `home-data.json`), `check-shared-pages.mjs <out>`, `check-views.mjs <base-url>` (views inside each room, `?view=`, old addresses, the shared panels, accessibility in calm and nerd mode, 375 px) and `check-links.py` (also run by the "Blueprint link check" workflow).

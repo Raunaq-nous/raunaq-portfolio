@@ -1,5 +1,5 @@
-// How the AI builds are grouped. Builds sit in three tiers: platform builds (the stronger, connected
-// ones that make up one platform), AI builds (stand-alone tools) and fun builds. Within a tier, calm
+// How the product builds are grouped. Builds sit in three tiers: platform builds (the stronger, connected
+// ones that make up one platform), applied builds (stand-alone tools) and fun builds. Within a tier, calm
 // mode groups by the segment of work or life a build serves; nerd mode groups by the type of AI
 // technology it mostly uses. Every room sits in exactly one bucket per mode.
 
@@ -61,7 +61,7 @@ export const roomBuckets: Record<string, { tier: BuildTier; calm: string; nerd: 
   cockpit: { tier: 'platform', calm: 'p-deliver', nerd: 'vision' },
   pulse: { tier: 'platform', calm: 'p-deliver', nerd: 'llm-agents' },
   cartograph: { tier: 'platform', calm: 'p-deliver', nerd: 'llm-agents' },
-  // AI builds
+  // Applied builds
   abacus: { tier: 'ai', calm: 'money', nerd: 'llm-agents' },
   groundwork: { tier: 'ai', calm: 'money', nerd: 'llm-agents' },
   yardstick: { tier: 'ai', calm: 'money', nerd: 'probabilistic' },

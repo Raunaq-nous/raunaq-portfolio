@@ -1,5 +1,6 @@
-import Redirect from '@/components/Redirect';
+import MovedRedirect from '@/components/blueprints/MovedRedirect';
 
-export default function Page() {
-  return <Redirect to="/#experience" label="Go to Experience" />;
+// Old address; forwards to Experience.
+export default function Moved() {
+  return <MovedRedirect to="/#experience" label="Go to Experience" />;
 }
