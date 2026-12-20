@@ -118,14 +118,16 @@ export const BUILD_OF: Record<string, string> = {
   workplan: 't-minus',
   approvals: 'approval-workflow-agents',
   value: 'cartograph',
-  opportunity: 'opportunity-finder',
-  simulator: 'future-probability-simulator',
+  opportunity: 'opportunity-map',
+  simulator: 'risk-analysis',
   readiness: 'readiness-checker',
   twin: 'generative-scheduler',
-  benchmark: 'benchmark-library',
+  benchmark: 'precedent',
   cost: 'costline',
 };
 export const BLUEPRINT_OF: Record<string, string> = Object.fromEntries(Object.entries(BUILD_OF).map(([b, p]) => [p, b]));
+// Hindsight is the same family as Precedent and carries the same blueprint.
+BLUEPRINT_OF['hindsight'] = 'benchmark';
 const SHARED_IDS = ['top', 'headlines', 'method', 'across'];
 
 // Links inside the content: a blueprint anchor goes to that build's page; the shared anchors go to the

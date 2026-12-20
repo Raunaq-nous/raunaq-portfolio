@@ -23,7 +23,7 @@ function Section({ n, title, children }: { n: string; title: string; children: R
 }
 
 // Builds whose blueprint is shown further down their page (content/blueprints).
-const HAS_BLUEPRINT = new Set(['hyper-personalized-learning', 'career-os', 'hitman', 'bhoomi-setu', 'portfolio-dashboard', 't-minus', 'approval-workflow-agents', 'cartograph', 'opportunity-finder', 'future-probability-simulator', 'readiness-checker', 'generative-scheduler', 'benchmark-library', 'costline']);
+const HAS_BLUEPRINT = new Set(['hyper-personalized-learning', 'career-os', 'hitman', 'bhoomi-setu', 'portfolio-dashboard', 't-minus', 'approval-workflow-agents', 'cartograph', 'opportunity-map', 'risk-analysis', 'readiness-checker', 'generative-scheduler', 'precedent', 'hindsight', 'costline']);
 
 export default function ProjectDetail({ slug }: { slug: string }) {
   const project = getProject(slug)!;

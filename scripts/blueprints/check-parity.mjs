@@ -9,7 +9,7 @@ const OUT = process.argv[2] || 'out';
 const PACK = process.argv[3] || '.blueprints-pack/BLUEPRINTS_BUILD_PACK.md';
 const STORE = '.blueprints-pack/internal';
 // each blueprint lives on its build's page
-const BUILD_OF = { learning: 'hyper-personalized-learning', career: 'career-os', prediction: 'hitman', records: 'bhoomi-setu', portfolio: 'portfolio-dashboard', workplan: 't-minus', approvals: 'approval-workflow-agents', value: 'cartograph', opportunity: 'opportunity-finder', simulator: 'future-probability-simulator', readiness: 'readiness-checker', twin: 'generative-scheduler', benchmark: 'benchmark-library', cost: 'costline' };
+const BUILD_OF = { learning: 'hyper-personalized-learning', career: 'career-os', prediction: 'hitman', records: 'bhoomi-setu', portfolio: 'portfolio-dashboard', workplan: 't-minus', approvals: 'approval-workflow-agents', value: 'cartograph', opportunity: 'opportunity-map', simulator: 'risk-analysis', readiness: 'readiness-checker', twin: 'generative-scheduler', benchmark: 'precedent', cost: 'costline' };
 
 const decode = (s) =>
   s
