@@ -1,4 +1,4 @@
-// The AI builds vault: every build except Career OS (which lives with the curiosities), split
+// The AI builds vault: every build except Career Simulation (which lives with the curiosities), split
 // into two wings. Work builds came out of consulting problems or professional ones; fun builds
 // are the ones made for the joy of it.
 import { projects, type Project } from './projects';
