@@ -93,7 +93,7 @@ So I am building a career operating system. You tell it the roles and skills you
     role: 'BUILDER',
     year: '2025',
     status: 'ACTIVE',
-    calm: `I watch a lot of sport, and every match is a chain of decisions: the bowling change, the pit stop, the serve on break point. Fans argue about them all day, but nobody grades those calls fairly. So I am building ALTER EGO, a free decision game: make the call at the moment that matters, lock it, and see how good your read really was, before and after the result. The research behind it is in a flip-through notebook, with every source captured and rated.`,
+    calm: `I watch a lot of sport, and every match is a chain of decisions: the bowling change, the pit stop, the serve on break point. Fans argue about them all day, but nobody grades those calls fairly. So I am building Prediction Scorer, a free decision game: make the call at the moment that matters, lock it, and see how good your read really was, before and after the result. The research behind it is in a flip-through notebook, with every source captured and rated.`,
     nerd: `Facts first, models second, language last. Ball-by-ball and event data with receipts; exact chase win probability with isotonic and walk-forward recalibration; leverage to decide when a call opens; read points and Brier scores to grade it; and a language model that may only phrase verified facts. Five sports: cricket, football, F1, tennis and basketball.`,
     tags: ['AI', 'sports', 'decision quality', 'calibration', 'LLMs', 'research notebook'],
     thesis: 'Grade the decision, not the result.',
