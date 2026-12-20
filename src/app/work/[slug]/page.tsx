@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import SiteNav from '@/components/SiteNav';
 import ProjectDetail from '@/components/ProjectDetail';
+import BuildBlueprint from '@/components/blueprints/BuildBlueprint';
 import { getProject, projects } from '@/data/projects';
 
 export function generateStaticParams() {
@@ -25,6 +26,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       <SiteNav />
       <main>
         <ProjectDetail slug={project.slug} />
+        <BuildBlueprint slug={project.slug} />
       </main>
     </>
   );

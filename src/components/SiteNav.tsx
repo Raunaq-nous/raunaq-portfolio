@@ -7,7 +7,7 @@ import ModeToggle from './ModeToggle';
 import { useMode } from './ModeContext';
 
 export const navItems = [
-  { href: '/#builds', calm: 'AI builds', nerd: 'cd builds', match: '/work' },
+  { href: '/#builds', calm: 'Product builds', nerd: 'cd builds', match: '/work' },
   { href: '/#experience', calm: 'Experience', nerd: 'cd experience' },
   { href: '/atlas/', calm: 'Palace', nerd: 'cd palace', match: '/atlas' },
   { href: '/#curiosities', calm: 'Curiosities', nerd: 'cd curiosities' },
