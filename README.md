@@ -178,3 +178,12 @@ the 3D atlas at `/atlas/`) still comes from Next.
 - **Hero portrait**: `public/media/portrait/hero-particles.jpg`, traced by `HERO_MASK` in the page.
 - **Libraries** are vendored in `public/vendor/` (three.js r147 and its examples, topojson,
   world-atlas land data), so nothing loads from a CDN except Google Fonts.
+
+## Blueprints
+
+Fourteen tool blueprints live in `content/blueprints/` as Markdown (one file per tool, plus `_index.md`, `_across.md` and `_bibliography.md`). Next.js renders them at build time (`src/lib/blueprints.ts`) into `/blueprints/`, `/blueprints/<slug>/`, `/blueprints/across/` and `/blueprints/bibliography/`.
+
+- `npm run build` builds the public site. Passages marked internal show "Security specifics withheld pending review."
+- `BLUEPRINTS_INTERNAL=1 npm run build` builds the internal edition. It reads the withheld passages from the git-ignored `.blueprints-pack/internal/` folder, which only exists on the owner's machine.
+- `node scripts/blueprints/split-pack.mjs` regenerates the content files from the build pack (kept in the git-ignored `.blueprints-pack/`); `node scripts/blueprints/verify-split.mjs` proves they are a byte-exact split.
+- Checks: `check-parity.mjs <out>` (every heading, table row, formula and number), `check-shared-pages.mjs <out>`, `check-views.mjs <base-url>` (views, keyboard, `?view=`, no-JavaScript, print, accessibility, 375 px) and `check-links.py` (also run by the "Blueprint link check" workflow).

@@ -22,6 +22,9 @@ function Section({ n, title, children }: { n: string; title: string; children: R
   );
 }
 
+// Builds that have a written blueprint (content/blueprints).
+const BLUEPRINT: Record<string, string> = { 'bhoomi-setu': 'records', hitman: 'prediction', cartograph: 'value', 'generative-scheduler': 'twin', costline: 'cost', 't-minus': 'workplan', 'career-os': 'career' };
+
 export default function ProjectDetail({ slug }: { slug: string }) {
   const project = getProject(slug)!;
   const media = mediaFor(slug, project.name);
@@ -80,6 +83,11 @@ export default function ProjectDetail({ slug }: { slug: string }) {
                 <a href={project.live} target="_blank" rel="noopener noreferrer" className="label link-quiet text-paper">
                   Live demo <span aria-hidden>↗</span>
                 </a>
+              )}
+              {BLUEPRINT[project.slug] && (
+                <Link href={`/blueprints/${BLUEPRINT[project.slug]}/`} className="label link-quiet text-paper">
+                  Blueprint <span aria-hidden>→</span>
+                </Link>
               )}
               {project.github && (
                 <a href={project.github} target="_blank" rel="noopener noreferrer" className="label link-quiet text-paper">
