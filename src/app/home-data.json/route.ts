@@ -1,11 +1,11 @@
 // Data for the static home page (home/index.html), generated from the site's own data at build
 // time: the knowledge map behind the brain rows, the memory photos for the palace and the
-// experience boxes, and the details behind each AI build room.
+// experience boxes, the details behind each product build room, and the shared build method.
 import { brainLinks, brainNodes, brainRegions } from '@/data/brain';
 import { battles } from '@/data/battles';
 import { buildVideos, mediaFor, memories } from '@/data/assets';
 import { projects } from '@/data/projects';
-import { BLUEPRINT_OF, renderBlueprint } from '@/lib/blueprints';
+import { BLUEPRINT_OF, renderBlueprint, renderPage } from '@/lib/blueprints';
 import { places } from '@/data/geo';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -56,7 +56,7 @@ export function GET() {
     blueprint: BLUEPRINT_OF[p.slug]
       ? (() => {
           const r = renderBlueprint(BLUEPRINT_OF[p.slug]);
-          return { preamble: r.preambleHtml, sections: r.sections };
+          return { title: r.meta.title, preamble: r.preambleHtml, sections: r.sections };
         })()
       : null,
   }));
@@ -65,5 +65,11 @@ export function GET() {
     nodes: brainNodes.map((n) => ({ ...n, image: n.image ? strip(n.image) : undefined })),
     links: brainLinks.filter((l) => l.kind === 'fact'),
   };
-  return Response.json({ brain, roles, builds });
+  // What holds across the builds: the shared method, what repeated across all fourteen, and the sources.
+  const shared = {
+    method: renderPage('_index').html,
+    across: renderPage('_across').html,
+    sources: renderPage('_bibliography').html,
+  };
+  return Response.json({ brain, roles, builds, shared });
 }

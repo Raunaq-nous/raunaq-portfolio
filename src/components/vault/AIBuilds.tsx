@@ -11,7 +11,7 @@ import { asset } from '@/lib/asset';
 import { hasWebGL, useReducedMotion } from '@/lib/motion';
 import type { StackGraph, VaultScene, VaultView } from './VaultScene';
 
-/** AI builds as a tesseract of rooms. Pick a room to walk into the build. */
+/** Product builds as a tesseract of rooms. Pick a room to walk into the build. */
 export default function AIBuilds() {
   const { mode } = useMode();
   const canvasRef = useRef<HTMLDivElement>(null);

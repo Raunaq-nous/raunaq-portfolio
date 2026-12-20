@@ -1,11 +1,6 @@
-import type { Metadata } from 'next';
-import AtlasExperience from '@/components/atlas/AtlasExperience';
+import MovedRedirect from '@/components/blueprints/MovedRedirect';
 
-export const metadata: Metadata = {
-  title: 'Memory Palace | Raunaq Rakesh',
-  description: 'Moments from my career, left where they happened and lifted from 2D into 3D.',
-};
-
-export default function AtlasPage() {
-  return <AtlasExperience />;
+// The memory palace lives on the home page.
+export default function Moved() {
+  return <MovedRedirect to="/#atlas" label="Go to the memory palace" />;
 }

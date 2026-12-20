@@ -1,5 +1,6 @@
-import Redirect from '@/components/Redirect';
+import MovedRedirect from '@/components/blueprints/MovedRedirect';
 
-export default function Page() {
-  return <Redirect to="/atlas/?segment=research" label="Go to Research in the Atlas" />;
+// Research lives with the curiosities on the home page.
+export default function Moved() {
+  return <MovedRedirect to="/#curiosities" label="Go to Curiosities" />;
 }

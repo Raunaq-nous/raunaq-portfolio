@@ -8,7 +8,6 @@ import { Marked, type Tokens } from 'marked';
 
 const DIR = path.join(process.cwd(), 'content/blueprints');
 const STORE = path.join(process.cwd(), '.blueprints-pack/internal');
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export const INTERNAL = process.env.BLUEPRINTS_INTERNAL === '1';
 export const WITHHELD = 'Security specifics withheld pending review.';
 
@@ -128,20 +127,20 @@ export const BUILD_OF: Record<string, string> = {
 export const BLUEPRINT_OF: Record<string, string> = Object.fromEntries(Object.entries(BUILD_OF).map(([b, p]) => [p, b]));
 // Hindsight is the same family as Precedent and carries the same blueprint.
 BLUEPRINT_OF['hindsight'] = 'benchmark';
-const SHARED_IDS = ['top', 'headlines', 'method', 'across'];
 
-// Links inside the content: a blueprint anchor goes to that build's page; the shared anchors go to the
-// work page, which carries the shared method, "Across all fourteen" and the sources.
-function href(h: string, slugs: Set<string>, page: string) {
+// Links inside the content. Everything lives on the one home page: a blueprint anchor opens that
+// build's room (#build/<slug>), and every other in-page anchor points at the shared material, whose
+// heading ids carry a "bp-" prefix so they never clash with the page's own sections.
+function href(h: string, slugs: Set<string>) {
   if (h.startsWith('#')) {
     const id = h.slice(1);
-    if (slugs.has(id) && BUILD_OF[id]) return `${BASE}/work/${BUILD_OF[id]}/#blueprint`;
-    if (SHARED_IDS.includes(id) && !['index', 'across', 'bibliography'].includes(page)) return `${BASE}/work/#${id}`;
+    if (slugs.has(id) && BUILD_OF[id]) return `#build/${BUILD_OF[id]}`;
+    return `#bp-${id}`;
   }
   return h;
 }
 
-function makeMarked(page: string, headingShift: number) {
+function makeMarked(headingShift: number) {
   const slugs = new Set(blueprintSlugs());
   const marked = new Marked({ gfm: true });
   marked.use({
@@ -150,7 +149,7 @@ function makeMarked(page: string, headingShift: number) {
         const inner = this.parser.parseInline(tokens);
         const m = inner.match(/^(.*?)\s*\{#([\w-]+)\}$/);
         const level = Math.min(6, Math.max(1, depth + headingShift));
-        if (m) return `<h${level} id="${m[2]}">${m[1]}</h${level}>\n`;
+        if (m) return `<h${level} id="bp-${m[2]}">${m[1]}</h${level}>\n`;
         return `<h${level}>${inner}</h${level}>\n`;
       },
       table(token: Tokens.Table) {
@@ -169,7 +168,7 @@ function makeMarked(page: string, headingShift: number) {
       },
       link({ href: h, title, tokens }: Tokens.Link) {
         const inner = this.parser.parseInline(tokens);
-        const target = href(h, slugs, page);
+        const target = href(h, slugs);
         const ext = /^https?:\/\//.test(target);
         return `<a href="${target}"${title ? ` title="${title}"` : ''}${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${inner}</a>`;
       },
@@ -220,7 +219,7 @@ export function renderBlueprint(slug: string) {
   const { fm, body } = readFile(slug);
   const meta = parseFrontMatter(fm) as unknown as BlueprintMeta;
   const { md, withheld } = resolveVisibility(body);
-  const marked = makeMarked(slug, 0);
+  const marked = makeMarked(0);
   const { preamble, sections } = splitSections(md);
   const out: RenderedSection[] = sections.map((s) => {
     const tag = s.views || '';
@@ -246,7 +245,7 @@ export function renderBlueprint(slug: string) {
 export function renderPage(name: '_index' | '_across' | '_bibliography') {
   const { fm, body } = readFile(name);
   const meta = parseFrontMatter(fm) as { slug: string; title: string };
-  const marked = makeMarked(meta.slug, name === '_across' ? 0 : 1);
+  const marked = makeMarked(name === "_across" ? 0 : 1);
   let src = body;
   if (name === '_bibliography') src = linkUsedIn(src);
   return { meta, html: marked.parse(src) as string };
