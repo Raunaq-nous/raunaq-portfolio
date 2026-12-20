@@ -13,7 +13,7 @@ export default function Hero() {
     ['Role', `${current.role}, ${current.company}`],
     ['Based', site.location],
     ['Trained', `${education.degree}, ${education.institution}`],
-    ['Builds', `${vaultBuilds.length} AI builds`],
+    ['Builds', `${vaultBuilds.length} product builds`],
   ];
   return (
     <section id="top" className="wrap pb-20 pt-24 lg:pt-28" aria-label="Introduction">
@@ -41,7 +41,7 @@ export default function Hero() {
           </dl>
           <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-2" aria-label="Jump to">
             {[
-              ['#builds', 'AI builds'],
+              ['#builds', 'Product builds'],
               ['#experience', 'Experience'],
               ['#curiosities', 'Curiosities'],
             ].map(([href, label]) => (
