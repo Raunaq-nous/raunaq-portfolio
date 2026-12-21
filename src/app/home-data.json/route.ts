@@ -13,6 +13,9 @@ import path from 'node:path';
 export const dynamic = 'force-static';
 
 // The walkthrough for a build, written when its real screens were captured (see the capture brief).
+// First-person build logs, written from the blueprints (content/build-logs.json).
+const LOGS = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'content/build-logs.json'), 'utf8'));
+
 function readTour(slug: string) {
   const f = path.join(process.cwd(), 'public/media/projects', slug, 'tour.json');
   try {
@@ -53,6 +56,7 @@ export function GET() {
       .map((a) => ({ src: strip(a!.src), alt: a!.alt })),
     videos: buildVideos[p.slug] ?? {},
     tour: readTour(p.slug),
+    log: BLUEPRINT_OF[p.slug] ? LOGS[BLUEPRINT_OF[p.slug]] ?? null : null,
     blueprint: BLUEPRINT_OF[p.slug]
       ? (() => {
           const r = renderBlueprint(BLUEPRINT_OF[p.slug]);
@@ -70,6 +74,7 @@ export function GET() {
     method: renderPage('_index').html,
     across: renderPage('_across').html,
     sources: renderPage('_bibliography').html,
+    log: LOGS.across,
   };
   return Response.json({ brain, roles, builds, shared });
 }
