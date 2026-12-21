@@ -40,6 +40,7 @@ const openRoom = async (page, url) => {
   await page.waitForSelector('#rmodal.show #rinfo .rpane h3', { timeout: 15000 });
   await page.waitForTimeout(500); // let the room's fade-in finish before measuring colours
 };
+const tab = async (page, t) => { await page.evaluate((x) => document.querySelector(`#rinfo .rtabs [data-t="${x}"]`).click(), t); await page.waitForTimeout(150); };
 
 const browser = await chromium.launch();
 // ---------- views, per blueprint and per view
@@ -47,6 +48,9 @@ const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   for (const slug of SLUGS) {
     await openRoom(page, `${BASE}/#build/${BUILD_OF[slug]}`);
+    const story = await page.evaluate(() => ({ on: document.querySelector('#rinfo .rtabs .on')?.dataset.t, steps: document.querySelectorAll('#rinfo .st-line li').length }));
+    story.on === 'story' && story.steps >= 5 ? pass(`${slug}: room opens on the story, ${story.steps} steps`) : fail(`${slug}: story ${JSON.stringify(story)}`);
+    await tab(page, 'blueprint');
     await page.click('#rinfo [data-bpv="full"]');
     const all = await sections(page);
     all.length >= 12 ? pass(`${slug}: blueprint inside the room, ${all.length} sections`) : fail(`${slug}: only ${all.length} sections in the room`);
@@ -67,6 +71,7 @@ const browser = await chromium.launch();
   }
   // ?view= and the old addresses
   await openRoom(page, `${BASE}/?view=ai#build/bhoomi-setu`);
+  await tab(page, 'blueprint');
   const sel = await page.$eval('#rinfo [aria-selected="true"]', (e) => e.getAttribute('data-bpv'));
   sel === 'ai' ? pass('?view=ai opens the AI engineer view') : fail(`?view=ai selected ${sel}`);
   for (const [from, title] of [['work/risk-analysis/', 'Future Probability Simulator'], ['blueprints/records/', 'Land Records Verifier'], ['work/t-minus/', 'Work Plan Optimizer']]) {
@@ -76,8 +81,8 @@ const browser = await chromium.launch();
   }
   for (const id of ['bp-across', 'bp-top', 'bp-method', 'bp-sources']) {
     await page.goto(`${BASE}/#${id}`);
-    await page.waitForFunction((i) => document.getElementById(i) && document.getElementById(i).open, id, { timeout: 15000 }).then(
-      () => pass(`#${id}: shared material open on the home page`),
+    await page.waitForFunction((i) => { const e = document.getElementById(i); return e && e.closest('#modal.show'); }, id, { timeout: 15000 }).then(
+      () => pass(`#${id}: shared material opens in the build log panel`),
       () => fail(`#${id}: not found or not opened`),
     );
   }
@@ -89,13 +94,16 @@ for (const mode of ['calm', 'nerd']) {
   await ctx.addInitScript((m) => { try { localStorage.setItem('rr-theme', m); } catch (e) {} }, mode);
   const page = await ctx.newPage();
   await page.goto(`${BASE}/`);
-  await page.waitForSelector('#bp-across');
+  await page.waitForSelector('#bp-log');
   const r0 = await new AxeBuilder({ page }).include('#bxacross').include('#rooms').analyze();
   const b0 = r0.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   b0.length === 0 ? pass(`axe ${mode} builds section: 0 serious or critical`) : fail(`axe ${mode} builds section: ${b0.map((v) => `${v.id} (${v.nodes.length})`).join(', ')}`);
   for (const slug of SLUGS) {
     await openRoom(page, `${BASE}/#build/${BUILD_OF[slug]}`);
     const r = await new AxeBuilder({ page }).include('#rinfo').analyze();
+    await tab(page, 'blueprint');
+    const r2 = await new AxeBuilder({ page }).include('#rinfo').analyze();
+    r.violations.push(...r2.violations);
     const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     bad.length === 0 ? pass(`axe ${mode} ${slug}: 0 serious or critical`) : fail(`axe ${mode} ${slug}: ${bad.map((v) => `${v.id} (${v.nodes.length})`).join(', ')}`);
   }
@@ -109,11 +117,14 @@ for (const mode of ['calm', 'nerd']) {
   sw0 <= 375 ? pass('375px home: no horizontal scroll') : fail(`375px home: page is ${sw0}px wide`);
   for (const slug of SLUGS) {
     await openRoom(page, `${BASE}/#build/${BUILD_OF[slug]}`);
+    for (const t of ['story', 'blueprint']) {
+    await tab(page, t);
     const w = await page.evaluate(() => {
       const p = document.querySelector('#rinfo .rpane');
       return { doc: document.documentElement.scrollWidth, pane: p.scrollWidth, box: p.clientWidth };
     });
-    w.doc <= 375 && w.pane <= w.box + 1 ? pass(`375px ${slug}: no horizontal scroll`) : fail(`375px ${slug}: ${JSON.stringify(w)}`);
+    w.doc <= 375 && w.pane <= w.box + 1 ? pass(`375px ${slug} ${t}: no horizontal scroll`) : fail(`375px ${slug} ${t}: ${JSON.stringify(w)}`);
+    }
   }
   await ctx.close();
 }
