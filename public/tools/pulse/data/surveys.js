@@ -1,0 +1,26 @@
+// Two invented surveys. The first drafts contain the mistakes people really make.
+const S5 = (a, b) => [`Not ${a} at all`, `A little ${a}`, `Fairly ${a}`, `Very ${a}`], AG = ['Strongly disagree', 'Disagree', 'Neither', 'Agree', 'Strongly agree'];
+const q = (id, part, type, text, options, better, from, why) => ({ id, part, type, text, first: text, options, better, from, why });
+export const SURVEYS = [
+  { id: 'menu', title: 'A café’s new menu', goal: 'Should we swap the old lunch menu for the new one?', decide: 'Keep it, change it, or drop it, before the April order.', who: 'People who ate lunch with you in the last month', people: 6400, ask: 400, budget: 10, questions: [
+    q('m1', 'What they do', 'Choice', 'How often do you buy lunch from us?', ['Most days', 'Once or twice a week', 'Once or twice a month', 'This was my first time'], null, 'Usage bank, question 5', 'Splits regulars from visitors. They will not want the same thing.'),
+    q('m2', 'What they think', 'Scale', 'How much do you love our amazing new menu?', ['I like it', 'I love it', 'I really love it'], 'How do you feel about the new menu?', 'Satisfaction bank, question 7', 'The main question. It decides everything else.', 1),
+    q('m3', 'What they think', 'Choice', 'Which did you like more?', ['The old menu', 'The new menu', 'No difference', 'I have not tried both'], null, 'Brand bank, question 2', 'Liking something is not the same as liking it more.'),
+    q('m4', 'What they think', 'Scale', 'Healthy food should cost more, so is £9 a fair price?', AG, 'How does £9 for lunch feel to you?', 'Written for this survey', 'You are raising the price by £1.50.'),
+    q('m5', 'What they would do', 'Recommend', 'How likely are you to recommend us to a friend?', ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], null, 'Loyalty bank, question 8', 'Compares with last year’s score.'),
+    q('m6', 'What they would do', 'Recommend', 'How likely are you to recommend us to friends?', ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], null, 'Written for this survey', 'A repeat. It only makes people tired.'),
+    q('m7', 'What they would do', 'Best and worst', 'Which of these would you miss most, and which least?', ['Lentil soup', 'Cheese toastie', 'Chicken wrap', 'Grain bowl'], null, 'Product bank, question 21', 'You need to drop two dishes.'),
+    q('m8', 'What they would do', 'Open answer', 'What would make you come more often?', null, null, 'Loyalty bank, question 10', 'The one place they can surprise you.'),
+    q('m9', 'About them', 'Open answer', 'What is your full name and home address?', null, 'Which part of town do you work in?', 'Written for this survey', 'You only want to know which branch is near.'),
+  ].map((x) => (x.id === 'm2' ? { ...x, opts2: ['I do not like it', 'It is all right', 'I like it', 'I like it a lot', 'I have not tried it'] } : x.id === 'm4' ? { ...x, opts2: ['Too much', 'A bit much', 'About right', 'Good value'] } : x.id === 'm9' ? { ...x, type2: 'Choice', opts2: ['North', 'Centre', 'South', 'I do not work in town'] } : x)) },
+  { id: 'week', title: 'A four day week', goal: 'Would a four day week help our people, or only move the pressure?', decide: 'Start a six month trial in May, or not.', who: 'Everyone who works here', people: 820, ask: 260, budget: 10, questions: [
+    q('w1', 'How it is now', 'Choice', 'How many days last week did you work past your hours?', ['None', 'One or two', 'Three or four', 'Every day'], null, 'Workplace bank, question 3', 'A number is easier to be honest about than a feeling.'),
+    q('w2', 'How it is now', 'Scale', 'How tired are you at the end of a normal week?', S5('tired'), null, 'Workplace bank, question 6', 'You can ask it again after the trial.'),
+    q('w3', 'What they think', 'Scale', 'Clearly a four day week is better. Do you agree?', AG, 'How would a four day week change your work?', 'Written for this survey', 'The main question.'),
+    q('w4', 'What they think', 'Choose any', 'What would worry you about it?', ['Longer days', 'Clients waiting', 'Less pay', 'More work for others', 'Nothing'], null, 'Change bank, question 12', 'Asks for the bad news on purpose.'),
+    q('w5', 'What they would do', 'Choice', 'Which day would you take?', ['Monday', 'Wednesday', 'Friday', 'It would vary', 'I would not take one'], null, 'Written for this survey', 'If everyone says Friday, you have a problem.'),
+    q('w6', 'What they would do', 'Scale', 'Managers must set an example. Will yours?', AG, 'Would your manager take the day off too?', 'Leadership bank, question 9', 'It fails when managers do not join in.'),
+    q('w7', 'What they would do', 'Open answer', 'What would have to change for it to work in your team?', null, 'What needs changing for it to work in your team?', 'Change bank, question 15', 'The answers become the trial plan.'),
+    q('w8', 'About them', 'Choice', 'Do you look after a team?', ['Yes', 'No'], null, 'Workplace bank, question 1', 'Managers and teams often disagree.'),
+  ].map((x) => (x.id === 'w3' ? { ...x, opts2: ['Much harder', 'A bit harder', 'No change', 'A bit easier', 'Much easier'] } : x.id === 'w6' ? { ...x, opts2: ['Yes', 'Probably', 'Probably not', 'No', 'I do not know'] } : x)) },
+];
