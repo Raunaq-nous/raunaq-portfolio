@@ -1,0 +1,30 @@
+// Two invented teams. Notes: what happened, on which job, how much it cost, which moment it belongs to, the page it is on, and whether anything was changed because of it.
+export const CASES = [
+  { id: 'fest', title: 'A street festival', who: 'Five summers of notes', cur: '£', job: 'This summer', unit: 'days to go', now: 45, past: ['2021', '2022', '2023', '2024', '2025'], over: [22, 6, 19, 3, 11], extra: 'over budget',
+    moments: [['Book the place', 120], ['Hire people', 80], ['Tell the neighbours', 45], ['Sell tickets', 30], ['Set up', 3], ['Open the gate', 0]],
+    notes: [
+      { id: 'n1', at: 2, t: 'Knock on doors six weeks before', y: '2023', cost: 4200, page: 14, src: 'Wash-up meeting', say: 'We sent letters. Nobody reads letters. Eleven complaints, and the council made us turn the music off at nine.', use: 1, words: 'neighbours noise complaints letters doors council music' },
+      { id: 'n2', at: 2, t: 'Leave a phone number that somebody answers', y: '2021', cost: 1500, page: 6, src: 'Council letter', say: 'Residents reported that the number on the leaflet was not answered at any time on Saturday.', use: 0, words: 'neighbours phone number leaflet complaints' },
+      { id: 'n3', at: 1, t: 'Pay for one more person on the gate', y: '2021', cost: 3100, page: 9, src: 'Wash-up meeting', say: 'Two people on the gate, four hundred people outside it. Never again.', use: 1, words: 'queue gate people staff waiting' },
+      { id: 'n4', at: 0, t: 'Ask where the power is before you sign', y: '2022', cost: 5600, page: 3, src: 'Generator bill', say: 'No sockets within 200 metres. Hired a generator on the Friday, at Friday prices.', use: 1, words: 'power electricity generator place sockets' },
+      { id: 'n5', at: 4, t: 'Put the toilets where people can see them', y: '2024', cost: 900, page: 22, src: 'Visitor survey', say: 'Asked 212 people what went wrong. 96 said they could not find the toilets.', use: 0, words: 'toilets signs visitors' },
+      { id: 'n6', at: 3, t: 'Stop selling before it is full', y: '2023', cost: 2700, page: 17, src: 'Ticket report', say: 'Sold 1,900 for a street that holds 1,600. Three hundred refunds.', use: 1, words: 'tickets full sold refunds queue' },
+      { id: 'n7', at: 5, t: 'Have water ready for the first hot hour', y: '2025', cost: 600, page: 11, src: 'First aid log', say: 'Nine people faint before one o’clock. The water stall opens at two.', use: 0, words: 'water heat hot first aid' },
+      { id: 'n8', at: 1, t: 'Book the stage crew for the morning after too', y: '2025', cost: 1800, page: 19, src: 'Crew invoice', say: 'Crew left at midnight. The road had to be open by six.', use: 1, words: 'stage crew road morning staff' } ],
+    others: [['Knock on doors, do not post letters', 'A city carnival', 'Published review, page 31'], ['Tell the bus company first', 'A half marathon', 'Council report, page 8'], ['Name one person for complaints', 'A food market', 'Published review, page 12']],
+    habits: [['Told the neighbours early', [0, 1, 0, 1, 1]], ['Checked the power', [0, 0, 1, 1, 1]], ['Stopped selling in time', [1, 1, 0, 1, 0]], ['Same person in charge all year', [0, 1, 1, 1, 0]], ['Had a wet weather plan', [1, 0, 1, 1, 0]]],
+    close: [['n1', 'The letter template is gone. There is a list of doors.', 1], ['n4', 'Power is now question one on the booking form.', 1], ['n3', 'Everybody agreed it was important.', 0], ['n6', 'The ticket page now stops at 1,500.', 1]] },
+  { id: 'moves', title: 'Opening a new café', who: 'Four cafés already open', cur: '£', job: 'The fifth one', unit: 'days to go', now: 60, past: ['High Street', 'Station', 'Park', 'Harbour'], over: [31, 9, 24, 8], extra: 'over budget',
+    moments: [['Sign the lease', 200], ['Order the machines', 110], ['Hire the team', 60], ['Train', 20], ['Soft opening', 4], ['Open', 0]],
+    notes: [
+      { id: 'c1', at: 2, t: 'Hire the manager first, and let them choose', y: 'Park', cost: 7400, page: 5, src: 'Exit interviews', say: 'Five of the first eight left in a month. None of them had met the manager before day one.', use: 1, words: 'hire manager team staff leave left' },
+      { id: 'c2', at: 2, t: 'Ask about Sundays in the interview', y: 'High Street', cost: 2100, page: 12, src: 'Rota', say: 'Nobody on the list could work Sundays. We found out on a Sunday.', use: 0, words: 'staff rota sunday hire weekend' },
+      { id: 'c3', at: 0, t: 'Get the drains looked at', y: 'High Street', cost: 11800, page: 2, src: 'Plumber’s report', say: 'The drain from the kitchen goes uphill.', use: 1, words: 'drains lease plumbing kitchen landlord' },
+      { id: 'c4', at: 1, t: 'Measure the door before you buy the oven', y: 'Station', cost: 1900, page: 8, src: 'Delivery note', say: 'Oven 92 cm. Door 84 cm. Took the window out.', use: 1, words: 'oven door machine delivery' },
+      { id: 'c5', at: 3, t: 'Train on a busy day, not a quiet one', y: 'Harbour', cost: 1300, page: 15, src: 'Wash-up meeting', say: 'Everybody was perfect on Tuesday. Then came Saturday.', use: 0, words: 'train training busy staff' },
+      { id: 'c6', at: 4, t: 'Invite people who will be rude', y: 'Park', cost: 800, page: 21, src: 'Soft opening notes', say: 'Our friends said it was all lovely. It was not all lovely.', use: 0, words: 'soft opening friends feedback' },
+      { id: 'c7', at: 5, t: 'Have change in the till', y: 'Station', cost: 300, page: 9, src: 'First day notes', say: 'First customer. Twenty pound note. No change.', use: 1, words: 'till change money open' } ],
+    others: [['Hire the manager three months early', 'A bakery chain', 'Published case, page 14'], ['Pay people for the trial shift', 'A hotel group', 'Published case, page 6'], ['Two people for every key job', 'A cinema', 'Annual report, page 40']],
+    habits: [['Manager hired first', [0, 1, 0, 1]], ['Survey before the lease', [0, 1, 1, 1]], ['Trained on a busy day', [0, 1, 0, 0]], ['Kept money aside', [1, 0, 0, 1]]],
+    close: [['c1', 'No job advert goes out until there is a manager.', 1], ['c3', 'The lease checklist has a plumber on it.', 1], ['c4', 'We said we would be more careful.', 0]] },
+];
