@@ -57,17 +57,18 @@ export function renderNotebook(id: string, home: string) {
   const nb = load(id);
   const src = `${BASE}/thinking/${home}/notebook/sources/`;
   const titles = new Map(nb.pages.map((p) => [p.id, p.title]));
-  const entry = (p: Page) => {
-    const body = (p.body ?? []).map((b) => block(nb, id, src, b)).join('');
-    const meta = [p.id, p.stamp && words(p.stamp), p.stage && words(p.stage.toUpperCase()), p.date].filter(Boolean).map((m) => `<span>${esc(m as string)}</span>`).join('');
-    return `<article class="entry" id="${p.id}"><h3 class="title">${esc(p.title)}</h3><p class="meta">${meta}</p>${p.cues ? `<p class="cues">${p.cues.map(esc).join(' ')}</p>` : ''}<div class="prose" style="margin-top:26px">${body}${p.summary ? `<p><b>${inline(nb, src, p.summary)}</b></p>` : ''}</div>${p.stickies ? `<div class="notes">${p.stickies.map((s) => `<p class="${s.c === 'yellow' ? 'blue' : s.c === 'pink' ? 'warm' : ''}">${inline(nb, src, s.x)}</p>`).join('')}</div>` : ''}${p.links?.length ? `<p class="meta" style="margin-top:22px"><span>Related</span>${p.links.filter((l) => titles.has(l)).map((l) => `<a class="text-link" href="#${l}">${esc(titles.get(l)!)}</a>`).join('')}</p>` : ''}</article>`;
-  };
+  const leaf = (p: Page) => ({
+    id: p.id, sec: p.sec, title: p.title,
+    meta: [p.id, p.stamp && words(p.stamp), p.stage && words(p.stage.toUpperCase()), p.date].filter(Boolean) as string[],
+    cues: (p.cues ?? []).join(' '), body: (p.body ?? []).map((b) => block(nb, id, src, b)).join(''), summary: p.summary ? inline(nb, src, p.summary) : '',
+    stickies: (p.stickies ?? []).map((s) => ({ c: s.c, h: inline(nb, src, s.x) })),
+    links: (p.links ?? []).filter((l) => titles.has(l)).map((l) => ({ id: l, t: titles.get(l)! })),
+  });
   const intro = nb.pages.find((p) => p.kind === 'bookplate');
-  const sections = nb.sections.map((s) => { const pages = nb.pages.filter((p) => p.sec === s.id); return { ...s, count: pages.length, html: pages.map(entry).join('') }; });
   const placed = new Set(nb.sections.map((s) => s.id));
-  const loose = nb.pages.filter((p) => !placed.has(p.sec) && !p.kind);
+  const leaves = [...nb.sections.flatMap((s) => nb.pages.filter((p) => p.sec === s.id)), ...nb.pages.filter((p) => !placed.has(p.sec) && !p.kind)].map(leaf);
   return {
-    meta: nb.meta, sections, loose: loose.map(entry).join(''), entries: nb.pages.filter((p) => p.kind !== 'bookplate' && p.kind !== 'toc').length, sources: Object.keys(nb.refs).length,
+    meta: nb.meta, sections: nb.sections, leaves, entries: nb.pages.filter((p) => p.kind !== 'bookplate' && p.kind !== 'toc').length, sources: Object.keys(nb.refs).length,
     intro: (intro?.body ?? []).map((b) => block(nb, id, src, b)).join('') + (intro?.stickies ?? []).map((s) => `<p class="muted">${esc(s.x)}</p>`).join(''),
   };
 }

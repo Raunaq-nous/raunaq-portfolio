@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import './globals.css';
+import './shelf.css';
 
 const description = 'I solve expensive problems by day and build AI tools by night. Strategy. Finance. AI. Sometimes all three at once.';
 export const metadata: Metadata = {

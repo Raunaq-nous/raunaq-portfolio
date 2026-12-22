@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ArrowNE, GITHUB, LINKEDIN } from './links';
 
-const items = [['/', 'Home'], ['/work/', 'Builds'], ['/strategy/', 'Strategy'], ['/beyond/', 'Beyond'], ['/thinking/', 'Thinking']];
+const items = [['/', 'Home'], ['/work/', 'Builds'], ['/strategy/', 'Strategy'], ['/beyond/', 'Beyond'], ['/thinking/', 'Curiosities']];
 
 export default function Nav() {
   const path = usePathname() || '/';
