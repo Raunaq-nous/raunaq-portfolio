@@ -37,4 +37,40 @@ export const studios: Record<string, Studio> = {
     name: 'Storyboard', line: 'Don’t read the plan. Watch it build itself, and see what goes wrong before it does.', ask: 'Press play',
     screens: [['#/lib', 'The plan, building itself', 'Each line in the list becomes a thing on the stage, on its day.'], ['#/fest/list', 'The list it came from', 'Every piece points back to the line that put it there.'], ['#/fest/links', 'What waits for what', 'Pick a piece and walk along the chain.'], ['#/lib/real', 'As it really went', 'The plan beside what happened. Red should have been finished.'], ['#/fest/system', 'How it works', 'From plan files to a film you can share.']],
   },
+  'groundwork': {
+    name: 'Groundwork', line: 'Is this quote fair? It takes the price to pieces and finds the one line worth asking about.', ask: 'Weigh a quote',
+    screens: [['', 'The quote on one side, the truth on the other', 'The total sounds fair. That is how one bad line hides.', '.key1'], ['#/roof/worked', 'The sum behind every part', 'How much of each thing, times what one costs.'], ['#/roof/market', 'Next to the going rate', 'What it should cost, what sellers get, and what you were asked.'], ['#/kitchen/together', 'What you are really buying', 'The bigger the brick, the more it costs.'], ['#/roof/later', 'After you buy', 'The price is only the first bill.'], ['#/roof/system', 'How it works', 'From one number to every number.']],
+  },
+  'yardstick': {
+    name: 'Yardstick', line: 'The paper says yours cost three times theirs. Yardstick makes the comparison fair first.', ask: 'Make it fair',
+    screens: [['', 'Same size, year, money and place', 'Every pencil is what somebody paid. Make it fair and they change height.', '.key1'], ['#/pool/parts', 'Piece by piece', 'The total is normal. The roof is not.'], ['#/pool/why', 'Why it differs', 'What you chose, and what nobody can explain.'], ['#/pool/trust', 'Can you trust it', 'Every number has a source, and every source has a score.'], ['#/lane/lower', 'What could come down', 'Tick a change and see where you would stand.'], ['#/pool/system', 'How it works', 'Find them, make them fair, stand next to them.']],
+  },
+  'costline': {
+    name: 'Costline', line: 'Shows what something costs for as long as you keep it, not just on the day you buy it.', ask: 'Look under the water',
+    screens: [['', 'The price is the tip', 'What you pay on the day is above the water. Everything after it is below.'], ['#/coffee/lines', 'Every line', 'Each cost, and the sum behind it.'], ['#/vans/years', 'Year by year', 'When the money really goes out.'], ['#/coffee/ifs', 'What if', 'Change one thing and see whether your choice still wins.'], ['#/vans/offers', 'The offers, side by side', 'Cheapest to buy is not always cheapest to own.'], ['#/coffee/system', 'How it works', 'From a price to a whole life.']],
+  },
+  'generative-concepts': {
+    name: 'Variant', line: 'Draws every way to fit it in, throws out what cannot work, and prices the rest.', ask: 'Use every rule',
+    screens: [['', 'Forty thousand ways to arrange a room', 'Put the rules on and watch most of them fall away.', 'main .key1'], ['#/cafe/close', 'Look closer', 'One layout, measured, with what it does well and badly.'], ['#/clinic/cost', 'What it costs', 'Every wall and door, priced.'], ['#/cafe/rank', 'The best of what is left', 'Decide what matters and the order changes.'], ['#/cafe/swaps', 'Small changes', 'What one swap would save.'], ['#/clinic/ledger', 'Where the sizes come from', 'Every rule, and who says so.'], ['#/cafe/system', 'How it works', 'From a list of needs to a room you can stand in.']],
+  },
+  'outturn-forecast': {
+    name: 'Outturn', line: 'Asks how long it took everybody else, then tells you what to promise.', ask: 'How long, really?',
+    screens: [['', 'How long it really takes', 'Each blade is a job somebody finished. Choose how sure you want to be.'], ['#/kitchen/others', 'How it went for others', 'Most went over. A few went far over.'], ['#/move/yours', 'Yours next to theirs', 'What makes yours easier or harder than most.'], ['#/kitchen/both', 'Time and money together', 'Being on time and on budget is rarer than either.'], ['#/kitchen/ready', 'Are you ready', 'What the ones that went well had done first.'], ['#/move/system', 'How it works', 'From other people’s stories to a number you can keep.']],
+  },
+  'precedent': {
+    name: 'Precedent', line: 'Opens the drawer of people who have already done it, and finds what you forgot to budget for.', ask: 'Open the drawer',
+    screens: [['', 'Somebody has done this before', 'Pick something missing from your budget and see who paid for it.', '.mis button:nth-child(3)'], ['#/wedding/gaps', 'What is missing', 'Things most of them paid for, and you have not written down.'], ['#/fair/line', 'Next to them', 'Where your number stands among the real ones.'], ['#/wedding/parts', 'Part by part', 'Each share, beside what is usual.'], ['#/wedding/best', 'What helped', 'What the ones that stayed close had in common.'], ['#/fair/system', 'How it works', 'From a drawer of finished jobs to a number you can believe.']],
+  },
+  'forensic': {
+    name: 'Forensic', line: 'It went wrong. Follow the thread, one day at a time, to who and what really made it late.', ask: 'Follow the thread',
+    screens: [['', 'The wall', 'Everything that happened, pinned up in order. The thread runs only through what mattered.'], ['#/shop/days', 'Day by day', 'Put each thing back and watch the end move, or not.'], ['#/shop/bill', 'The bill', 'Line by line, what was asked and what the facts support.'], ['#/shop/why', 'Mistake or choice', 'Three plain questions, and the paper behind each.'], ['#/site/plan', 'Was the plan any good', 'Eight checks on day one.'], ['#/shop/again', 'Start again', 'A new plan, worked out twice.'], ['#/shop/system', 'How it works', 'From a pile of messages to a fair answer.']],
+  },
+  'hindsight': {
+    name: 'Hindsight', line: 'What you learned last time, at the moment you need it this time.', ask: 'Look back',
+    screens: [['', 'The road behind you', 'The sign nearest to you is the lesson for today. Drag the days and it changes.'], ['#/fest/ask', 'Ask the notes', 'In your own words, with the page it came from.'], ['#/moves/when', 'When it matters', 'Every lesson has its moment.'], ['#/fest/helped', 'What helped', 'What each job did, next to how it turned out.'], ['#/fest/others', 'Other people', 'Kept apart, and always named.'], ['#/fest/stick', 'Did it stick', 'It counts when something has changed.'], ['#/fest/system', 'How it works', 'From a forgotten folder to the right moment.']],
+  },
+  'opportunity-map': {
+    name: 'Foresight', line: 'Which chance is worth chasing? See what is growing, and what it is waiting for.', ask: 'See what is growing',
+    screens: [['', 'The shelf', 'Every chance is a seed. Say what matters to you and watch them grow or stop.'], ['#/bakery/signs', 'The signs', 'What was heard, who said it, and how much of it is left today.'], ['#/bakery/fit', 'The fit', 'Your own questions, with your own weights.'], ['#/bakery/needs', 'What it is waiting for', 'One thing sets the date. Hurry that one.'], ['#/bakery/rival', 'Who else', 'How hard a fight it would be.'], ['#/band/worth', 'Is it worth it', 'What it brings in, less what it takes.'], ['#/bakery/system', 'How it works', 'From something you heard to a date.']],
+  },
 };
