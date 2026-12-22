@@ -44,7 +44,7 @@ export const toolLine: Record<string, string> = {
 
 export const statusLine: Record<string, string> = {
   LIVE: 'Working tool',
-  BUILT: 'Built, screens not published',
-  SPECIFIED: 'Designed in full, not coded yet',
+  BUILT: 'Built, with a version to try here',
+  SPECIFIED: 'Designed in full, with a version to try here',
   MOCKUP: 'Working mockup',
 };
