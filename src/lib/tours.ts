@@ -1,3 +1,4 @@
+import { studios } from '@/data/studios';
 // Build-time reader for each tool's walkthrough (public/media/projects/<slug>/tour.json), stack scan and build log.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,3 +53,9 @@ export interface Log { hook: string; stats: [string, string][]; why?: string; bu
 const logs = json(path.join(process.cwd(), 'content/build-logs.json'));
 export const logOf = (blueprint?: string): Log | null => (blueprint ? logs[blueprint] ?? null : null);
 export const across = logs.across as { title: string; intro: string; broke: [string, string][]; learned: string[]; connect: [string, string][] };
+
+/** Screens of the redesigned interface, taken by scripts/screens.mjs. */
+export function studioShots(slug: string): Shot[] {
+  const st = studios[slug]; if (!st) return [];
+  return st.screens.map(([, title, caption], i) => ({ src: `/media/projects/${slug}/new-${i + 1}.jpg`, title, caption, demo: false, w: 2880, h: 1800 })).filter((s) => fs.existsSync(path.join(PUB, s.src)));
+}
