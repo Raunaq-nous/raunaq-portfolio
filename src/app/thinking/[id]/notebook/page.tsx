@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import Shell from '@/components/Shell';
+import Pages from '@/components/Notebook';
+import { NextBook, Spread } from '@/components/Spread';
+import { tone, volume } from '@/data/shelf';
 import { Btn } from '@/components/ui';
 import { notebookHome, notebookTitle, notes } from '@/data/notes';
 import { renderNotebook } from '@/lib/notebooks';
@@ -13,15 +16,12 @@ export default function Notebook({ params: { id } }: { params: { id: string } })
   const nbId = notes[id].notebook!, nb = renderNotebook(nbId, id);
   return (
     <Shell>
-      <div className="top"><h1 className="display long">{notebookTitle[nbId]}</h1><p className="lede">{nb.meta.subtitle}. {nb.entries} entries, {nb.sources} sources. Started {day(nb.meta.started)}, last updated {day(nb.meta.updated)}.</p><div className="btns"><Btn primary href={`/thinking/${id}/notebook/sources/`}>See every source</Btn><Btn href={`/thinking/${id}/`}>The idea behind it</Btn></div></div>
-      <div className="read">
-        <aside aria-label="Sections">{nb.sections.map((s) => <a key={s.id} href={`#sec-${s.id}`}>{s.name}</a>)}</aside>
-        <div>
-          <div className="prose" style={{ marginBottom: 72 }} dangerouslySetInnerHTML={{ __html: nb.intro }} />
-          {nb.sections.map((s) => <section key={s.id} id={`sec-${s.id}`} className="sec"><h2 className="display long" style={{ marginBottom: 40 }}>{s.name}</h2><div dangerouslySetInnerHTML={{ __html: s.html }} /></section>)}
-          {nb.loose && <section className="sec" dangerouslySetInnerHTML={{ __html: nb.loose }} />}
-        </div>
-      </div>
+      <Spread id={id} title={notebookTitle[nbId]} line={`${nb.meta.subtitle}.`} facts={[['Entries', nb.entries], ['Sources', nb.sources], ['Started', day(nb.meta.started)], ['Last updated', day(nb.meta.updated)]]}>
+        <div className="btns"><Btn primary href="#read">Start reading</Btn><Btn href={`/thinking/${id}/notebook/sources/`}>See every source</Btn><Btn href={`/thinking/${id}/`}>The idea behind it</Btn></div>
+      </Spread>
+      <section className="section split"><h2 className="title">How this notebook is kept</h2><div className="prose" dangerouslySetInnerHTML={{ __html: nb.intro }} /></section>
+      <section className="section" id="read"><Pages leaves={nb.leaves} sections={nb.sections} style={tone(volume(id))} /></section>
+      <NextBook id={id} />
     </Shell>
   );
 }
