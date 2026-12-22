@@ -91,7 +91,7 @@ export const battles: Battle[] = [
     tools: [
       { label: 'AI Proposal Builder', url: 'https://github.com/Raunaq-nous/Proposal-Builder' },
       { label: 'Survey Intelligence Platform', url: 'https://github.com/Raunaq-nous/Survey-Tool' },
-      { label: 'Haus Nous (Strategy Platform)', url: 'https://github.com/Raunaq-nous/Haus-Nous' },
+      { label: 'Compass (Strategy Platform)', url: 'https://github.com/Raunaq-nous/Haus-Nous' },
     ],
   },
   {

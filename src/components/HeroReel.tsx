@@ -7,9 +7,9 @@ import { asset } from '@/lib/asset';
 // Panel widths and spacing at 1440, from the Figma hero. The row drifts slowly and can be dragged;
 // each panel turns to face the middle of the screen, as if standing on the inside of a curve.
 const panels = [
-  { src: 'land', w: 340, href: '/work/bhoomi-setu/', label: 'Land Records Verifier', pos: '50% 50%' },
-  { src: 'twin', w: 600, href: '/work/digital-twin/', label: 'Generative Digital Twin', pos: '50% 50%' },
-  { src: 'cricket', w: 370, href: '/work/hitman/', label: 'Prediction Scorer', pos: '50% 50%' },
+  { src: 'land', w: 340, href: '/work/bhoomi-setu/', label: 'Crosscheck', pos: '50% 50%' },
+  { src: 'twin', w: 600, href: '/work/digital-twin/', label: 'Storyboard', pos: '50% 50%' },
+  { src: 'cricket', w: 370, href: '/work/hitman/', label: 'Good Call', pos: '50% 50%' },
   { src: 'satellite', w: 370, href: '/beyond/', label: 'Parikshit, a student satellite', pos: '50% 40%' },
   { src: 'needle', w: 370, href: '/work/needle/', label: 'Needle', pos: '50% 50%' },
   { src: 'pitch', w: 600, href: '/thinking/ai-sports/', label: 'AI that actually understands sport', pos: '50% 50%' },

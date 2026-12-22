@@ -1,4 +1,5 @@
 import { builds, type Build } from './builds';
+import { studios } from './studios';
 
 interface ProjectMeta {
   slug: string;
@@ -53,6 +54,7 @@ export interface Project extends Build {
 export const projects: Project[] = builds.map((b, i) => ({
   ...b,
   ...meta[b.id],
+  name: studios[meta[b.id].slug]?.name ?? b.name, // the redesigned tool's name wins
   number: String(i + 1).padStart(2, '0'),
 }));
 

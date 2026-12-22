@@ -32,7 +32,7 @@ Two threads run through it.
 
 The first is the portfolio. Nobody has a real-time picture of their whole project portfolio: the data exists (budgets, schedules, milestones, risk registers) but it sits in different systems, formats and teams. A tracker that watches it continuously finds where projects are slipping and where overruns are forming, and flags where money should move before the quarterly review would.
 
-The second is what happens before the tender. Big capital projects are visible years before anyone issues one: a utility asks for capacity, a developer joins a grid queue, a company files a new estimate. The same public record shows which projects are in trouble, and why. I am rebuilding the Opportunity Finder as one engine that reads that record, tests whether forming projects can be built by their date, turns trouble on live projects into lessons with receipts, and ranks the decisions each lesson should change. The research behind it is in a notebook, with every source captured and graded.
+The second is what happens before the tender. Big capital projects are visible years before anyone issues one: a utility asks for capacity, a developer joins a grid queue, a company files a new estimate. The same public record shows which projects are in trouble, and why. I am rebuilding the Foresight as one engine that reads that record, tests whether forming projects can be built by their date, turns trouble on live projects into lessons with receipts, and ranks the decisions each lesson should change. The research behind it is in a notebook, with every source captured and graded.
 
 Each one started as a frustration. None of them started as a product idea.`,
     nerd: `Multi-agent systems applied to the analytical bottlenecks in energy, infrastructure, and mining. The stack: Python, LangChain, Streamlit on the agent side. FastAPI and React where real-time interaction matters.
@@ -93,7 +93,7 @@ So I am building a career operating system. You tell it the roles and skills you
     role: 'BUILDER',
     year: '2025',
     status: 'ACTIVE',
-    calm: `I watch a lot of sport, and every match is a chain of decisions: the bowling change, the pit stop, the serve on break point. Fans argue about them all day, but nobody grades those calls fairly. So I am building Prediction Scorer, a free decision game: make the call at the moment that matters, lock it, and see how good your read really was, before and after the result. The research behind it is in a notebook, with every source captured and rated.`,
+    calm: `I watch a lot of sport, and every match is a chain of decisions: the bowling change, the pit stop, the serve on break point. Fans argue about them all day, but nobody grades those calls fairly. So I am building Good Call, a free decision game: make the call at the moment that matters, lock it, and see how good your read really was, before and after the result. The research behind it is in a notebook, with every source captured and rated.`,
     nerd: `Facts first, models second, language last. Ball-by-ball and event data with receipts; exact chase win probability with isotonic and walk-forward recalibration; leverage to decide when a call opens; read points and Brier scores to grade it; and a language model that may only phrase verified facts. Five sports: cricket, football, F1, tennis and basketball.`,
     tags: ['AI', 'sports', 'decision quality', 'calibration', 'LLMs', 'research notebook'],
     thesis: 'Grade the decision, not the result.',
