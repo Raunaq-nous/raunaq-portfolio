@@ -12,7 +12,7 @@ export const notes: Record<string, Note> = {
     doing: 'Building working AI tools, not research demos: a multi-agent financial modeling engine, RAG for contracts and regulation, a workplan generator, a scheduling platform and an allocation trigger system. Each began as a frustration, not a product idea.',
     threads: [
       { title: 'Watching the whole portfolio', see: 'Large organisations rarely see their whole project portfolio in real time. Budgets, schedules, milestones and risk registers exist, but they are scattered across systems, formats and teams.', doing: 'A tracker that watches the portfolio continuously, spots slippage, broken dependencies and forming overruns, and flags failures and reallocation opportunities before the quarterly review would.' },
-      { title: 'Before the tender', see: 'Capital projects announce themselves years before the tender. Resource plans, grid queues, permits, filings and audits show what is forming and what is failing, but they sit in different places, and the lessons from one project rarely reach the next decision.', doing: 'Rebuilding the Opportunity Finder as one engine: it reads the public record, tests whether forming projects can be built by their date, turns trouble on live projects into lessons with receipts, and ranks the decisions each lesson should change. The research behind it lives in a notebook with 150 captured, confidence-rated sources.' },
+      { title: 'Before the tender', see: 'Capital projects announce themselves years before the tender. Resource plans, grid queues, permits, filings and audits show what is forming and what is failing, but they sit in different places, and the lessons from one project rarely reach the next decision.', doing: 'Rebuilding the Foresight as one engine: it reads the public record, tests whether forming projects can be built by their date, turns trouble on live projects into lessons with receipts, and ranks the decisions each lesson should change. The research behind it lives in a notebook with 150 captured, confidence-rated sources.' },
     ],
     built: ['opportunity-map', 'generative-concepts', 'costline', 'generative-scheduler', 'risk-analysis', 'precedent', 'outturn-forecast', 'forensic', 'hindsight', 'cockpit', 'digital-twin', 'portfolio-dashboard', 'approval-workflow-agents', 'readiness-checker', 't-minus', 'cartograph', 'pulse', 'pit', 'abacus', 'needle', 'blueprint', 'watchtower'],
     questions: ['Can a forming project’s earliest credible date be computed from public evidence?'],
@@ -36,7 +36,7 @@ export const notes: Record<string, Note> = {
     art: 'pitch', since: '2025', kind: 'Builder',
     hook: 'Every match is a chain of decisions. Nobody grades the fan’s calls fairly.',
     see: 'The giants built brilliant explainers: answers from archives, AI highlights, live win probability. None of them scores the fan’s own judgement before the result is known.',
-    doing: 'Prediction Scorer, a free decision game across cricket, football, F1, tennis and basketball: make the call at a high-leverage moment, lock it, then get graded on decision quality and calibration, with a receipt for every number. The research behind it lives in a notebook with 146 captured, confidence-rated sources.',
+    doing: 'Good Call, a free decision game across cricket, football, F1, tennis and basketball: make the call at a high-leverage moment, lock it, then get graded on decision quality and calibration, with a receipt for every number. The research behind it lives in a notebook with 146 captured, confidence-rated sources.',
     built: ['hitman'], questions: ['Can a fan’s read be graded fairly before the outcome is known?'], notebook: 'ai-sport',
   },
   'hyper-personal-compute': {
@@ -76,7 +76,7 @@ export const craft: [string, string][] = [
   ['Creator communities', '150+ independent creators.'],
   ['Interviews with outliers', 'Gavin Aung Than, Abhilash Tomy, Tashi Malik.'],
   ['Satellites and control', 'Attitude control for a nano-satellite at 28,800 km/hr.'],
-  ['Cricket, read ball by ball', 'The idea behind Prediction Scorer, which began as Hitman.'],
+  ['Cricket, read ball by ball', 'The idea behind Good Call, which began as Hitman.'],
   ['Caring from a distance', 'The reason behind Maate.'],
   ['Systems, not motivation', 'The tagline of Momentum OS.'],
 ];

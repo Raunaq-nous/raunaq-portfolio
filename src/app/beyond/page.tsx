@@ -55,7 +55,7 @@ export default function Beyond() {
       </section>
       <Role b={mad} title="Madcue, stories by strangers" />
       <section className="section"><div className="head"><h2 className="title">What stayed with me</h2></div><div className="feats">{craft.map(([a, c]) => <div key={a}><h3 className="name">{a}</h3><p>{c}</p></div>)}</div></section>
-      <section className="section"><div className="tiles even"><LinkCard blue href="/thinking/" title="What I think about" text="Five curiosities, three research notebooks." /><LinkCard href="/work/hitman/" title="Prediction Scorer" text="Cricket, graded on the decision." /></div></section>
+      <section className="section"><div className="tiles even"><LinkCard blue href="/thinking/" title="What I think about" text="Five curiosities, three research notebooks." /><LinkCard href="/work/hitman/" title="Good Call" text="Cricket, graded on the decision." /></div></section>
     </Shell>
   );
 }

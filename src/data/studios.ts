@@ -73,4 +73,32 @@ export const studios: Record<string, Studio> = {
     name: 'Foresight', line: 'Which chance is worth chasing? See what is growing, and what it is waiting for.', ask: 'See what is growing',
     screens: [['', 'The shelf', 'Every chance is a seed. Say what matters to you and watch them grow or stop.'], ['#/bakery/signs', 'The signs', 'What was heard, who said it, and how much of it is left today.'], ['#/bakery/fit', 'The fit', 'Your own questions, with your own weights.'], ['#/bakery/needs', 'What it is waiting for', 'One thing sets the date. Hurry that one.'], ['#/bakery/rival', 'Who else', 'How hard a fight it would be.'], ['#/band/worth', 'Is it worth it', 'What it brings in, less what it takes.'], ['#/bakery/system', 'How it works', 'From something you heard to a date.']],
   },
+  'pit': {
+    name: 'Casebook', line: 'Says who? Every number, with the page it came from.', ask: 'Open a folder',
+    screens: [['', 'The folder', 'Pick a number. The glass shows the sentence it came from.'], ['#/halls/all', 'All of them', 'What was promised, what it cost, and how sure we are.'], ['#/halls/chart', 'Late and over', 'The late ones are the dear ones.'], ['#/halls/time', 'Year by year', 'The day that was promised, and everything after it.'], ['#/halls/wrong', 'What went wrong', 'Every reason has a code and a page.'], ['#/games/words', 'What we mean', 'Agree on the words before you argue about numbers.'], ['#/halls/scan', 'A new search', 'It reads everything, then reads it back.'], ['#/halls/system', 'How it works', 'From two hundred pages to one you can point at.']],
+  },
+  't-minus': {
+    name: 'T-Minus', line: 'Ready before you stop.', ask: 'See what holds you down',
+    screens: [['', 'The pad', 'Every orange arm is something you still wait for.'], ['#/kitchen/asks', 'What is in', 'Twelve wishes. Seven can only be done while you are shut.'], ['#/kitchen/ways', 'How to work', 'Four ways, each in one number.'], ['#/kitchen/hours', 'Hour by hour', 'Nobody is ever in two places at once.'], ['#/ferry/year', 'The year', 'Two stops, one team of welders.'], ['#/kitchen/gates', 'The gates', 'Each one opens with proof.'], ['#/ferry', 'Another stop', 'The same pad, for a ship.'], ['#/kitchen/system', 'How it works', 'From a pile of wishes to the day you begin.']],
+  },
+  'cockpit': {
+    name: 'Cockpit', line: 'Every needle should point up. Look for the one that does not.', ask: 'Find the needle',
+    screens: [['', 'The panel', 'Six are fine. You can see it without reading.'], ['#/cafes/one', 'Up close', 'Six rules, agreed before there was any trouble.'], ['#/cafes/photo', 'The photo', 'The report says one thing. The camera says another.'], ['#/cafes/work', 'Work and money', 'What was spent, and what was really built for it.'], ['#/cafes/nine', 'Nine signs', 'Trouble shows in small things first.'], ['#/cafes/fix', 'What to do', 'Four ways to catch up. One costs more than it saves.'], ['#/shows/photo', 'Another job', 'The same check, on a theatre stage.'], ['#/cafes/system', 'How it works', 'From a hundred photos to one light.']],
+  },
+  'bhoomi-setu': {
+    name: 'Crosscheck', line: 'Two papers about the same thing. See where they disagree.', ask: 'Lay one on the other',
+    screens: [['', 'The table', 'Violet is where they agree. Everything else needs a look.'], ['#/orchard/papers', 'The papers', 'Every word shows the line it came from.'], ['#/orchard/facts', 'Fact by fact', 'They agree, look here, or nobody can say.'], ['#/orchard/size', 'Three sizes', 'Measured corner by corner.'], ['#/orchard/above', 'From above', 'The same corner, nine years apart.'], ['#/orchard/next', 'What to do', 'One question and a letter, in English and Hindi.'], ['#/orchard/seal', 'The seal', 'Change one digit and it breaks.'], ['#/orchard/system', 'How it works', 'From two old papers to one good question.']],
+  },
+  'haus-nous': {
+    name: 'Compass', line: 'Start with the right question. Then try it small.', ask: 'Draw the circle',
+    screens: [['', 'The circle', 'One leg on the question. The other says how far to go.'], ['#/bakery/ask', 'The question', 'What you said, and what you meant.'], ['#/bakery/tries', 'Ways to find out', 'Four small tries against one big one.'], ['#/bakery/gates', 'Three stops', 'A person says yes each time.'], ['#/pool/think', 'Think', 'A famous framework, without the name.'], ['#/bakery/shelf', 'The shelf', 'Twelve frameworks, by the question they answer.'], ['#/bakery/help', 'Helpers', 'Six helpers for twelve kinds of work.'], ['#/bakery/system', 'How it works', 'From a worry to a small first step.']],
+  },
+  'hitman': {
+    name: 'Good Call', line: 'Were you right, or just lucky?', ask: 'Make a call',
+    screens: [['', 'Your call', 'A real match, stopped just before the ball.'], ['', 'The verdict', 'Your call is judged. The result is not.', '.lane:nth-child(2)'], ['#/end/replay', 'What happened', 'The chance of winning after every ball.'], ['#/end/record', 'Your calls', 'How sure you were, and how often you were right.'], ['#/end/who', 'Who you are', 'Worked out from your calls.'], ['#/end/crew', 'Friends', 'Ranked by judgement, without the luck.'], ['#/end/eleven', 'Pick eleven', 'Eleven people and one hundred to spend.'], ['#/end/proof', 'The proof', 'A source for every number.'], ['#/end/system', 'How it works', 'From every ball ever recorded to one question.']],
+  },
+  'maate': {
+    name: 'Maate', line: 'Look after them from anywhere.', ask: 'Call Amma',
+    screens: [['', 'Today', 'Four boxes for a day. One is still full.'], ['', 'After the call', 'She fell asleep. Now it is empty.', '.tab g[style*=pointer] >> nth=1'], ['#/amma/paper', 'Papers', 'It reads the note and asks about one word.'], ['#/amma/week', 'The week', 'What gets missed, and why.'], ['#/amma/story', 'The story', 'What a new doctor asks first.'], ['#/amma/ask', 'Ask', 'Answers from the papers, with the page.'], ['#/amma/people', 'Family', 'Who can see what.'], ['#/amma/doctor', 'A doctor', 'A door that closes by itself.'], ['#/amma/yours', 'Yours', 'Three questions, asked one at a time.'], ['#/amma/system', 'How it works', 'From a drawer of papers to four boxes.']],
+  },
 };

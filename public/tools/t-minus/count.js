@@ -1,0 +1,15 @@
+// Put every job on the clock with the crews that exist, then see how many days each way of working takes and what it costs.
+const DAY = 864e5; export const WAYS = [['day', 'Days only', 9, 1, 0], ['long', 'Long days', 12, 1.15, 0.03], ['two', 'Two shifts', 16, 1.32, 0.05], ['all', 'All night too', 22, 1.62, 0.2]];
+const tails = (c) => { const M = {}; const f = (id) => (M[id] ??= c.jobs.find((j) => j[0] === id)[4] + Math.max(0, ...c.jobs.filter((j) => j[5].includes(id)).map((j) => f(j[0])))); c.jobs.forEach((j) => f(j[0])); return M; };
+// Hours, one at a time: start the job with the longest road ahead of it whenever its crew has enough free people.
+export const place = (c) => { const T = tails(c), S = {}, left = new Set(c.jobs.map((j) => j[0])), J = Object.fromEntries(c.jobs.map((j) => [j[0], j])); for (let h = 0; left.size && h < 2000; h++) { const use = {}; for (const [id, s] of Object.entries(S)) if (s + J[id][4] > h) use[J[id][2]] = (use[J[id][2]] || 0) + J[id][3]; for (const id of [...left].sort((a, b) => T[b] - T[a])) { const j = J[id]; if (j[5].every((p) => S[p] !== undefined && S[p] + J[p][4] <= h) && (use[j[2]] || 0) + j[3] <= c.crews[j[2]][1]) { S[id] = h; use[j[2]] = (use[j[2]] || 0) + j[3]; left.delete(id); } } }
+  const L = c.jobs.map((j) => ({ id: j[0], n: j[1], crew: j[2], men: j[3], h: j[4], s: S[j[0]], e: S[j[0]] + j[4], need: j[5] })), end = Math.max(...L.map((l) => l.e)); const late = {}; const lf = (id) => (late[id] ??= Math.min(end, ...L.filter((x) => x.need.includes(id)).map((x) => lf(x.id) - x.h))); L.forEach((l) => { l.slack = lf(l.id) - l.e; }); return { L, end }; };
+export const ways = (c) => { const { L, end } = place(c), base = L.reduce((a, l) => a + l.h * l.men * c.crews[l.crew][2], 0); return WAYS.map(([id, n, hrs, rate, risk]) => { const days = Math.ceil(end / hrs), lost = days * c.loss, pay = base * rate, again = risk * (lost + pay); return { id, n, hrs, days, lost, pay, again, all: lost + pay + again }; }); };
+export const best = (c) => ways(c).slice().sort((a, b) => a.all - b.all)[0];
+export const gap = (c) => Math.round((c.start - c.today) / DAY);
+export const hold = (c, done = {}) => { const open = c.ready.filter((r) => r[3] > 0 && !done[r[0]]), last = open.slice().sort((a, b) => b[3] - a[3])[0], g = gap(c); return { open, last, start: Math.max(g, last ? last[3] + 1 : 0), late: open.filter((r) => r[3] >= g) }; };
+// Stop on the planned day anyway, and how many days do you sit and wait for the late thing?
+export const waiting = (c, done) => { const x = hold(c, done).late[0]; if (!x) return 0; const j = place(c).L.find((l) => l.id === x[5]); return Math.max(0, x[3] - (gap(c) + Math.floor(j.s / best(c).hrs))); };
+export const on = (c, d, o = {}) => new Date(c.today + d * DAY).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC', ...o });
+export const money = (c, v) => c.cur + (Math.round(v / 100) * 100).toLocaleString('en-GB');
+export const clash = (c) => c.year.flatMap((a, i) => c.year.slice(i + 1).flatMap((b) => (a[1] < b[1] + b[2] && b[1] < a[1] + a[2] ? a[3].filter((x) => b[3].includes(x)).map((x) => [a[0], b[0], x]) : [])));
