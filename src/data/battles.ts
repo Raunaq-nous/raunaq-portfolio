@@ -188,9 +188,9 @@ As co-founder I built it from zero: brand identity, visual design language and e
     section: 'LEVELLING UP',
     tags: ['engineering', 'ISRO', 'nanosatellite', 'controls', 'research', 'IEEE'],
     industries: ['Aerospace'],
-    description: `Head of attitude determination and control subsystem for Parikshit, a student nano-satellite developed under ISRO guidance. Designed the control mechanism for a satellite traveling at 28,800 km/hr, maintaining angular velocities within 1°/s for payload specs. Five IEEE and journal publications (2014–2016), including papers at the IEEE Aerospace Conference in Big Sky, Montana.`,
+    description: `Head of attitude determination and control subsystem for Parikshit, a student nano-satellite developed under ISRO guidance. Designed the control mechanism for a satellite traveling at 28,800 km/hr, maintaining angular velocities within 1°/s for payload specs. Four published IEEE papers (2015 to 2016), including two at the IEEE Aerospace Conference in Big Sky, Montana.`,
     links: [
-      { label: 'See all publications', url: '/atlas/?role=parikshit' },
+      { label: 'See all publications', url: '/beyond/#papers' },
     ],
     keyProjects: [
       { industry: 'Aerospace', description: 'Dynamics and control system design for the Parikshit nano-satellite in polar low-earth orbit, keeping angular velocity within 1 deg/s for the payload. Presented at ICACCI 2015, Kochi.', problem: 'Satellite attitude control', geos: ['kochi'] },

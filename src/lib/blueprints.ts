@@ -128,16 +128,25 @@ export const BLUEPRINT_OF: Record<string, string> = Object.fromEntries(Object.en
 // Hindsight is the same family as Precedent and carries the same blueprint.
 BLUEPRINT_OF['hindsight'] = 'benchmark';
 
-// Links inside the content. Everything lives on the one home page: a blueprint anchor opens that
-// build's room (#build/<slug>), and every other in-page anchor points at the shared material, whose
-// heading ids carry a "bp-" prefix so they never clash with the page's own sections.
-function href(h: string, slugs: Set<string>) {
-  if (h.startsWith('#')) {
-    const id = h.slice(1);
-    if (slugs.has(id) && BUILD_OF[id]) return `#build/${BUILD_OF[id]}`;
-    return `#bp-${id}`;
+// Links inside the content: a blueprint anchor opens that build's blueprint page, and every other anchor
+// points at whichever shared page holds the heading. Heading ids carry a "bp-" prefix.
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
+const PAGE_OF: Record<string, string> = { _index: '/thinking/method/', _across: '/thinking/across/', _bibliography: '/thinking/bibliography/' };
+let anchorPage: Map<string, string> | null = null;
+function anchors() {
+  if (anchorPage) return anchorPage;
+  anchorPage = new Map();
+  for (const f of [...blueprintSlugs(), ...Object.keys(PAGE_OF)]) {
+    const page = PAGE_OF[f] ?? `/work/${BUILD_OF[f]}/blueprint/`;
+    for (const m of readFile(f).body.matchAll(/^#+ .*\{#([\w-]+)\}\s*$/gm)) anchorPage.set(m[1], page);
   }
-  return h;
+  return anchorPage;
+}
+function href(h: string, slugs: Set<string>) {
+  if (!h.startsWith('#')) return h;
+  const id = h.slice(1);
+  if (slugs.has(id) && BUILD_OF[id]) return `${BASE}/work/${BUILD_OF[id]}/blueprint/`;
+  return `${BASE}${anchors().get(id) ?? PAGE_OF._index}#bp-${id}`;
 }
 
 function makeMarked(headingShift: number) {

@@ -1,42 +1,22 @@
 import type { Metadata, Viewport } from 'next';
-import { ModeProvider } from '@/components/ModeContext';
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
 import './globals.css';
 
+const description = 'I solve expensive problems by day and build AI tools by night. Strategy. Finance. AI. Sometimes all three at once.';
 export const metadata: Metadata = {
-  title: 'Raunaq Rakesh | Think. Build. Solve.',
-  description: 'Strategy. Finance. AI. Sometimes all three at once.',
-  openGraph: {
-    title: 'Raunaq Rakesh | Think. Build. Solve.',
-    description: 'Strategy. Finance. AI. Sometimes all three at once.',
-    type: 'website',
-  },
+  metadataBase: new URL('https://raunaq-nous.github.io'),
+  title: { default: 'Raunaq Rakesh', template: '%s, Raunaq Rakesh' },
+  description,
+  openGraph: { title: 'Raunaq Rakesh', description, type: 'website', images: ['/raunaq-portfolio/media/art/og.jpg'] },
+  twitter: { card: 'summary_large_image' },
 };
-
-export const viewport: Viewport = {
-  themeColor: '#F1F0EC',
-};
+export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-mode="calm" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
-        />
-        {/* Apply saved mode before first paint to prevent flash */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var m=localStorage.getItem('site-mode');document.documentElement.setAttribute('data-mode',m==='nerd'?'nerd':'calm');}catch(e){document.documentElement.setAttribute('data-mode','calm');}})();`,
-          }}
-        />
-      </head>
-      <body>
-        <ModeProvider>{children}</ModeProvider>
-        <div className="grain" aria-hidden />
-      </body>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

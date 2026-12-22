@@ -1,11 +1,160 @@
-import MovedRedirect from '@/components/blueprints/MovedRedirect';
-import { projects } from '@/data/projects';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import Shell from '@/components/Shell';
+import Shots from '@/components/Shots';
+import Signature from '@/components/Signature';
+import { Btn, LinkCard, Paras, ToolTile } from '@/components/ui';
+import { asset } from '@/lib/asset';
+import { getProject, parseProcess, projects, relatedProjects, splitSystemLabel } from '@/data/projects';
+import { groupOf, order, statusLine, toolLine } from '@/data/tools';
+import { nerdBuckets, roomBuckets } from '@/data/buckets';
+import { curiosities } from '@/data/curiosities';
+import { notebookTitle, notes, sentence } from '@/data/notes';
+import { BLUEPRINT_OF } from '@/lib/blueprints';
+import { logOf, shotsOf, stackOf, tourOf } from '@/lib/tours';
 
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+export const dynamicParams = false;
+export const generateStaticParams = () => projects.map((p) => ({ slug: p.slug }));
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  return { title: getProject(params.slug)?.name, description: toolLine[params.slug] };
 }
 
-// Every build now lives in its room on the home page; old build addresses open that room.
-export default function Moved({ params }: { params: { slug: string } }) {
-  return <MovedRedirect to={`/#build/${params.slug}`} label="Go to the build" />;
+const chapters = [['why', 'Why I built it'], ['built', 'What I built'], ['broke', 'What broke'], ['tested', 'How I tested it'], ['learned', 'What I took away'], ['open', 'Still open']] as const;
+/** "Early warning: spending shape…" becomes a name and a line. */
+function feature(f: string) {
+  const i = f.indexOf(': ');
+  return i > 0 && i < 44 ? { name: f.slice(0, i), text: f.slice(i + 2) } : { name: '', text: f };
+}
+/** True when a line only repeats words the page already says. */
+const echoes = (x: string, page: string) => { const w = (v: string) => v.toLowerCase().match(/[a-z0-9]{4,}/g) ?? []; const have = new Set(w(page)); return w(x).filter((k) => have.has(k)).length / Math.max(1, w(x).length) > 0.95; };
+const label = (s: string) => ({ ai: 'AI', frontend: 'Front end', backend: 'Back end', data: 'Data', deploy: 'Deployment' } as Record<string, string>)[s] ?? s.charAt(0).toUpperCase() + s.slice(1);
+
+export default function Tool({ params: { slug } }: { params: { slug: string } }) {
+  const p = getProject(slug);
+  if (!p) notFound();
+  const t = tourOf(slug), shots = shotsOf(slug, p.name), stack = stackOf(slug), bp = BLUEPRINT_OF[slug], log = logOf(bp);
+  const live = p.live ?? t?.live ?? null;
+  const repo = p.github ?? (t?.repo ? `https://github.com/${t.repo}` : null);
+  const nerd = splitSystemLabel(p.nerd), proc = parseProcess(p.process);
+  // The write-ups share sentences with the walkthroughs; each fact appears once per page.
+  const key = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const said = key([t?.problem, ...(t?.features ?? []), ...(t?.how ?? [])].join(' '));
+  const steps = proc.steps.filter((s) => !said.includes(key(s.text)));
+  const intro = (t?.problem ? p.calm.replace(t.problem, '') : p.calm).trim();
+  const extra = [p.punchline, t?.tagline].filter((x, i, a): x is string => !!x && a.indexOf(x) === i && !echoes(x, `${p.calm} ${t?.problem ?? ''} ${toolLine[slug]}`));
+  const thoughts = curiosities.filter((c) => notes[c.id].built.includes(slug));
+  const tech = nerdBuckets.find((b) => b.id === roomBuckets[slug].nerd)!;
+  const demoCase = shots.some((s) => s.demo);
+  const at = order.indexOf(slug);
+  const next = order[(at + 1) % order.length];
+  const near = [next, ...relatedProjects(p, 6).map((r) => r.slug), ...groupOf(slug).slugs].filter((s, i, a) => s !== slug && a.indexOf(s) === i).slice(0, 3);
+  const facts: [string, string][] = [
+    ['Status', statusLine[p.status]],
+    ['Part of', groupOf(slug).label],
+    ['Field', p.category],
+    ['AI used', tech.label],
+    ...(p.origin === 'aranca' ? [['Built', 'While at Aranca'] as [string, string]] : p.origin === 'bain' ? [['Built', 'While at Bain & Company'] as [string, string]] : []),
+    ...(t && t.name.toLowerCase() !== p.name.toLowerCase() ? [['In the app', t.name] as [string, string]] : []),
+  ];
+
+  return (
+    <Shell>
+      <div className="top">
+        <h1 className={`display${p.name.length > 24 ? ' long' : ''}`}>{p.name}</h1>
+        <p className="lede">{toolLine[slug]}</p>
+        <div className="btns">
+          {live && <Btn href={live} primary>Open the live app</Btn>}
+          {t?.demo && <Btn href="#demo" primary={!live}>Watch the demo</Btn>}
+          {!t?.demo && shots.length > 0 && <Btn href="#screens" primary={!live}>See the screens</Btn>}
+          {log && <Btn href="#story">How it was built</Btn>}
+          {repo && <Btn href={repo}>Code</Btn>}
+        </div>
+      </div>
+
+      <div className="toolhero"><Signature slug={slug} /></div>
+      <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+
+      <section className="section split">
+        <h2 className="title">{t?.problem ? 'The problem' : 'What it is'}</h2>
+        <div className="stack-20">
+          {t?.problem && <p className="lede">{t.problem}</p>}
+          <div className={`stack-20 ${t?.problem ? 'muted' : 'lede'}`}>{intro && <Paras text={intro} />}</div>
+          {extra.map((x) => <p key={x} className="muted">{x}</p>)}
+        </div>
+      </section>
+
+      {shots.length > 0 && (
+        <section className="section" id="screens">
+          <div className="head"><h2 className="title">The screens</h2>{demoCase && <p className="muted">These use made-up demo cases, so no client data appears.</p>}</div>
+          <Shots shots={shots} name={p.name} />
+        </section>
+      )}
+
+      {t?.demo && (
+        <section className="section" id="demo">
+          <div className="head"><h2 className="title">Watch it run</h2><p className="muted">Recorded from the running app.</p></div>
+          <video className="film" src={asset(`/${t.demo}`)} poster={t.poster ? asset(`/${t.poster}`) : undefined} controls playsInline preload="none" />
+        </section>
+      )}
+
+      {t?.how?.length ? (
+        <section className="section split">
+          <h2 className="title">How it works</h2>
+          <ol className="steps">{t.how.map((h, i) => <li key={i}><span className="n">{i + 1}</span><p className="lede">{h}</p></li>)}</ol>
+        </section>
+      ) : null}
+
+      {t?.features?.length ? (
+        <section className="section">
+          <div className="head"><h2 className="title">What it does</h2></div>
+          <div className="feats">{t.features.map((f) => { const x = feature(f); return <div key={f}>{x.name && <h3 className="name">{x.name}</h3>}<p className={x.name ? '' : 'solo'}>{x.text}</p></div>; })}</div>
+        </section>
+      ) : null}
+
+      {log && (
+        <section className="section" id="story">
+          <div className="head"><h2 className="display long" style={{ maxWidth: '13em' }}>How it was built</h2></div>
+          <p className="title" style={{ maxWidth: '24em', marginBottom: 56 }}>{log.hook}</p>
+          <div className="nums">{log.stats.map(([n, l]) => <div className="num" key={l}><b>{n}</b><span className="muted">{l}</span></div>)}</div>
+          <div className="chapters">{chapters.map(([k, h]) => log[k] && <div key={k} className="split"><h3 className="name">{h}</h3><p className="lede">{log[k]}</p></div>)}</div>
+          {bp && <div style={{ marginTop: 56 }}><LinkCard blue href={`/work/${slug}/blueprint/`} title="Read the full blueprint" text="The whole record: problem, product design, architecture, testing, security, deployment and what is still open. Read it whole, or as one role." /></div>}
+        </section>
+      )}
+
+      <section className="section split">
+        <h2 className="title">Under the hood</h2>
+        <div>
+          <div className="block stack-20">{nerd.label && <p className="pill">{nerd.label}</p>}<div className="lede stack-20"><Paras text={nerd.text.replace(/`/g, '')} /></div><p className="muted">{tech.blurb}</p></div>
+          {t?.ai?.length ? <div className="block"><h4>What the AI does</h4><ul className="lines">{t.ai.map((a) => <li key={a}>{a}</li>)}</ul></div> : null}
+          {steps.length > 0 && <div className="block"><h4>{proc.intro ?? 'Step by step'}</h4><ol className="lines">{steps.map((s) => <li key={s.label}><b>{s.label.charAt(0) + s.label.slice(1).toLowerCase()}.</b> <span className="muted">{s.text}</span></li>)}</ol></div>}
+          {proc.notes.length > 0 && <div className="block stack-20 muted">{proc.notes.map((n) => <p key={n}>{n}</p>)}</div>}
+          {t?.stack && <div className="block"><h4>Built with</h4><dl className="kv">{Object.entries(t.stack).filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{label(k)}</dt><dd>{v}</dd></div>)}</dl></div>}
+          {stack && <div className="block"><h4>Layer by layer</h4><dl className="kv">{stack.layers.filter((l) => stack.nodes.some((n) => n.layer === l.id)).map((l) => <div key={l.id}><dt>{l.label}</dt><dd className="pills">{stack.nodes.filter((n) => n.layer === l.id).map((n) => <span className="pill" key={n.id}>{n.label}</span>)}</dd></div>)}</dl>{stack.features?.length ? <ul className="lines" style={{ marginTop: 24 }}>{stack.features.map((f) => <li key={f}>{f}</li>)}</ul> : null}</div>}
+          {!t?.stack && !stack && <div className="block"><h4>Built with</h4><div className="pills">{p.tags.map((x) => <span className="pill" key={x}>{x}</span>)}</div></div>}
+          {(t?.run || t?.notes) && (
+            <div className="block">
+              {t.run && <details className="more"><summary className="name">Run it yourself</summary><div className="prose"><pre style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}><code>{t.run}</code></pre></div></details>}
+              {t.notes && <details className="more"><summary className="name">About these screens</summary><div className="muted" style={{ overflowWrap: 'anywhere' }}>{t.notes}</div></details>}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {thoughts.length > 0 && (
+        <section className="section">
+          <div className="head"><h2 className="title">The thinking behind it</h2></div>
+          <div className={`tiles ${thoughts.some((c) => notes[c.id].notebook) ? 'even' : 'one'}`}>
+            {thoughts.map((c) => <LinkCard key={c.id} href={`/thinking/${c.id}/`} title={sentence(c.title)} text={notes[c.id].hook} />)}
+            {thoughts.filter((c) => notes[c.id].notebook).map((c) => <LinkCard key={`${c.id}-nb`} href={`/thinking/${c.id}/notebook/`} title="The research notebook" text={`${notebookTitle[notes[c.id].notebook!]}. Every source captured and rated.`} />)}
+          </div>
+        </section>
+      )}
+
+      <section className="section">
+        <div className="head"><h2 className="title">Next up</h2><Link className="btn" href="/work/">All 32 builds</Link></div>
+        <div className="tiles three">{near.map((s) => <ToolTile key={s} slug={s} />)}</div>
+      </section>
+    </Shell>
+  );
 }
