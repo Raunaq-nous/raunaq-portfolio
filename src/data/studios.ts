@@ -101,4 +101,32 @@ export const studios: Record<string, Studio> = {
     name: 'Maate', line: 'Look after them from anywhere.', ask: 'Call Amma',
     screens: [['', 'Today', 'Four boxes for a day. One is still full.'], ['', 'After the call', 'She fell asleep. Now it is empty.', '.tab g[style*=pointer] >> nth=1'], ['#/amma/paper', 'Papers', 'It reads the note and asks about one word.'], ['#/amma/week', 'The week', 'What gets missed, and why.'], ['#/amma/story', 'The story', 'What a new doctor asks first.'], ['#/amma/ask', 'Ask', 'Answers from the papers, with the page.'], ['#/amma/people', 'Family', 'Who can see what.'], ['#/amma/doctor', 'A doctor', 'A door that closes by itself.'], ['#/amma/yours', 'Yours', 'Three questions, asked one at a time.'], ['#/amma/system', 'How it works', 'From a drawer of papers to four boxes.']],
   },
+  'momentum-os': {
+    name: 'Momentum', line: 'Start small enough, and the big thing falls.', ask: 'Push the first one',
+    screens: [['', 'The row', 'The thing you keep putting off is at the end.'], ['', 'Four down', 'Each one is only a bit bigger than the last.', '.rw rect[style*=pointer] >> nth=3'], ['#/essay/days', 'The days', 'How much a day is enough.'], ['#/essay/focus', 'Now', 'A clock you can see fall over.'], ['#/essay/habits', 'Every day', 'Miss one. Never miss two.'], ['#/essay/say', 'Say it', 'Plain words in, a day and a first step out.'], ['#/essay/life', 'Balance', 'This week, next to the week you wanted.'], ['#/essay/past', 'Knocked over', 'You have done this before.'], ['#/essay/system', 'How it works', 'From one sentence to a row that falls.']],
+  },
+  'career-os': {
+    name: 'Next Move', line: 'Which job is worth the jump?', ask: 'Look at the water',
+    screens: [['', 'The water', 'The nearer a stone, the more of it you can already do.'], ['#/noor/why', 'Why this one', 'What they ask for, next to what you have done.'], ['#/noor/page', 'One page', 'The same true page, in a new order.'], ['#/noor/words', 'The words', 'A first draft. Nothing leaves without a yes.'], ['#/noor/people', 'Who to ask', 'The shortest way to somebody there.'], ['#/noor/where', 'Where it is', 'Say what happened. It moves the card.'], ['#/noor/day', 'Try the job', 'A small piece of the real work, first.'], ['#/noor/system', 'How it works', 'From your story to the next stone.']],
+  },
+  'blueprint': {
+    name: 'Blueprint', line: 'From one paragraph to Monday morning.', ask: 'Watch it fold up',
+    screens: [['', 'The drawing', 'Lines are plans. Press play and they fold up.'], ['#/library/brief', 'The paragraph', 'Yellow is what it understood. Then it asks.'], ['#/library/pieces', 'The pieces', 'Each one small enough to start.'], ['#/library/order', 'The order', 'What comes first, and what cannot be late.'], ['#/library/check', 'Does it hold?', 'A helper whose only job is to break the plan.'], ['#/library/risk', 'What if', 'Pick a worry. See what it does to the last day.'], ['#/library/system', 'How it works', 'Four helpers that check each other.']],
+  },
+  'hyper-personalized-learning': {
+    name: 'Ink', line: 'A book that knows what you will forget.', ask: 'Let a month go by',
+    screens: [['', 'Your page', 'Each sentence is as dark as you still know it.'], ['#/lou/world', 'Your world', 'The same idea, in the words of your own day.'], ['#/lou/proof', 'The proof', 'The page it came from, next to the sentence.'], ['#/lou/ask', 'Ask me', 'Only what is about to fade.'], ['#/lou/when', 'The month', 'One stroke for each idea. A circle is a question.'], ['#/kofi/listen', 'Listen', 'It reads to you, and the page follows.'], ['#/lou/system', 'How it works', 'From a pile of sources to one book.']],
+  },
+  'portfolio-dashboard': {
+    name: 'Melon', line: 'Green outside. Look inside.', ask: 'Cut one open',
+    screens: [['', 'The stand', 'Every report says all fine. Cut one open.', '.hd .go'], ['#/play/inside', 'Inside', 'Each slice is a part of the job. Red is behind.'], ['#/play/seeds', 'Who fixes it', 'Every reason has a paper and a name.'], ['#/play/ask', 'Ask', 'It only answers with things that were counted.'], ['#/play/sum', 'The sum', 'Add first, then divide.'], ['#/play/late', 'The last day', 'Why there are two numbers.'], ['#/play/system', 'How it works', 'From the bills to the melon.']],
+  },
+  'approval-workflow-agents': {
+    name: 'Stamp', line: 'Everything is ready. A person decides.', ask: 'Send a request',
+    screens: [['', 'The desks', 'The red sheet is the request. Watch where it goes.'], ['#/soup/ready', 'Ready', 'The folder arrives with the answers in it.'], ['#/soup/decide', 'Decide', 'No helper can press these buttons.', '.bt .go'], ['#/soup/rules', 'Rules', 'It watches the clock, so nobody has to ask.'], ['#/soup/pile', 'The pile', 'Why a five minute question takes three weeks.'], ['#/soup/record', 'The record', 'Who said yes, and why.'], ['#/soup/system', 'How it works', 'Helpers prepare. Rules watch. People decide.']],
+  },
+  'readiness-checker': {
+    name: 'Packed', line: 'Find the gap before you leave.', ask: 'Pack the suitcase',
+    screens: [['', 'The suitcase', 'Seven files say how it is going.'], ['#/pool/proof', 'The proof', 'It only packs what it can prove.'], ['#/pool/find', 'Find', 'Plain word search, on your own computer.'], ['#/pool/rules', 'The rules', 'Write a sentence and see how it reads.'], ['#/pool/trust', 'Trust it?', 'The same pages, read by a person.'], ['#/sea/proof', 'Another one', 'A school trip to the sea.'], ['#/pool/system', 'How it works', 'The files stay on your computer.']],
+  },
 };

@@ -78,5 +78,5 @@ export const craft: [string, string][] = [
   ['Satellites and control', 'Attitude control for a nano-satellite at 28,800 km/hr.'],
   ['Cricket, read ball by ball', 'The idea behind Good Call, which began as Hitman.'],
   ['Caring from a distance', 'The reason behind Maate.'],
-  ['Systems, not motivation', 'The tagline of Momentum OS.'],
+  ['Systems, not motivation', 'The tagline of Momentum.'],
 ];
