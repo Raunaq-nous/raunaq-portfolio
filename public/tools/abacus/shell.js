@@ -1,0 +1,50 @@
+// The abacus itself: every belief is a rod, the worth is what the beads add up to, and the books open underneath.
+import { html, Icon, Composer, Body, useState, useEffect, short } from './kit/tool.js';
+import { run, inputs, shift } from './model.js';
+import { M, model, LEVERS, show, Mark } from './tool.js';
+
+// What one belief alone would have to be for the offer to be the right price.
+export const mustBelieve = (c, d, offer) => { const base = shift(inputs(c), d), gap = (k, x) => run(shift(base, { [k]: x })).ev - offer;
+  const solve = (k, a, b) => { if (!(gap(k, a) * gap(k, b) < 0)) return null; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; gap(k, a) * gap(k, m) <= 0 ? (b = m) : (a = m); } return (a + b) / 2; };
+  const pts = (v) => (Math.abs(v) * 100).toFixed(1);
+  const say = { growth: (v) => `Sales grow ${pts(v)} points ${v < 0 ? 'slower' : 'faster'}, every year`, cogs: (v) => `Delivery costs ${pts(v)}¢ ${v > 0 ? 'more' : 'less'} of every dollar`, sga: (v) => `Selling costs ${pts(v)}¢ ${v > 0 ? 'more' : 'less'} of every dollar`, beta: (v) => `It is ${v > 0 ? 'riskier' : 'safer'}: ${(base.beta + v).toFixed(2)}, not ${base.beta.toFixed(2)}` };
+  return [['growth', -0.3, 0.3], ['cogs', -0.3, 0.3], ['sga', -0.3, 0.3], ['beta', -0.6, 2.5]].map(([k, a, b]) => { const v = solve(k, a, 0) ?? solve(k, 0, b); return v == null ? null : { k, v, text: say[k](v) }; }).filter(Boolean); };
+
+const B = 34, W = 720;
+const Beads = ({ f, typical, label, still }) => { const n = Math.round(f * 10), x = f * (W - B), all = [...Array(10)].map((_, i) => (i < n ? i * B : W - (10 - i) * B)); const mv = still ? null : { transition: 'transform .35s cubic-bezier(.2,.9,.3,1)' };
+  return html`<svg viewBox=${`-14 0 ${W + 28} 46`} preserveAspectRatio="none" aria-hidden="true"><rect x="-14" y="20.5" width=${W + 28} height="4" rx="2" fill="url(#brass)"/><path raw d=${`M${typical * (W - B) + B / 2} 38v7`} stroke="#c9b98a" stroke-width="2"/>
+    ${all.map((p, i) => html`<g key=${i} style=${{ transform: `translateX(${p}px)`, ...mv }}><ellipse cx=${B / 2} cy="22" rx="15.6" ry="19" fill="url(#ivory)"/></g>`)}
+    <g key="me" class="me" style=${{ transform: `translateX(${x}px)` }}><ellipse cx=${B / 2} cy="22" rx="16.4" ry="20.5" fill="url(#lime)"/><ellipse cx=${B / 2 - 5} cy="13" rx="4" ry="5" fill="#fff" opacity=".55"/></g></svg>`; };
+const Defs = () => html`<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="ivory" cx=".36" cy=".28" r=".8"><stop offset="0" stop-color="#fffdf4"/><stop offset=".55" stop-color="#e6dcc3"/><stop offset="1" stop-color="#a2977b"/></radialGradient><radialGradient id="lime" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#b9f25a"/><stop offset=".5" stop-color="#7fd51d"/><stop offset="1" stop-color="#3f8a06"/></radialGradient><linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dda4"/><stop offset=".5" stop-color="#b9995a"/><stop offset="1" stop-color="#6d5628"/></linearGradient></defs></svg>`;
+
+export const Rods = ({ s, c, put = () => {}, still }) => { const a = model(s, c).a; return html`<div class="frame"><${Defs}/>${LEVERS.map(([k, name, , lo, hi, step]) => { const v = s.d[k] || 0, f = Math.max(0, Math.min(1, (v - lo) / (hi - lo))); return html`<label class=${`rod ${v ? 'moved' : ''}`} key=${k}><span class="n">${name}</span><span class="b"><${Beads} f=${f} typical=${-lo / (hi - lo)} still=${still}/><input type="range" aria-label=${name} min=${lo} max=${hi} step=${step} value=${v} onInput=${(e) => put({ d: { ...s.d, [k]: +e.target.value } })}/></span><span class="v num">${show(k, a)}</span></label>`; })}</div>`; };
+
+// One straight line of money, with your answer and the offer both standing on it.
+export const Line = ({ ev, offer, still }) => { const top = Math.max(ev, offer || 0, 1) * 1.28, X = (v) => Math.max(0, Math.min(100, (v / top) * 100)), stepv = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000].map((x) => x * 1e6).find((x) => top / x <= 8) || top / 6, near = offer && Math.abs(X(ev) - X(offer)) < 9;
+  return html`<div class=${`line ${still ? 'still' : ''} ${near ? (offer <= ev ? 'near' : 'near flip') : ''}`}><i class="gap" style=${{ left: Math.min(X(ev), X(offer || ev)) + '%', width: Math.abs(X(ev) - X(offer || ev)) + '%' }}></i>${Array.from({ length: Math.floor(top / stepv) + 1 }, (_, i) => html`<u style=${{ left: X(i * stepv) + '%' }}><span>${i ? '$' + (i * stepv) / 1e6 + 'M' : '0'}</span></u>`)}
+    ${offer ? html`<b class="o" style=${{ left: X(offer) + '%' }}><span>${near ? 'Offer' : `The offer, ${M(offer)}`}</span></b>` : null}<b class="w" style=${{ left: X(ev) + '%' }}><span>${near ? 'Worth' : `What it is worth, ${M(ev)}`}</span></b></div>`; };
+
+const Offer = ({ s, c, put }) => { const [t, set] = useState(null); const val = t ?? (s.offer ? (s.offer / 1e6).toFixed(s.offer % 1e6 ? 1 : 0) : ''); const save = () => { if (t != null) { const v = parseFloat(t); put({ offer: v > 0 ? v * 1e6 : null, tried: null }); set(null); } };
+  return html`<label class="offer">An offer of <span>$<input inputmode="decimal" aria-label="Offer in millions" value=${val} size=${Math.max(2, String(val).length)} onInput=${(e) => set(e.target.value.replace(/[^\d.]/g, ''))} onBlur=${save} onKeyDown=${(e) => e.key === 'Enter' && e.target.blur()}/>M</span></label>`; };
+
+export const Shell = ({ tool, c, cases = tool.cases, s, put = () => {}, step, show: notes = true, setShow, send = () => {}, reply, clear, open = () => {}, still, scroll = 0, rv }) => {
+  const [menu, setMenu] = useState(false), [ask, setAsk] = useState(''), [err, setErr] = useState(null); const m = model(s, c), base = run(inputs(c)).ev, moved = Object.values(s.d).some(Boolean), gap = s.offer ? m.ev - s.offer : 0, need = s.offer ? mustBelieve(c, {}, s.offer) : [], close = Math.abs(gap) < m.ev * 0.004;
+  useEffect(() => { setMenu(false); }, [c.id, step]);
+  const page = step || 'company', i = tool.steps.findIndex((x) => x.id === page), next = tool.steps[i + 1];
+  const own = (t) => { const r = tool.fresh(t); typeof r === 'string' ? setErr(r) : (setErr(null), open(r)); };
+  return html`<div class=${`abacus ${still ? 'held' : ''}`}><div class="roll" style=${scroll ? { transform: `translateY(${-scroll}px)` } : null}>
+    <header class="top"><a class="brand" href="#/"><${Mark}/>Abacus</a>
+      <div class="who"><button aria-expanded=${menu} onClick=${() => setMenu(!menu)}>${c.title}<${Icon} n="down" s=${15}/></button>${menu && html`<div class="menu rise">${cases.map((x) => html`<a href=${`#/${x.id}`} class=${x.id === c.id ? 'on' : ''}><span>${x.title}<small>${x.what || x.sector}</small></span><b class="num">${M(run(inputs(x)).ev)}</b></a>`)}<a href="#own" onClick=${(e) => { e.preventDefault(); setMenu(false); document.getElementById('own').scrollIntoView({ behavior: 'smooth' }); }}><span>Value your own</span></a></div>`}</div>
+      <form class="tape" onSubmit=${(e) => { e.preventDefault(); if (ask.trim()) { send(ask.trim()); setAsk(''); } }}><input aria-label="Ask Abacus" placeholder="What if they get paid 15 days sooner?" value=${s.typing ?? ask} onInput=${(e) => setAsk(e.target.value)}/><button aria-label="Ask"><${Icon} n="up" s=${16} w=${1.7}/></button>${reply && html`<div class="slip rise" role="status" key=${reply.id}><small>${reply.q}</small>${reply.a}<button class="icon" type="button" aria-label="Close" onClick=${clear}><${Icon} n="x" s=${14}/></button></div>`}</form>
+      <a class="lnk" href=${`#/${c.id}/system`}>How it works</a><a class="lnk" href=${tool.classic.href}>${tool.classic.label}</a><span class="now num" aria-hidden="true">${M(m.ev)}</span></header>
+    <section class="bench"><div class="say"><p class="co">${c.what && c.title === c.name ? `${c.name}, ${c.what}` : c.title}</p><h1><small>is worth</small><span class="num">${M(m.ev)}</span></h1>
+        ${moved ? html`<p class="was">${m.ev >= base ? 'Up' : 'Down'} ${M(Math.abs(m.ev - base))} from the usual beliefs. <button onClick=${() => put({ d: {}, tried: null })}>Put the beads back</button></p>` : html`<p class="was">if you believe what is usual for its industry.</p>`}
+        <div class="deal"><${Offer} s=${s} c=${c} put=${put}/>${s.offer ? html`<span class="gapt">${close ? 'is right, if you believe this.' : gap > 0 ? `is ${M(gap)} too low.` : `is ${M(-gap)} more than it is worth.`}</span>` : html`<span class="gapt">Type one to test it.</span>`}</div>
+        ${need.length > 0 && html`<div class="need"><p>For it to be right, you would have to believe one of these:</p>${need.map((x) => html`<button class=${s.tried === x.k ? 'on' : ''} aria-pressed=${s.tried === x.k} onClick=${() => put(s.tried === x.k ? { d: {}, tried: null } : { d: { [x.k]: x.v }, tried: x.k })}><i></i>${x.text}</button>`)}</div>`}</div>
+      <div class="inst"><p class="hint">Each rod is one belief. Drag the green bead and the answer changes.</p><${Rods} s=${s} c=${c} put=${(p) => put({ ...p, tried: null })} still=${still}/></div>
+      <${Line} ev=${m.ev} offer=${s.offer} still=${still}/></section>
+    <section class="book" id="book"><nav class="tabs" aria-label="The books">${tool.steps.map((x) => html`<a href=${`#/${c.id}/${x.id}`} class=${x.id === page ? 'on' : ''} aria-current=${x.id === page ? 'page' : null}>${x.label}</a>`)}</nav>
+      <div class="leaf"><div class="canvas"><div class="in"><${Body} tool=${tool} c=${c} s=${s} step=${page} put=${put} show=${notes} setShow=${setShow} still=${still} rv=${rv}/>${next && i >= 0 && !still && html`<a class="turn" href=${`#/${c.id}/${next.id}`}>Turn the page: ${next.label.toLowerCase()}<${Icon} n="right" s=${16}/></a>`}</div></div></div></section>
+    <section class="own" id="own"><div><h2>Put your own company on the rods</h2><p>Say what it does. Abacus starts from what is usual in that industry.</p><${Composer} big placeholder=${tool.ask} onSend=${own}/>${err && html`<p role="alert" class="err">${err}</p>`}</div></section>
+  </div></div>`; };
+export const scroll = (step) => { if (step) requestAnimationFrame(() => document.getElementById('book')?.scrollIntoView({ block: 'start' })); else scrollTo(0, 0); };

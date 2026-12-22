@@ -11,13 +11,15 @@ import { groupOf, order, statusLine, toolLine } from '@/data/tools';
 import { nerdBuckets, roomBuckets } from '@/data/buckets';
 import { curiosities } from '@/data/curiosities';
 import { notebookTitle, notes, sentence } from '@/data/notes';
+import { studios } from '@/data/studios';
+import Film from '@/components/Film';
 import { BLUEPRINT_OF } from '@/lib/blueprints';
-import { logOf, shotsOf, stackOf, tourOf } from '@/lib/tours';
+import { logOf, shotsOf, stackOf, studioShots, tourOf } from '@/lib/tours';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => projects.map((p) => ({ slug: p.slug }));
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  return { title: getProject(params.slug)?.name, description: toolLine[params.slug] };
+  return { title: studios[params.slug]?.name ?? getProject(params.slug)?.name, description: studios[params.slug]?.line ?? toolLine[params.slug] };
 }
 
 const chapters = [['why', 'Why I built it'], ['built', 'What I built'], ['broke', 'What broke'], ['tested', 'How I tested it'], ['learned', 'What I took away'], ['open', 'Still open']] as const;
@@ -33,7 +35,7 @@ const label = (s: string) => ({ ai: 'AI', frontend: 'Front end', backend: 'Back 
 export default function Tool({ params: { slug } }: { params: { slug: string } }) {
   const p = getProject(slug);
   if (!p) notFound();
-  const t = tourOf(slug), shots = shotsOf(slug, p.name), stack = stackOf(slug), bp = BLUEPRINT_OF[slug], log = logOf(bp);
+  const t = tourOf(slug), shots = shotsOf(slug, p.name), studio = studios[slug], fresh = studioShots(slug), stack = stackOf(slug), bp = BLUEPRINT_OF[slug], log = logOf(bp);
   const live = p.live ?? t?.live ?? null;
   const repo = p.github ?? (t?.repo ? `https://github.com/${t.repo}` : null);
   const nerd = splitSystemLabel(p.nerd), proc = parseProcess(p.process);
@@ -51,6 +53,7 @@ export default function Tool({ params: { slug } }: { params: { slug: string } })
   const near = [next, ...relatedProjects(p, 6).map((r) => r.slug), ...groupOf(slug).slugs].filter((s, i, a) => s !== slug && a.indexOf(s) === i).slice(0, 3);
   const facts: [string, string][] = [
     ['Status', statusLine[p.status]],
+    ...(studio && studio.name !== p.name ? [['First called', p.name] as [string, string]] : []),
     ['Part of', groupOf(slug).label],
     ['Field', p.category],
     ['AI used', tech.label],
@@ -61,18 +64,19 @@ export default function Tool({ params: { slug } }: { params: { slug: string } })
   return (
     <Shell>
       <div className="top">
-        <h1 className={`display${p.name.length > 24 ? ' long' : ''}`}>{p.name}</h1>
-        <p className="lede">{toolLine[slug]}</p>
+        <h1 className={`display${(studio?.name ?? p.name).length > 24 ? ' long' : ''}`}>{studio?.name ?? p.name}</h1>
+        <p className="lede">{studio?.line ?? toolLine[slug]}</p>
         <div className="btns">
-          {live && <Btn href={live} primary>Open the live app</Btn>}
-          {t?.demo && <Btn href="#demo" primary={!live}>Watch the demo</Btn>}
-          {!t?.demo && shots.length > 0 && <Btn href="#screens" primary={!live}>See the screens</Btn>}
+          {studio && <a className="btn primary" href={asset(`/tools/${slug}/index.html`)}>{studio.ask}</a>}
+          {live && <Btn href={live} primary={!studio}>Open the live app</Btn>}
+          {t?.demo && !studio && <Btn href="#demo" primary={!live}>Watch the demo</Btn>}
+          {!t?.demo && shots.length > 0 && <Btn href="#screens" primary={!live && !studio}>See the screens</Btn>}
           {log && <Btn href="#story">How it was built</Btn>}
           {repo && <Btn href={repo}>Code</Btn>}
         </div>
       </div>
 
-      <div className="toolhero"><Signature slug={slug} /></div>
+      {studio ? <Film slug={slug} name={studio.name} /> : <div className="toolhero"><Signature slug={slug} /></div>}
       <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
 
       <section className="section split">
@@ -84,16 +88,23 @@ export default function Tool({ params: { slug } }: { params: { slug: string } })
         </div>
       </section>
 
-      {shots.length > 0 && (
+      {fresh.length > 0 && (
         <section className="section" id="screens">
-          <div className="head"><h2 className="title">The screens</h2>{demoCase && <p className="muted">These use made-up demo cases, so no client data appears.</p>}</div>
+          <div className="head"><h2 className="title">The screens</h2><p className="muted">The people and companies in them are made up.</p></div>
+          <Shots shots={fresh} name={studio.name} />
+        </section>
+      )}
+
+      {shots.length > 0 && (
+        <section className="section" id={studio ? 'first-version' : 'screens'}>
+          <div className="head"><h2 className="title">{studio ? 'The first version' : 'The screens'}</h2>{demoCase && <p className="muted">These use made-up demo cases, so no client data appears.</p>}</div>
           <Shots shots={shots} name={p.name} />
         </section>
       )}
 
       {t?.demo && (
         <section className="section" id="demo">
-          <div className="head"><h2 className="title">Watch it run</h2><p className="muted">Recorded from the running app.</p></div>
+          <div className="head"><h2 className="title">{studio ? 'The first version, running' : 'Watch it run'}</h2><p className="muted">Recorded from the running app.</p></div>
           <video className="film" src={asset(`/${t.demo}`)} poster={t.poster ? asset(`/${t.poster}`) : undefined} controls playsInline preload="none" />
         </section>
       )}

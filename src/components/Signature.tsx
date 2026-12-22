@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { studios } from '@/data/studios';
 import { Img } from './ui';
 
 // One visual per tool. Either a piece of artwork from the Figma page or a small, real moment from
@@ -181,5 +182,6 @@ function Bars5() {
 }
 
 export default function Signature({ slug }: { slug: string }) {
+  if (studios[slug]) return <Art src={`/media/art/tools/${slug}.webp`} />;
   return (sig[slug] ?? sig.compute)();
 }

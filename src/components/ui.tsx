@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { asset } from '@/lib/asset';
 import { toolLine } from '@/data/tools';
+import { studios } from '@/data/studios';
 import { getProject } from '@/data/projects';
 import Signature from './Signature';
 import { ArrowNE, GITHUB, LINKEDIN } from './links';
@@ -34,8 +35,8 @@ export function ToolTile({ slug, line }: { slug: string; line?: string }) {
     <Link className="tile" href={`/work/${slug}/`}>
       <Signature slug={slug} />
       <div className="cap">
-        <h3 className="name">{p.name}</h3>
-        <p>{line ?? toolLine[slug]}</p>
+        <h3 className="name">{studios[slug]?.name ?? p.name}</h3>
+        <p>{line ?? studios[slug]?.line ?? toolLine[slug]}</p>
       </div>
     </Link>
   );
