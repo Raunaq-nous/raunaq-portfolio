@@ -4,9 +4,12 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import HeroReel from '@/components/HeroReel';
 import HashMoves from '@/components/HashMoves';
+import GitHub from '@/components/GitHub';
+import Stars from '@/components/Stars';
 import Rail from '@/components/Rail';
 import { Img, ToolTile } from '@/components/ui';
 import { groups } from '@/data/tools';
+import { studios } from '@/data/studios';
 import { getProject } from '@/data/projects';
 import { asks, notes, roleShort, sentence } from '@/data/notes';
 import { curiosities } from '@/data/curiosities';
@@ -31,6 +34,7 @@ export default function Home() {
       <HashMoves />
       <div className="hero">
         <Nav />
+        <Stars slim />
         <HeroReel />
         <div className="foot">
           <h1 className="wordmark">raunaq rakesh</h1>
@@ -54,13 +58,15 @@ export default function Home() {
           <div className="tiles c"><ToolTile slug="maate" /><ToolTile slug="watchtower" /></div>
         </section>
 
+        <GitHub />
+
         <section className="section">
           <div className="head"><h2 className="display"><Link href="/work/">All 32 builds</Link></h2></div>
           <div className="index">
             {groups.map((g) => (
               <div key={g.id}>
                 <h3>{g.label}, {g.slugs.length}</h3>
-                <ul className={g.slugs.length > 12 ? 'cols' : ''}>{g.slugs.map((s) => <li key={s}><Link href={`/work/${s}/`}>{getProject(s)!.name}</Link></li>)}</ul>
+                <ul className={g.slugs.length > 12 ? 'cols' : ''}>{g.slugs.map((s) => <li key={s}><Link href={`/work/${s}/`}>{studios[s]?.name ?? getProject(s)!.name}</Link></li>)}</ul>
               </div>
             ))}
           </div>
@@ -109,7 +115,7 @@ export default function Home() {
 }
 
 function PinLayer() {
-  return <>{pins.map(([s, x, y]) => <Link key={s} className="pin" href={`/work/${s}/`} style={{ left: `${x}%`, top: `calc((100% - 77px) * ${y / 100})` }}>{getProject(s)!.name}</Link>)}</>;
+  return <>{pins.map(([s, x, y]) => <Link key={s} className="pin" href={`/work/${s}/`} style={{ left: `${x}%`, top: `calc((100% - 77px) * ${y / 100})` }}>{studios[s]?.name ?? getProject(s)!.name}</Link>)}</>;
 }
 function Think({ href, art, title, sub }: { href: string; art: string; title: string; sub: string }) {
   return <Link href={href} className="tile think"><div className="vis"><Img className="fill" src={`/media/art/${art}.webp`} alt="" /></div><div className="cap"><h3 className="name">{title}</h3><p>{sub}</p></div></Link>;
