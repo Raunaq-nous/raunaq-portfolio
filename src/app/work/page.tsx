@@ -32,8 +32,9 @@ export default function Work() {
           </section>
         );
       })}
-      <section className="section"><div className="tiles even">
-        <LinkCard blue href="/thinking/build-log/" title="What fourteen builds taught me" text="The same problems kept turning up in different clothes. This is the log." />
+      <section className="section"><div className="tiles three">
+        <LinkCard blue href="/work/architecture/" title="All 32 architectures" text="One diagram for every tool, in the same three layers. Open it, zoom in and follow a path." />
+        <LinkCard href="/thinking/build-log/" title="What fourteen builds taught me" text="The same problems kept turning up in different clothes. This is the log." />
         <LinkCard href="/thinking/method/" title="How the builds are made" text="The shared method, the vocabulary and the maths, written so each tool can be built again from scratch." />
       </div></section>
     </Shell>
