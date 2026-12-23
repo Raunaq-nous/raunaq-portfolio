@@ -8,7 +8,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
 /** The tool in use, screen by screen, with the words beside it. Press any part of the script to jump there. */
 export default function Walkthrough({ slug, name, walk }: { slug: string; name: string; walk: Walk }) {
   const v = useRef<HTMLVideoElement>(null), [on, set] = useState(false), [now, tick] = useState(-1), at = (f: string) => asset(`/media/projects/${slug}/demo-tour.${f}`);
-  const go = (t: number) => { const x = v.current; if (!x) return; set(true); x.currentTime = t + 0.05; void x.play(); };
+  const go = (t: number) => { const x = v.current; if (!x) return; set(true); const jump = () => { x.currentTime = t + 0.05; }; if (x.readyState) jump(); else x.addEventListener('loadedmetadata', jump, { once: true }); void x.play(); };
   return (
     <div className="walk">
       <div className="movie">
