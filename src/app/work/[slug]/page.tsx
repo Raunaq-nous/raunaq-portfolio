@@ -13,6 +13,8 @@ import { curiosities } from '@/data/curiosities';
 import { notebookTitle, notes, sentence } from '@/data/notes';
 import { studios } from '@/data/studios';
 import Film from '@/components/Film';
+import Walkthrough, { type Walk } from '@/components/Walkthrough';
+import walks from '@/data/walkthroughs.json';
 import Architecture from '@/components/Architecture';
 import { architectures } from '@/data/architectures';
 import { BLUEPRINT_OF } from '@/lib/blueprints';
@@ -37,7 +39,7 @@ const label = (s: string) => ({ ai: 'AI', frontend: 'Front end', backend: 'Back 
 export default function Tool({ params: { slug } }: { params: { slug: string } }) {
   const p = getProject(slug);
   if (!p) notFound();
-  const t = tourOf(slug), shots = shotsOf(slug, p.name), studio = studios[slug], fresh = studioShots(slug), stack = stackOf(slug), bp = BLUEPRINT_OF[slug], arch = architectures[slug], log = logOf(bp);
+  const t = tourOf(slug), shots = shotsOf(slug, p.name), studio = studios[slug], fresh = studioShots(slug), stack = stackOf(slug), bp = BLUEPRINT_OF[slug], arch = architectures[slug], walk = (walks as Record<string, Walk>)[slug], log = logOf(bp);
   const live = p.live ?? t?.live ?? null;
   const repo = p.github ?? (t?.repo ? `https://github.com/${t.repo}` : null);
   const nerd = splitSystemLabel(p.nerd), proc = parseProcess(p.process);
@@ -70,6 +72,7 @@ export default function Tool({ params: { slug } }: { params: { slug: string } })
         <p className="lede">{studio?.line ?? toolLine[slug]}</p>
         <div className="btns">
           {studio && <a className="btn primary" href={asset(`/tools/${slug}/index.html`)}>{studio.ask}</a>}
+          {walk && <Btn href="#walkthrough">Watch the walkthrough</Btn>}
           {live && <Btn href={live} primary={!studio}>Open the live app</Btn>}
           {t?.demo && !studio && <Btn href="#demo" primary={!live}>Watch the demo</Btn>}
           {!t?.demo && shots.length > 0 && <Btn href="#screens" primary={!live && !studio}>See the screens</Btn>}
@@ -90,6 +93,13 @@ export default function Tool({ params: { slug } }: { params: { slug: string } })
           {extra.map((x) => <p key={x} className="muted">{x}</p>)}
         </div>
       </section>
+
+      {walk && (
+        <section className="section" id="walkthrough">
+          <div className="head"><div><h2 className="title">How it works, screen by screen</h2><p className="muted" style={{ marginTop: 10 }}>The real tool, in use. Press any part of the script to jump there.</p></div></div>
+          <Walkthrough slug={slug} name={studio?.name ?? p.name} walk={walk} />
+        </section>
+      )}
 
       {fresh.length > 0 && (
         <section className="section" id="screens">

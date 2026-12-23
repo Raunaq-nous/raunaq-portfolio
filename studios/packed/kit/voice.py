@@ -6,7 +6,7 @@ Writes voice.json (when every line starts and ends), captions.vtt and voice.wav.
 Mix: rumble removed, mud eased, presence lifted, gentle compression, room tail,
 then a soft music bed that ducks under the voice, mastered to -16 LUFS.
 """
-import argparse, json, subprocess, sys
+import argparse, hashlib, json, os, subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
@@ -58,13 +58,19 @@ def main():
     a = argparse.ArgumentParser(); a.add_argument("script"); a.add_argument("out"); a.add_argument("--model"); a.add_argument("--voices"); a.add_argument("--mix", action="store_true"); a = a.parse_args(); out = Path(a.out); s = json.loads(Path(a.script).read_text())
     if not a.mix:
         k = Kokoro(a.model, a.voices); v = sum(k.get_voice_style(n) * w for n, w in s["voice"].items()); t = 0; scenes, dry, cap = [], [], []
+        def speak(x, sp):  # LINES=<folder> keeps every spoken line, so an edit only voices what changed
+            c = os.environ.get("LINES"); f = c and Path(c) / (hashlib.md5(f"{x}|{sp}|{s['voice']}".encode()).hexdigest() + ".npy")
+            if f and f.exists(): return np.load(f)
+            y = k.create(x, voice=v, speed=sp, lang="en-us")[0]
+            if f: np.save(f, y)
+            return y
         def said(x):  # "say" in the script spells a name the way it sounds; captions keep the real spelling
             for w, h in s.get("say", {}).items(): x = x.replace(w, h)
             return x
         for sc in s["scenes"]:
             at = sc["lead"]; lines = []
             for text, sp, *gap in sc["lines"]:
-                y = level(trim(k.create(said(text), voice=v, speed=sp * s["speed"], lang="en-us")[0])); d = len(y) / SR; dry.append((t + at, y)); lines.append([round(at, 3), round(at + d, 3)]); cap.append((t + at, t + at + d, text)); at += d + (gap[0] if gap else 0)
+                y = level(trim(speak(said(text), sp * s["speed"]))); d = len(y) / SR; dry.append((t + at, y)); lines.append([round(at, 3), round(at + d, 3)]); cap.append((t + at, t + at + d, text)); at += d + (gap[0] if gap else 0)
             scenes.append(dict(id=sc["id"], start=round(t, 3), length=round(at + sc["tail"], 3), lines=lines)); t += at + sc["tail"]
         x = np.zeros(int(t * SR) + SR)
         for at, y in dry: i = int(at * SR); x[i:i + len(y)] += y
