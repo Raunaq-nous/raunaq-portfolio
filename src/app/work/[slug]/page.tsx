@@ -13,6 +13,8 @@ import { curiosities } from '@/data/curiosities';
 import { notebookTitle, notes, sentence } from '@/data/notes';
 import { studios } from '@/data/studios';
 import Film from '@/components/Film';
+import Architecture from '@/components/Architecture';
+import { architectures } from '@/data/architectures';
 import { BLUEPRINT_OF } from '@/lib/blueprints';
 import { logOf, shotsOf, stackOf, studioShots, tourOf } from '@/lib/tours';
 
@@ -35,7 +37,7 @@ const label = (s: string) => ({ ai: 'AI', frontend: 'Front end', backend: 'Back 
 export default function Tool({ params: { slug } }: { params: { slug: string } }) {
   const p = getProject(slug);
   if (!p) notFound();
-  const t = tourOf(slug), shots = shotsOf(slug, p.name), studio = studios[slug], fresh = studioShots(slug), stack = stackOf(slug), bp = BLUEPRINT_OF[slug], log = logOf(bp);
+  const t = tourOf(slug), shots = shotsOf(slug, p.name), studio = studios[slug], fresh = studioShots(slug), stack = stackOf(slug), bp = BLUEPRINT_OF[slug], arch = architectures[slug], log = logOf(bp);
   const live = p.live ?? t?.live ?? null;
   const repo = p.github ?? (t?.repo ? `https://github.com/${t.repo}` : null);
   const nerd = splitSystemLabel(p.nerd), proc = parseProcess(p.process);
@@ -72,6 +74,7 @@ export default function Tool({ params: { slug } }: { params: { slug: string } })
           {t?.demo && !studio && <Btn href="#demo" primary={!live}>Watch the demo</Btn>}
           {!t?.demo && shots.length > 0 && <Btn href="#screens" primary={!live && !studio}>See the screens</Btn>}
           {log && <Btn href="#story">How it was built</Btn>}
+          {arch && <Btn href="#architecture">Architecture</Btn>}
           {repo && <Btn href={repo}>Code</Btn>}
         </div>
       </div>
@@ -130,6 +133,14 @@ export default function Tool({ params: { slug } }: { params: { slug: string } })
           <div className="nums">{log.stats.map(([n, l]) => <div className="num" key={l}><b>{n}</b><span className="muted">{l}</span></div>)}</div>
           <div className="chapters">{chapters.map(([k, h]) => log[k] && <div key={k} className="split"><h3 className="name">{h}</h3><p className="lede">{log[k]}</p></div>)}</div>
           {bp && <div style={{ marginTop: 56 }}><LinkCard blue href={`/work/${slug}/blueprint/`} title="Read the full blueprint" text="The whole record: problem, product design, architecture, testing, security, deployment and what is still open. Read it whole, or as one role." /></div>}
+        </section>
+      )}
+
+      {arch && (
+        <section className="section" id="architecture">
+          <div className="head"><div><h2 className="title">The architecture</h2><p className="muted" style={{ marginTop: 10 }}>Who uses it, what does the work, and what it runs on.</p></div><Link className="btn" href="/work/architecture/">All 32 architectures</Link></div>
+          <Architecture slug={slug} name={studio?.name ?? p.name} title={arch.title} w={arch.w} h={arch.h} />
+          <div className="feats two">{arch.notes.map(([h, x]) => <div key={h}><h3 className="name">{h}</h3>{x.map((y) => <p key={y}>{y}</p>)}</div>)}</div>
         </section>
       )}
 
