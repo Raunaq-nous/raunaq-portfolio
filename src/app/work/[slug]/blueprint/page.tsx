@@ -7,13 +7,15 @@ import { BLUEPRINT_OF, VIEWS, renderBlueprint } from '@/lib/blueprints';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => Object.keys(BLUEPRINT_OF).map((slug) => ({ slug }));
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  return { title: `${getProject(params.slug)!.name} blueprint` };
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  return { title: `${getProject(slug)!.name} blueprint` };
 }
 /** The write-up opens with its own title, headline and summary table; the page header already shows all three. */
 const rest = (h: string) => h.replace(/<h2[\s\S]*?<\/h2>/, '').replace(/<blockquote>[\s\S]*?<\/blockquote>/, '').replace(/<div class="bp-scroll"[^>]*>\s*<table>[\s\S]*?<\/table>\s*<\/div>/, '');
 
-export default function Blueprint({ params: { slug } }: { params: { slug: string } }) {
+export default async function Blueprint({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   const p = getProject(slug)!;
   const b = renderBlueprint(BLUEPRINT_OF[slug]);
   const over = Object.entries(b.meta.overview ?? {});

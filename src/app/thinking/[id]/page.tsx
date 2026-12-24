@@ -15,9 +15,11 @@ import { renderNotebook } from '@/lib/notebooks';
 export const dynamicParams = false;
 export const generateStaticParams = () => curiosities.map((c) => ({ id: c.id }));
 const get = (id: string) => curiosities.find((c) => c.id === id)!;
-export function generateMetadata({ params }: { params: { id: string } }): Metadata { return { title: sentence(get(params.id).title), description: notes[params.id].hook }; }
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params; return { title: sentence(get(id).title), description: notes[id].hook }; }
 
-export default function Curiosity({ params: { id } }: { params: { id: string } }) {
+export default async function Curiosity({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const c = get(id), n = notes[id];
   const threads = researchThreads.filter((t) => t.id === c.thread || (id === 'agentic-ai-industries' && t.id !== 'career-simulation'));
   const nb = n.notebook ? renderNotebook(n.notebook, id) : null;

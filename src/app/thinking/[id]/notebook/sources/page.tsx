@@ -8,9 +8,11 @@ import { notebookSources } from '@/lib/notebooks';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => Object.values(notebookHome).map((id) => ({ id }));
-export function generateMetadata({ params }: { params: { id: string } }): Metadata { return { title: `${notebookTitle[notes[params.id].notebook!]}, sources` }; }
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params; return { title: `${notebookTitle[notes[id].notebook!]}, sources` }; }
 
-export default function Sources({ params: { id } }: { params: { id: string } }) {
+export default async function Sources({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const nb = notes[id].notebook!, list = notebookSources(nb);
   const by = (l: string) => list.filter((s) => s.level === l).length;
   return (

@@ -23,8 +23,9 @@ import { logOf, shotsOf, stackOf, studioShots, tourOf } from '@/lib/tours';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => projects.map((p) => ({ slug: p.slug }));
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  return { title: studios[params.slug]?.name ?? getProject(params.slug)?.name, description: studios[params.slug]?.line ?? toolLine[params.slug] };
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  return { title: studios[slug]?.name ?? getProject(slug)?.name, description: studios[slug]?.line ?? toolLine[slug] };
 }
 
 const chapters = [['why', 'Why I built it'], ['built', 'What I built'], ['broke', 'What broke'], ['tested', 'How I tested it'], ['learned', 'What I took away'], ['open', 'Still open']] as const;
@@ -37,7 +38,8 @@ function feature(f: string) {
 const echoes = (x: string, page: string) => { const w = (v: string) => v.toLowerCase().match(/[a-z0-9]{4,}/g) ?? []; const have = new Set(w(page)); return w(x).filter((k) => have.has(k)).length / Math.max(1, w(x).length) > 0.95; };
 const label = (s: string) => ({ ai: 'AI', frontend: 'Front end', backend: 'Back end', data: 'Data', deploy: 'Deployment' } as Record<string, string>)[s] ?? s.charAt(0).toUpperCase() + s.slice(1);
 
-export default function Tool({ params: { slug } }: { params: { slug: string } }) {
+export default async function Tool({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   const p = getProject(slug);
   if (!p) notFound();
   const t = tourOf(slug), shots = shotsOf(slug, p.name), studio = studios[slug], fresh = studioShots(slug), stack = stackOf(slug), bp = BLUEPRINT_OF[slug], arch = architectures[slug], walk = (walks as Record<string, Walk>)[slug], log = logOf(bp);
