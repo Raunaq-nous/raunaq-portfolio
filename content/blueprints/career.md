@@ -1,6 +1,6 @@
 ---
 slug: "career"
-title: "Career Simulation"
+title: "Career Operating System"
 order: 2
 headline: "Matches a verified profile to openings and produces truthful, tailored applications by ranking real facts instead of writing new ones, and sends nothing without approval."
 overview:
@@ -11,7 +11,7 @@ overview:
   "Runs in": "E2 (small private server)"
   "Maturity": "L2 for one user; outcome (replies) not yet instrumented"
 ---
-## 2. Career Simulation {#career}
+## 2. Career Operating System {#career}
 
 > **Headline:** Matches a verified profile to openings and produces truthful, tailored applications by ranking real facts instead of writing new ones, and sends nothing without approval.
 

@@ -1,7 +1,7 @@
 // Films a walkthrough of a real tool: real clicks and typing, on a clock we own, cut to the voice.
 //   node tour.cjs <slug> <work dir> [STILLS=1]     needs plan.json + voice.json in the work dir (see tour.py)
 const { chromium } = require('playwright'), { spawn } = require('child_process'), fs = require('fs'), path = require('path');
-const [slug, dir] = process.argv.slice(2), FPS = 30, BASE = process.env.BASE || 'http://localhost:5240', still = !!process.env.STILLS;
+const [slug, dir] = process.argv.slice(2), FPS = 30, BASE = process.env.BASE || 'http://localhost:5240', still = !!process.env.STILLS, ROOT = process.env.ROOT || '', TOOL = process.env.TOOL || slug;
 const plan = JSON.parse(fs.readFileSync(dir + '/plan.json')), voice = JSON.parse(fs.readFileSync(dir + '/voice.json'));
 
 // Everything on the page that asks "what time is it" gets our answer.
@@ -70,7 +70,7 @@ const inPage = () => {
   await p.route('**/__stage', (r) => r.fulfill({ contentType: 'text/html', body: stage })); await p.route('**/__font.woff2', (r) => r.fulfill({ contentType: 'font/woff2', body: fs.readFileSync(process.env.FONT) }));
   await p.route('**/__art.webp', (r) => r.fulfill({ contentType: 'image/webp', body: fs.readFileSync(process.env.ART) }));
   await p.goto(BASE + '/__stage'); await p.evaluate(inPage); const main = voice.scenes.length - 2;
-  await p.evaluate(({ plan, main, src }) => { const c = (id, h, t) => { document.getElementById(id).innerHTML = '<div><h1></h1><p></p></div><img src="/__art.webp">'; document.querySelector(`#${id} h1`).textContent = h; document.querySelector(`#${id} p`).textContent = t; }; c('open', plan.name, plan.open); c('end', plan.name, plan.end); document.getElementById('dots').innerHTML = '<u><s></s></u>'.repeat(main); document.getElementById('f').src = src; }, { plan, main, src: `/tools/${slug}/index.html${plan.start}` });
+  await p.evaluate(({ plan, main, src }) => { const c = (id, h, t) => { document.getElementById(id).innerHTML = '<div><h1></h1><p></p></div><img src="/__art.webp">'; document.querySelector(`#${id} h1`).textContent = h; document.querySelector(`#${id} p`).textContent = t; }; c('open', plan.name, plan.open); c('end', plan.name, plan.end); document.getElementById('dots').innerHTML = '<u><s></s></u>'.repeat(main); document.getElementById('f').src = src; }, { plan, main, src: `${ROOT}/tools/${TOOL}/index.html${plan.start}` });
   await p.waitForFunction(() => { const w = document.getElementById('f').contentWindow; if (w.document.readyState !== 'complete' || !w.__tick) return false; if (w.document.body.innerText.length > 20) return true; w.__tick(16); return false; }); await p.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]));
   const css = () => p.evaluate(() => { const d = document.getElementById('f').contentWindow.document; if (!d.getElementById('__s')) { const s = d.createElement('style'); s.id = '__s'; s.textContent = 'html{scroll-behavior:auto!important}::-webkit-scrollbar{display:none}'; d.head.append(s); } }); await css();
 

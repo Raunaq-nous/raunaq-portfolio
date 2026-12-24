@@ -29,7 +29,7 @@ title: "Across all fourteen"
 | Tool | Now | Next |
 |---|---|---|
 | Hyper-Personalized Learning | E1 page, E7 phone | Learning platform for teams |
-| Career Simulation | E2 small server | E0 desktop option |
+| Career Operating System | E2 small server | E0 desktop option |
 | Prediction Scorer | Cloud development and CI (continuous integration: automatic build and test on every change) | E3 or E4 with managed PostgreSQL |
 | Land Records Verifier | E3 demo, E0 private mode | Offline desktop build |
 | Portfolio Dashboard | E3 serverless (code run per request by the host, with no server to manage) | E4 with connectors |

@@ -35,7 +35,7 @@ export const toolLine: Record<string, string> = {
   needle: 'Document intelligence for very tall stacks of paper.',
   'first-draft': 'Drafts a proposal from the client’s request and your past work.',
   'hyper-personalized-learning': 'A learning book written for one reader, from their own world.',
-  'career-os': 'Practise the decisions of a job before you have the job.',
+  'career-os': 'Your whole job search on one wall. See which job is next, and why.',
   'bhoomi-setu': 'Old papers say one thing, the survey says another. It shows where they disagree.',
   hitman: 'Make the call at the moment that matters. You are graded on the decision, not the result.',
   maate: 'Preventive health for the family.',
