@@ -266,13 +266,28 @@ Compresses what used to be a 3-4 week survey cycle into hours.`,
   {
     id: 'career-os',
     origin: 'independent',
-    name: 'Career Simulation',
+    name: 'Career Operating System',
     status: 'LIVE',
     type: 'PLATFORM',
-    tags: ['AI agents', 'simulation', 'personalization', 'careers'],
-    calm: 'An idea I cannot let go of, that you can learn a career faster by simulating it. It builds a plan around the roles and skills you are aiming for, then drops you into real-world scenarios so you build the reps without burning the years.',
-    nerd: '`career simulation engine`. Hyper-personalized skill graph, target-role decomposition, scenario generation, iterative feedback loop, and a digital avatar of the user profile.',
-    punchline: 'Compress years of showing up into a shorter stretch of actually doing.',
+    tags: ['AI agents', 'job fit', 'personalization', 'careers'],
+    calm: `Every job you save becomes a hold on one climbing wall. The colour says how far you have got. The size says how well it fits. The higher it hangs, the nearer you are to an offer. So the next move is something you can see, and not something you have to remember.
+
+The idea underneath is older than the wall. Experience should be measured in problems solved, not years served. The part you can use today finds the job, shows the gap and helps you prove what you have done. The next part lets you practise the real decisions of a job before you have it. It is designed and researched, and not built yet.`,
+    nerd: '`career operating system`. One verified profile, a posting parser, a five-part fit score with a reason and evidence for each mark, document generation limited to profile facts, an approval inbox in front of every send, and a skill planner that ranks gaps by how many saved jobs ask for them. The scenario engine on top of the skill graph is the next layer.',
+    process: `One job, from a link to an offer:
+
+1. READ: The posting is fetched or read from a file or photo, then split into needs, skills and warning signs.
+
+2. SCORE: Five parts are marked out of five: experience, direction, pay, culture and warning signs. Each mark carries its reason.
+
+3. WRITE: The resume, letters and notes are drafted from the profile only. A plain sentence changes a draft, and every version can be undone.
+
+4. APPROVE: Messages wait in the inbox. Nothing is sent until a person presses send.
+
+5. TRACK: A sentence such as "Priya called, second round on Tuesday" becomes a stage, a date, a contact and a reminder, after the person agrees.
+
+6. LEARN: The gaps of all saved jobs are counted together. The most wanted skill comes first, with steps and evidence.`,
+    punchline: 'Know which job is next, and why.',
     github: 'https://github.com/Raunaq-nous/TheWhiteKnight',
   },
   {

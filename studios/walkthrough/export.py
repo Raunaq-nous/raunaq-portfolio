@@ -3,7 +3,7 @@ import json, shutil, subprocess, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[2]; W = Path(sys.argv[1]); out = R / "src/data/walkthroughs.json"
 data = json.loads(out.read_text()) if out.exists() else {}
-for s in sys.argv[2:] or sorted(p.stem for p in (Path(__file__).parent / "scripts").glob("*.txt")):
+for s in sys.argv[2:] or sorted(p.stem for p in (Path(__file__).parent / "scripts").glob("*.txt") if not p.stem.endswith("-film")):
     w = W / s; m = R / "public/media/projects" / s
     if not (w / "tour.mp4").exists(): print("not filmed yet:", s); continue
     v, sc, pl = (json.loads((w / f).read_text()) for f in ("voice.json", "script.json", "plan.json"))

@@ -44,7 +44,7 @@ export const specs = {
     features: ['OCR over medical documents', 'AI summaries of health records'],
   },
   'career-os': {
-    features: ['Target-role decomposition', 'Scenario generation', 'Iterative feedback loop', 'Digital avatar of the user profile'],
+    features: ['Posting parser for links, files and photos', 'Five-part fit score with reasons', 'Drafts limited to profile facts', 'Approval inbox before every send', 'Skill planner ranked by demand'],
   },
   abacus: {
     nodes: [

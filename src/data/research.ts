@@ -49,7 +49,7 @@ export const researchThreads: ResearchThread[] = [
   {
     id: 'career-simulation',
     title: 'Compressing experience through simulation',
-    calm: 'Can you learn a role faster by simulating its decisions than by spending years in the seat. Ties to Next Move.',
+    calm: 'Can you learn a role faster by simulating its decisions than by spending years in the seat. Ties to the Career Operating System.',
     nerd: 'Scenario simulation engine on top of a personalized skill graph. Target roles decompose into competencies, which generate decision tasks. An iterative feedback loop scores choices and adapts the next scenario. The hypothesis is that deliberate practice via simulation compresses skill acquisition timelines.',
     tags: ['AI', 'simulation', 'careers'],
   },

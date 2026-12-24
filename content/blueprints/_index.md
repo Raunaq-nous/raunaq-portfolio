@@ -14,7 +14,7 @@ Each tool below is written so we can come back to it and build it again from scr
 | Tool | Headline | The maths that carries it |
 |---|---|---|
 | [Hyper-Personalized Learning](#learning) | A learning book written for one person, from their world, that proves every claim and schedules what they are about to forget. | Forgetting curve and spaced review; reading-time model |
-| [Career Simulation](#career) | Matches a verified profile to openings and produces truthful, tailored applications by ranking real facts instead of writing new ones. | Selection under a page budget (knapsack); reply-rate intervals |
+| [Career Operating System](#career) | Matches a verified profile to openings and produces truthful, tailored applications by ranking real facts instead of writing new ones. | Selection under a page budget (knapsack); reply-rate intervals |
 | [Prediction Scorer](#prediction) | Locks a forecast before the outcome is known, then grades it with proper scoring rules and receipts. | Brier score and its decomposition; sampling noise in calibration |
 | [Land Records Verifier](#records) | Reconciles messy, multilingual records and returns PASS, POTENTIAL ISSUE or INSUFFICIENT EVIDENCE with the source behind each finding. | Tolerance-based reconciliation; exact share arithmetic; hash chains |
 | [Portfolio Dashboard](#portfolio) | Shows which projects are slipping, why, and who owns the fix, with every number computed from records. | Earned value; sum-then-divide aggregation |

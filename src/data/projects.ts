@@ -22,7 +22,7 @@ const meta: Record<string, ProjectMeta> = {
   proposal: { slug: 'first-draft', category: 'Document generation' },
   'parents-health': { slug: 'maate', category: 'Preventive health' },
   hitman: { slug: 'hitman', category: 'Sport and prediction' },
-  'career-os': { slug: 'career-os', category: 'Careers and simulation' },
+  'career-os': { slug: 'career-os', category: 'Careers and job search' },
   'bhoomi-setu': { slug: 'bhoomi-setu', category: 'Land records and evidence' },
   'momentum-os': { slug: 'momentum-os', category: 'Personal productivity' },
   pit: { slug: 'pit', category: 'Capital projects research' },

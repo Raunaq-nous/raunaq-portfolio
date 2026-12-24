@@ -6,6 +6,6 @@ export const liveApps: LiveApp[] = [
   { slug: 'bhoomi-setu', url: 'https://bhoomi-setu-xi.vercel.app/', text: 'Check what your land papers agree on. Opens as BhoomiSetu, no sign-in.' },
   { slug: 'haus-nous', url: 'https://haus-nous.vercel.app/', text: 'Strategy tools and frameworks. No sign-in.' },
   { slug: 'maate', url: 'https://maate-web.vercel.app/', text: 'Your family’s health records in one place. You make an account first.' },
-  { slug: 'career-os', url: 'https://the-white-knight.vercel.app/', text: 'A job search run from one place. Opens as CareerOS, with an invite code.' },
+  { slug: 'career-os', url: 'https://the-white-knight.vercel.app/', text: 'Your whole job search on one wall. The live app needs an invite code. The one on its page here does not.' },
 ];
 export const liveUrl = (slug: string) => liveApps.find((a) => a.slug === slug)?.url ?? null;
