@@ -16,7 +16,9 @@ export const viewport: Viewport = { themeColor: '#ffffff' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+      {/* Calm or nerd, set before the first paint so a nerd reader never sees the calm page flash first. */}
+      <head><script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('rr-theme')==='nerd')document.documentElement.dataset.mode='nerd'}catch(e){}" }} /></head>
       <body>{children}</body>
     </html>
   );

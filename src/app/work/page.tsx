@@ -4,19 +4,32 @@ import { LinkCard, ToolTile } from '@/components/ui';
 import LiveApps from '@/components/LiveApps';
 import Stars from '@/components/Stars';
 import { groups } from '@/data/tools';
-import { calmBuckets, roomBuckets } from '@/data/buckets';
+import { calmBuckets, nerdBuckets, roomBuckets } from '@/data/buckets';
 
 export const metadata: Metadata = { title: 'All 32 builds', description: 'Every AI tool, each with its own page: what it does, the real screens, and how it was built.' };
 
 export default function Work() {
+  const all = groups.flatMap((g) => g.slugs);
+  const tech = nerdBuckets.map((b) => ({ b, slugs: all.filter((s) => roomBuckets[s]?.nerd === b.id) })).filter((x) => x.slugs.length);
   return (
     <Shell>
       <Top title="All 32 builds">
         <p className="lede">Every tool has its own page: what it does, the real screens, and how it was built. Fourteen of them tell the whole story, including what broke.</p>
-        <nav className="btns" aria-label="Groups">{groups.map((g) => <a key={g.id} className="btn" href={`#${g.id}`}>{g.label}, {g.slugs.length}</a>)}<a className="btn" href="#live">Live apps</a></nav>
+        <nav className="btns" aria-label="Groups" data-only="calm">{groups.map((g) => <a key={g.id} className="btn" href={`#${g.id}`}>{g.label}, {g.slugs.length}</a>)}<a className="btn" href="#live">Live apps</a></nav>
+        <nav className="btns" aria-label="AI technology" data-only="nerd">{tech.map(({ b, slugs }) => <a key={b.id} className="btn" href={`#ai-${b.id}`}>{b.label}, {slugs.length}</a>)}<a className="btn" href="#live">Live apps</a></nav>
       </Top>
       <section id="stars" style={{ paddingBottom: 'var(--section)' }}><div className="head"><div><h2 className="title">Star products</h2><p className="muted" style={{ marginTop: 10 }}>The two that everything else led to. Both are on their way here.</p></div></div><Stars /></section>
       <div style={{ paddingBottom: 'var(--section)' }}><LiveApps /></div>
+      <div data-only="nerd">
+        <div className="head"><div><h2 className="title">By AI technology</h2><p className="muted" style={{ marginTop: 10 }}>All 32 builds, grouped by the kind of AI each one mostly uses.</p></div></div>
+        {tech.map(({ b, slugs }) => (
+          <div key={b.id} id={`ai-${b.id}`} className="bucket">
+            <div className="stack-6"><h3 className="name">{b.label}</h3><p className="muted">{b.blurb}</p></div>
+            <div className={`tiles ${slugs.length === 1 ? 'one' : slugs.length % 3 === 0 ? 'three' : 'even'}`}>{slugs.map((s) => <ToolTile key={s} slug={s} />)}</div>
+          </div>
+        ))}
+      </div>
+      <div data-only="calm">
       {groups.map((g, gi) => {
         const buckets = calmBuckets.filter((b) => g.slugs.some((s) => roomBuckets[s].calm === b.id));
         return (
@@ -34,6 +47,7 @@ export default function Work() {
           </section>
         );
       })}
+      </div>
       <section className="section"><div className="tiles three">
         <LinkCard blue href="/work/architecture/" title="All 32 architectures" text="One diagram for every tool, in the same three layers. Open it, zoom in and follow a path." />
         <LinkCard href="/thinking/build-log/" title="What fourteen builds taught me" text="The same problems kept turning up in different clothes. This is the log." />
