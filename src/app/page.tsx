@@ -6,6 +6,7 @@ import HeroReel from '@/components/HeroReel';
 import HashMoves from '@/components/HashMoves';
 import GitHub from '@/components/GitHub';
 import Stars from '@/components/Stars';
+import LiveApps from '@/components/LiveApps';
 import Rail from '@/components/Rail';
 import { Img, ToolTile } from '@/components/ui';
 import { groups } from '@/data/tools';
@@ -57,6 +58,8 @@ export default function Home() {
           <div className="tiles b" style={{ marginTop: 56 }}><ToolTile slug="generative-scheduler" /><ToolTile slug="needle" /></div>
           <div className="tiles c"><ToolTile slug="maate" /><ToolTile slug="watchtower" /></div>
         </section>
+
+        <LiveApps />
 
         <GitHub />
 
