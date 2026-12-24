@@ -46,8 +46,8 @@ export default function Beyond() {
             <a href={p.url} target="_blank" rel="noopener noreferrer" className="vis cool" style={{ display: 'block' }} aria-label={`${p.formalTitle} on IEEE Xplore`}><span className="shot-in"><Img src={`/media/snapshots/paper-${p.id}.jpg`} alt="" w={1400} h={1018} /></span></a>
             <div className="cap stack-20">
               <h3 className="title" style={{ fontSize: 32 }}>{p.calmTitle}</h3>
-              <p className="lede" style={{ color: 'var(--ink)', fontSize: 18 }}>{p.calm}</p>
-              <details className="more"><summary className="name">The engineering version</summary><div className="stack-20"><p>{p.nerdTitle.replace(/^`[^`]+`:?\s*/, '').replace(/^./, (c) => c.toUpperCase())}</p><p>{p.nerd}</p></div></details>
+              <p className="lede" data-only="calm" style={{ color: 'var(--ink)', fontSize: 18 }}>{p.calm}</p>
+              <div className="stack-20" data-only="nerd"><p className="lede" style={{ color: 'var(--ink)', fontSize: 18 }}>{p.nerdTitle.replace(/^`[^`]+`:?\s*/, '').replace(/^./, (c) => c.toUpperCase())}</p><p>{p.nerd}</p></div>
               <dl className="kv"><div><dt>Title</dt><dd>{p.formalTitle}</dd></div><div><dt>Presented at</dt><dd>{p.conference}, {p.location}, {p.dates}</dd></div><div><dt>Authors</dt><dd>{p.authors.join(', ')}{p.leadAuthor ? ' (lead author: Raunaq Rakesh)' : ''}</dd></div><div><dt>DOI</dt><dd><a className="text-link" href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer">{p.doi}</a></dd></div></dl>
             </div>
           </article>

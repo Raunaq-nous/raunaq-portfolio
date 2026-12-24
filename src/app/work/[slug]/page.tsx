@@ -9,6 +9,7 @@ import { asset } from '@/lib/asset';
 import { getProject, parseProcess, projects, relatedProjects, splitSystemLabel } from '@/data/projects';
 import { groupOf, order, statusLine, toolLine } from '@/data/tools';
 import { nerdBuckets, roomBuckets } from '@/data/buckets';
+import { ToNerd } from '@/components/Mode';
 import { curiosities } from '@/data/curiosities';
 import { notebookTitle, notes, sentence } from '@/data/notes';
 import { studios } from '@/data/studios';
@@ -157,7 +158,11 @@ export default async function Tool({ params }: { params: Promise<{ slug: string 
         </section>
       )}
 
-      <section className="section split">
+      <section className="section split" data-only="calm">
+        <h2 className="title">Under the hood</h2>
+        <div className="lede"><ToNerd>How the AI works, the stack layer by layer, and how to run it yourself. That is the technical version, in nerd mode.</ToNerd></div>
+      </section>
+      <section className="section split" data-only="nerd">
         <h2 className="title">Under the hood</h2>
         <div>
           <div className="block stack-20">{nerd.label && <p className="pill">{nerd.label}</p>}<div className="lede stack-20"><Paras text={nerd.text.replace(/`/g, '')} /></div><p className="muted">{tech.blurb}</p></div>

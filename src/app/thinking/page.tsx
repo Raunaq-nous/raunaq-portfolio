@@ -23,7 +23,7 @@ export default function Curiosities() {
             <span className="leaf right"><span className="muted">{first.title}</span><span className="peek" dangerouslySetInnerHTML={{ __html: first.body.replace(/<sup>.*?<\/sup>/g, "").replace(/<\/?a\b[^>]*>/g, "") }} /><span className="count">{nb.entries} entries, {nb.sources} sources</span></span>
           </Link>); })}</div></section>
       <section className="section"><div className="head"><h2 className="display long">Open questions</h2></div>
-        <div>{researchThreads.map((t) => <details className="more" key={t.id} id={t.id}><summary className="title">{t.title}</summary><div className="stack-20"><p className="lede">{t.calm}</p><p className="muted">{t.nerd}</p><p><Link className="text-link" href={`/work/${threadBuild[t.id]}/`}>Where it shows up: {getProject(threadBuild[t.id])!.name}</Link></p></div></details>)}</div></section>
+        <div>{researchThreads.map((t) => <details className="more" key={t.id} id={t.id}><summary className="title">{t.title}</summary><div className="stack-20"><p className="lede" data-only="calm">{t.calm}</p><p className="lede" data-only="nerd">{t.nerd}</p><p><Link className="text-link" href={`/work/${threadBuild[t.id]}/`}>Where it shows up: {getProject(threadBuild[t.id])!.name}</Link></p></div></details>)}</div></section>
     </Shell>
   );
 }

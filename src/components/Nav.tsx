@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ArrowNE, GITHUB, LINKEDIN } from './links';
+import { ModeToggle } from './Mode';
 
 const items = [['/', 'Home'], ['/work/', 'Builds'], ['/strategy/', 'Strategy'], ['/beyond/', 'Beyond'], ['/thinking/', 'Curiosities']];
 
@@ -22,6 +23,7 @@ export default function Nav() {
           ))}
         </ul>
         <div className="btns">
+          <ModeToggle />
           <a className="btn gh" href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a className="btn primary" href={LINKEDIN} target="_blank" rel="noopener noreferrer">Message me<ArrowNE /></a>
         </div>
