@@ -9,10 +9,12 @@ import { renderNotebook } from '@/lib/notebooks';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => Object.values(notebookHome).map((id) => ({ id }));
-export function generateMetadata({ params }: { params: { id: string } }): Metadata { return { title: `${notebookTitle[notes[params.id].notebook!]}, research notebook` }; }
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params; return { title: `${notebookTitle[notes[id].notebook!]}, research notebook` }; }
 const day = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-export default function Notebook({ params: { id } }: { params: { id: string } }) {
+export default async function Notebook({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const nbId = notes[id].notebook!, nb = renderNotebook(nbId, id);
   return (
     <Shell>
