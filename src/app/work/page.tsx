@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Shell, { Top } from '@/components/Shell';
 import { LinkCard, ToolTile } from '@/components/ui';
+import LiveApps from '@/components/LiveApps';
 import Stars from '@/components/Stars';
 import { groups } from '@/data/tools';
 import { calmBuckets, roomBuckets } from '@/data/buckets';
@@ -12,9 +13,10 @@ export default function Work() {
     <Shell>
       <Top title="All 32 builds">
         <p className="lede">Every tool has its own page: what it does, the real screens, and how it was built. Fourteen of them tell the whole story, including what broke.</p>
-        <nav className="btns" aria-label="Groups">{groups.map((g) => <a key={g.id} className="btn" href={`#${g.id}`}>{g.label}, {g.slugs.length}</a>)}</nav>
+        <nav className="btns" aria-label="Groups">{groups.map((g) => <a key={g.id} className="btn" href={`#${g.id}`}>{g.label}, {g.slugs.length}</a>)}<a className="btn" href="#live">Live apps</a></nav>
       </Top>
       <section id="stars" style={{ paddingBottom: 'var(--section)' }}><div className="head"><div><h2 className="title">Star products</h2><p className="muted" style={{ marginTop: 10 }}>The two that everything else led to. Both are on their way here.</p></div></div><Stars /></section>
+      <div style={{ paddingBottom: 'var(--section)' }}><LiveApps /></div>
       {groups.map((g, gi) => {
         const buckets = calmBuckets.filter((b) => g.slugs.some((s) => roomBuckets[s].calm === b.id));
         return (

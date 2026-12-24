@@ -12,6 +12,7 @@ import { nerdBuckets, roomBuckets } from '@/data/buckets';
 import { curiosities } from '@/data/curiosities';
 import { notebookTitle, notes, sentence } from '@/data/notes';
 import { studios } from '@/data/studios';
+import { liveUrl } from '@/data/live';
 import Film from '@/components/Film';
 import Walkthrough, { type Walk } from '@/components/Walkthrough';
 import walks from '@/data/walkthroughs.json';
@@ -40,7 +41,7 @@ export default function Tool({ params: { slug } }: { params: { slug: string } })
   const p = getProject(slug);
   if (!p) notFound();
   const t = tourOf(slug), shots = shotsOf(slug, p.name), studio = studios[slug], fresh = studioShots(slug), stack = stackOf(slug), bp = BLUEPRINT_OF[slug], arch = architectures[slug], walk = (walks as Record<string, Walk>)[slug], log = logOf(bp);
-  const live = p.live ?? t?.live ?? null;
+  const live = liveUrl(slug);
   const repo = p.github ?? (t?.repo ? `https://github.com/${t.repo}` : null);
   const nerd = splitSystemLabel(p.nerd), proc = parseProcess(p.process);
   // The write-ups share sentences with the walkthroughs; each fact appears once per page.

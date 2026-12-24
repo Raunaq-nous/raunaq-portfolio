@@ -9,8 +9,6 @@ export interface Build {
   punchline: string;
   process?: string;
   github?: string;
-  /** Public demo deployment, when one exists. */
-  live?: string;
   /** Where the build came from: built during a role, or independently. */
   origin: 'bain' | 'aranca' | 'independent';
 }
@@ -276,7 +274,6 @@ Compresses what used to be a 3-4 week survey cycle into hours.`,
     nerd: '`career simulation engine`. Hyper-personalized skill graph, target-role decomposition, scenario generation, iterative feedback loop, and a digital avatar of the user profile.',
     punchline: 'Compress years of showing up into a shorter stretch of actually doing.',
     github: 'https://github.com/Raunaq-nous/TheWhiteKnight',
-    live: 'https://raunaq-nous.github.io/TheWhiteKnight',
   },
   {
     id: 'bhoomi-setu',
@@ -302,7 +299,6 @@ Compresses what used to be a 3-4 week survey cycle into hours.`,
 6. NEXT ACTION: A review packet and one practical next step. Nothing is ever submitted anywhere.`,
     punchline: 'Turns a pile of disagreeing land records into one traceable picture.',
     github: 'https://github.com/Raunaq-nous/Bhoomi-Setu',
-    live: 'https://bhoomi-setu-xi.vercel.app',
   },
   {
     id: 'momentum-os',
