@@ -1,7 +1,6 @@
-'use client';
-import { useState, type ReactNode } from 'react';
-/** The same idea at two depths. */
+import type { ReactNode } from 'react';
+import { ToNerd } from './Mode';
+/** The same idea at two depths: plain words in calm mode, the technical version in nerd mode. */
 export default function Layers({ plain, deep }: { plain: ReactNode; deep: ReactNode }) {
-  const [d, setD] = useState(false);
-  return <div className="layers"><div className="tabs" role="group" aria-label="How deep to go"><button type="button" aria-pressed={!d} onClick={() => setD(false)}>In my own words</button><button type="button" aria-pressed={d} onClick={() => setD(true)}>Under the hood</button></div><div className="stack-20" hidden={d}>{plain}</div><div className="stack-20" hidden={!d}>{deep}</div></div>;
+  return <div className="layers"><div className="stack-20" data-only="calm">{plain}<ToNerd>The technical version of this idea is in nerd mode.</ToNerd></div><div className="stack-20" data-only="nerd">{deep}</div></div>;
 }
