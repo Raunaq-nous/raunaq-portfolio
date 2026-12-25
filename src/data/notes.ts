@@ -29,7 +29,7 @@ export const notes: Record<string, Note> = {
     art: 'tree', since: '2025', kind: 'Builder',
     hook: 'Time served is a poor proxy for problems solved.',
     see: 'Two people with the same years can have learned very different amounts. The better unit is how many real problems you have pushed through.',
-    doing: 'The Career Operating System. The first half works today: it finds the job, shows the gap and helps you prove what you have done. The second half, where you practise the real decisions of a job before you have it, is designed and comes next.',
+    doing: 'COS, a career operating system. You practise hard moments from real work and see what each choice leads to. It writes you a book from your own work, finds the job, shows the gap and helps you prove what you have done.',
     built: ['career-os'], questions: [], notebook: 'career-os',
   },
   'ai-sports': {
