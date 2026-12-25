@@ -266,14 +266,16 @@ Compresses what used to be a 3-4 week survey cycle into hours.`,
   {
     id: 'career-os',
     origin: 'independent',
-    name: 'Career Operating System',
+    name: 'COS',
     status: 'LIVE',
     type: 'PLATFORM',
-    tags: ['AI agents', 'job fit', 'personalization', 'careers'],
-    calm: `Every job you save becomes a hold on one climbing wall. The colour says how far you have got. The size says how well it fits. The higher it hangs, the nearer you are to an offer. So the next move is something you can see, and not something you have to remember.
+    tags: ['AI agents', 'practice', 'personal learning', 'job fit', 'careers'],
+    calm: `COS is a career operating system. Experience should be measured in problems faced, not in years served. So it gives you hard moments from real work to try first: a colleague takes the credit, an offer is too low, you sent a client the wrong numbers. You choose what to do and see what it could mean this week and three years on. It counts the kinds of moments you have faced, not your years.
 
-The idea underneath is older than the wall. Experience should be measured in problems solved, not years served. The part you can use today finds the job, shows the gap and helps you prove what you have done. The next part lets you practise the real decisions of a job before you have it. It is designed and researched, and not built yet.`,
-    nerd: '`career operating system`. One verified profile, a posting parser, a five-part fit score with a reason and evidence for each mark, document generation limited to profile facts, an approval inbox in front of every send, and a skill planner that ranks gaps by how many saved jobs ask for them. The scenario engine on top of the skill graph is the next layer.',
+When a skill is missing, it writes you a short book with examples from your own work. Lines fade as you forget them, and it asks you just before one is gone.
+
+When you want a new job, every job you save becomes a hold on one climbing wall. The colour says how far you have got. The size says how well it fits. The higher it hangs, the nearer you are to an offer. So the next move is something you can see, and not something you have to remember. If you would rather play chess, one setting turns the wall into a board.`,
+    nerd: '`career operating system`. One verified profile, a posting parser, a five-part fit score with a reason and evidence for each mark, document generation limited to profile facts, an approval inbox in front of every send, a skill planner that ranks gaps by how many saved jobs ask for them, a personal learning book with spaced recall for each line, and practice moments with a short and a long consequence for every choice. The interface has two looks, climbing and chess, on one set of data.',
     process: `One job, from a link to an offer:
 
 1. READ: The posting is fetched or read from a file or photo, then split into needs, skills and warning signs.
@@ -286,8 +288,10 @@ The idea underneath is older than the wall. Experience should be measured in pro
 
 5. TRACK: A sentence such as "Priya called, second round on Tuesday" becomes a stage, a date, a contact and a reminder, after the person agrees.
 
-6. LEARN: The gaps of all saved jobs are counted together. The most wanted skill comes first, with steps and evidence.`,
-    punchline: 'Know which job is next, and why.',
+6. LEARN: The gaps of all saved jobs are counted together. The most wanted skill comes first, with steps and evidence, and becomes a chapter in your own book.
+
+7. PRACTISE: Hard moments are played out before they happen. What you learn from one can go into the book.`,
+    punchline: 'Experience is not years. Play the long game.',
     github: 'https://github.com/Raunaq-nous/TheWhiteKnight',
   },
   {
