@@ -15,7 +15,7 @@ npm run build    # writes out/, then adds the redirects for old addresses
 | Address | What it is | Source |
 | --- | --- | --- |
 | `/` | Home | `src/app/page.tsx` |
-| `/work/` | All 32 builds, grouped | `src/app/work/page.tsx` |
+| `/work/` | All 33 builds, grouped | `src/app/work/page.tsx` |
 | `/work/<slug>/` | One landing page per tool: screens, demo, how it works, build story, stack | `src/app/work/[slug]/page.tsx` |
 | `/work/<slug>/blueprint/` | The full blueprint, whole or as one role | `src/app/work/[slug]/blueprint/page.tsx` |
 | `/strategy/` | Roles and projects | `src/app/strategy/page.tsx` |

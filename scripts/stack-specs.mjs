@@ -43,6 +43,9 @@ export const specs = {
     drop: ['Pino logging', 'structlog', 'Chart Kit', 'React Hook Form', 'Radix UI', 'Framer Motion', 'tiktoken', 'Vercel Analytics', 'Zod', 'Pydantic', 'NativeWind', 'React'],
     features: ['OCR over medical documents', 'AI summaries of health records'],
   },
+  'bolo-english': {
+    features: ['Word by word check of what you said', 'Hindi or English, told apart by itself', 'Sentence helper with a reason for each change', '22 grammar rules', 'Written replies for eight talks'],
+  },
   'career-os': {
     features: ['Posting parser for links, files and photos', 'Five-part fit score with reasons', 'Drafts limited to profile facts', 'Approval inbox before every send', 'Skill planner ranked by demand'],
   },

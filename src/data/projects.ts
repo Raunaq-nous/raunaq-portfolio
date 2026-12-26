@@ -20,6 +20,7 @@ const meta: Record<string, ProjectMeta> = {
   survey: { slug: 'pulse', category: 'Stakeholder alignment', featured: 3 },
   'solar-benchmark': { slug: 'yardstick', category: 'Benchmarking' },
   proposal: { slug: 'first-draft', category: 'Document generation' },
+  'bolo-english': { slug: 'bolo-english', category: 'Spoken English' },
   'parents-health': { slug: 'maate', category: 'Preventive health' },
   hitman: { slug: 'hitman', category: 'Sport and prediction' },
   'career-os': { slug: 'career-os', category: 'Careers and job search' },

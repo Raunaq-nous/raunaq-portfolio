@@ -5,7 +5,7 @@ const n = (x: number) => x.toLocaleString('en-US'), day = (x: string) => new Dat
 /** A year of building, read from the public GitHub profile before each deploy. */
 export default function GitHub() {
   const cards = [
-    [n(d.contributions), 'contributions in the last year'], ['32', 'AI tools built'],
+    [n(d.contributions), 'contributions in the last year'], ['33', 'AI tools built'],
     d.longest ? [`${d.longest} days`, 'longest streak'] : null, d.current ? [`${d.current} ${d.current === 1 ? 'day' : 'days'}`, 'current streak'] : null,
     d.active ? [n(d.active), 'days with something built'] : null, d.best ? [n(d.best.n), `contributions on the busiest day, ${day(d.best.date)}`] : null,
     [n(d.repos), `repositories, ${d.publicRepos} of them public`],

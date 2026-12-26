@@ -152,7 +152,7 @@ export default async function Tool({ params }: { params: Promise<{ slug: string 
 
       {arch && (
         <section className="section" id="architecture">
-          <div className="head"><div><h2 className="title">The architecture</h2><p className="muted" style={{ marginTop: 10 }}>Who uses it, what does the work, and what it runs on.</p></div><Link className="btn" href="/work/architecture/">All 32 architectures</Link></div>
+          <div className="head"><div><h2 className="title">The architecture</h2><p className="muted" style={{ marginTop: 10 }}>Who uses it, what does the work, and what it runs on.</p></div><Link className="btn" href="/work/architecture/">All 33 architectures</Link></div>
           <Architecture slug={slug} name={studio?.name ?? p.name} title={arch.title} w={arch.w} h={arch.h} />
           <div className="feats two">{arch.notes.map(([h, x]) => <div key={h}><h3 className="name">{h}</h3>{x.map((y) => <p key={y}>{y}</p>)}</div>)}</div>
         </section>
@@ -192,7 +192,7 @@ export default async function Tool({ params }: { params: Promise<{ slug: string 
       )}
 
       <section className="section">
-        <div className="head"><h2 className="title">Next up</h2><Link className="btn" href="/work/">All 32 builds</Link></div>
+        <div className="head"><h2 className="title">Next up</h2><Link className="btn" href="/work/">All 33 builds</Link></div>
         <div className="tiles three">{near.map((s) => <ToolTile key={s} slug={s} />)}</div>
       </section>
     </Shell>
