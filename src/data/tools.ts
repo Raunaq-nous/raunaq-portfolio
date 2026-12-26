@@ -2,7 +2,7 @@
 export const groups = [
   { id: 'capital-projects', label: 'Capital projects', title: 'Capital projects', blurb: 'Eighteen connected tools, from the first signal to the running plant.', slugs: ['opportunity-map', 'generative-concepts', 'costline', 'digital-twin', 'generative-scheduler', 't-minus', 'pit', 'risk-analysis', 'precedent', 'outturn-forecast', 'forensic', 'hindsight', 'readiness-checker', 'cartograph', 'pulse', 'cockpit', 'portfolio-dashboard', 'approval-workflow-agents'] },
   { id: 'work-and-documents', label: 'Work and documents', title: 'Work and documents', blurb: 'Stand-alone tools, each built because a problem at work needed one.', slugs: ['abacus', 'groundwork', 'yardstick', 'watchtower', 'blueprint', 'haus-nous', 'needle', 'first-draft', 'hyper-personalized-learning', 'career-os', 'bhoomi-setu'] },
-  { id: 'everyday-life', label: 'Everyday life', title: 'Everyday life', blurb: 'Built for the joy of it: cricket, routines, family.', slugs: ['hitman', 'maate', 'momentum-os'] },
+  { id: 'everyday-life', label: 'Everyday life', title: 'Everyday life', blurb: 'Built for the joy of it: cricket, routines, family, and finding the words.', slugs: ['hitman', 'maate', 'bolo-english', 'momentum-os'] },
 ];
 export const order = groups.flatMap((g) => g.slugs);
 export const groupOf = (slug: string) => groups.find((g) => g.slugs.includes(slug))!;
@@ -38,6 +38,7 @@ export const toolLine: Record<string, string> = {
   'career-os': 'Your career operating system. Practise hard moments, learn what is missing, and see which job is next.',
   'bhoomi-setu': 'Old papers say one thing, the survey says another. It shows where they disagree.',
   hitman: 'Make the call at the moment that matters. You are graded on the decision, not the result.',
+  'bolo-english': 'For people who think in Hindi and want to say it in English.',
   maate: 'Preventive health for the family.',
   'momentum-os': 'Tasks, habits and focus on an illustrated desk, supervised by a cat.',
 };

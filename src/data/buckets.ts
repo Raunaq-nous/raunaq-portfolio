@@ -29,7 +29,7 @@ export const calmBuckets: (Bucket & { tier: BuildTier })[] = [
   { id: 'research', tier: 'ai', label: 'Research, strategy and documents', blurb: 'Strategy, proposals and document answers, minus the weeks.' },
   { id: 'land', tier: 'ai', label: 'Land and property', blurb: 'Records that rarely agree, laid side by side for one family.' },
   { id: 'sport', tier: 'fun', label: 'Sport and play', blurb: 'Cricket, scored on skill alone.' },
-  { id: 'family', tier: 'fun', label: 'Family and health', blurb: 'Looking after the people at home.' },
+  { id: 'family', tier: 'fun', label: 'Family and health', blurb: 'Looking after the people at home, and helping them say what they mean.' },
   { id: 'self', tier: 'fun', label: 'Personal productivity', blurb: 'Tasks, habits and focus, with the score kept.' },
 ];
 
@@ -78,6 +78,7 @@ export const roomBuckets: Record<string, { tier: BuildTier; calm: string; nerd: 
   'career-os': { tier: 'ai', calm: 'research', nerd: 'llm-agents' },
   // fun builds
   hitman: { tier: 'fun', calm: 'sport', nerd: 'probabilistic' },
+  'bolo-english': { tier: 'fun', calm: 'family', nerd: 'deterministic' },
   maate: { tier: 'fun', calm: 'family', nerd: 'vision' },
   'momentum-os': { tier: 'fun', calm: 'self', nerd: 'deterministic' },
 };

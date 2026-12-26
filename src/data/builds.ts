@@ -264,6 +264,22 @@ Compresses what used to be a 3-4 week survey cycle into hours.`,
     github: 'https://github.com/Raunaq-nous/Hitman',
   },
   {
+    id: 'bolo-english',
+    origin: 'independent',
+    name: 'Bolo English',
+    status: 'LIVE',
+    type: 'TOOL',
+    tags: ['Next.js', 'speech', 'Hindi and English', 'grammar rules', 'learning'],
+    calm: `Bolo English is for people who think in Hindi and want to say it in English. Many of them know more English than they use. What stops them is the moment of speaking.
+
+So the app asks for one sentence a day, said out loud. Every sentence sits on one line. English stands on top of it, and Hindi hangs from it, the way Hindi letters do. When you speak, the words you said turn solid. The words you missed stay as dots, so you can see what to say next time.
+
+Then you use it: buying vegetables, telling a doctor where it hurts, or talking to a grandson abroad. The whole app works in Hindi or in English, with big letters and a slow voice.`,
+    nerd: '`spoken-English practice for Hindi speakers`. Browser speech recognition with a typed fallback, language detection, word-level matching, a rule engine that corrects and explains, 22 grammar rules, eight scripted talks. No language model is called, so an unknown sentence gets an honest answer and not a guess.',
+    punchline: 'One sentence a day, said out loud.',
+    github: 'https://github.com/Raunaq-nous/Bolo_englishAI',
+  },
+  {
     id: 'career-os',
     origin: 'independent',
     name: 'COS',

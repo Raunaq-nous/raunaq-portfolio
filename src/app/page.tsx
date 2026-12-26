@@ -64,7 +64,7 @@ export default function Home() {
         <GitHub />
 
         <section className="section">
-          <div className="head"><h2 className="display"><Link href="/work/">All 32 builds</Link></h2></div>
+          <div className="head"><h2 className="display"><Link href="/work/">All 33 builds</Link></h2></div>
           <div className="index">
             {groups.map((g) => (
               <div key={g.id}>

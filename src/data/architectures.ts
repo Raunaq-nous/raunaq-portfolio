@@ -546,6 +546,25 @@ export const architectures: Record<string, { title: string; w: number; h: number
    ]
   ]
  },
+ "bolo-english": {
+  "title": "how a Hindi thought becomes an English sentence",
+  "w": 1474,
+  "h": 724,
+  "notes": [
+   [
+    "No guessing",
+    [
+     "If it does not know a sentence, it says so."
+    ]
+   ],
+   [
+    "Words, not accents",
+    [
+     "It checks which words you said. It never marks how you sound."
+    ]
+   ]
+  ]
+ },
  "career-os": {
   "title": "how your story reaches the next job",
   "w": 1474,
