@@ -12,6 +12,8 @@ const moves = {
   'blueprints/': '/thinking/method/', 'blueprints/across/': '/thinking/across/', 'blueprints/bibliography/': '/thinking/bibliography/',
   ...Object.fromEntries(Object.entries(build).map(([b, p]) => [`blueprints/${b}/`, `/work/${p}/blueprint/`])),
   ...Object.fromEntries(Object.entries({ 'before-the-tender': 'agentic-ai-industries', 'career-os': 'career-os', 'ai-sport': 'ai-sports' }).flatMap(([n, c]) => [[`notebooks/${n}/`, `/thinking/${c}/notebook/sources/`], [`notebooks/${n}/notebook.html`, `/thinking/${c}/notebook/`]])),
+  // booklet chapters that no longer exist: to the front of the book
+  ...Object.fromEntries(Object.entries({ 'software-factory': 'n0 w0 c3 n4 n10 t8 jn', 'forward-deployed': 'part-9 part-10 part-11 part-13 part-17 part-19 part-20', 'teaching-one-person': 'the-look' }).flatMap(([b, ids]) => ids.split(' ').map((c) => [`thinking/${b}/notebook/${c}/`, `/thinking/${b}/notebook/`]))),
 };
 for (const [from, to] of Object.entries(moves)) {
   const file = path.join('out', from.endsWith('.html') ? from : `${from}index.html`);

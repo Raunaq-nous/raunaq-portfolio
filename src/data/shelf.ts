@@ -12,7 +12,7 @@ const look: Record<string, [short: string, spine: string, ink: string, edge: str
   'ai-strategy-platform': ['AI-first consulting', '#38122f', '#f6a564', '#f3ddd5', 66, 0.9],
   'software-factory': ['The software factory', '#0a4bd8', '#ffffff', '#dfe8fb', 92, 0.97],
   'forward-deployed': ['Forward deployed', '#f0761c', '#1d1206', '#fbe6d2', 102, 0.93],
-  'teaching-one-person': ['Teaching one person', '#d8301f', '#fff4e6', '#faeedb', 74, 0.98],
+  'teaching-one-person': ['Teaching one person', '#cf2c1c', '#fff4e6', '#faeedb', 74, 0.98],
   'hyper-personal-compute': ['Compute for one person', '#f5c400', '#14120a', '#fdf1bf', 58, 0.96],
   'build-log': ['What fourteen builds taught me', '#ee4d1c', '#fff4ec', '#dbe6ec', 84, 1],
   models: ['Mental models', '#17174a', '#c6bbff', '#e7e2fb', 72, 0.92],
