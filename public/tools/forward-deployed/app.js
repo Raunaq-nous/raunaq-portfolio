@@ -239,7 +239,7 @@
     if (sel) {
       h += '<div class="split">' + card(sel.name + " (" + sel.kind + ")", '<dl class="kv"><dt>Where it sits</dt><dd>' + esc(sel.system) + "</dd><dt>Format</dt><dd>" + esc(sel.format) + "</dd><dt>Where it comes from</dt><dd>" + esc(sel.origin) +
         "</dd><dt>Keys</dt><dd>" + esc(sel.keys.join(", ") || "none found") + "</dd><dt>Records</dt><dd>" + num(sel.count) + "</dd><dt>How we know</dt><dd>" + esc(sel.verification) + "</dd></dl>") +
-        bare("Structure", table([{label: "Field", get: function (f) { return f.field; }}, {label: "Type", get: function (f) { return f.type; }}], sel.structure, {empty: "Structure unknown until the system is connected."})) + "</div>";
+        bare("Structure", table([{label: "Field", get: function (f) { return f.field; }}, {label: "Type", get: function (f) { return f.type; }}], sel.structure, {empty: "Read the moment this system is connected."})) + "</div>";
     }
     return h;
   };
@@ -277,7 +277,7 @@
       h += card("How often it is right", '<div class="grid kpis" style="margin-top:0"><div class="kpi"><div class="v">' + Math.round(E.classification.accuracy * 100) + '%</div><div class="l">of document types right, of ' + E.classification.documents + '</div></div>' +
         '<div class="kpi"><div class="v">' + Math.round(E.extraction.accuracy * 100) + '%</div><div class="l">of invoice fields right, of ' + E.extraction.fields + "</div></div></div>" +
         (E.extraction.wrong.length ? '<p class="small muted" style="margin:14px 0 4px">What it got wrong:</p><ul class="list">' + E.extraction.wrong.map(function (w) { return "<li>" + esc(w.document + ", " + w.field + ": expected " + w.want + ", got " + (w.got == null ? "nothing" : w.got)) + "</li>"; }).join("") + "</ul>" : "") +
-        '<p class="small muted" style="margin:8px 0 0">Measured against answers written before the code, on the same documents the rules were written for. A new client needs its own set.</p>');
+        '<p class="small muted" style="margin:8px 0 0">Measured against answers written before the code, on the same documents the rules were written for. Each new client gets its own set, written the same way.</p>');
     }
     h += '<div class="split">' + bare("Near-duplicates", table([{label: "Document", get: function (d) { return d.a_name; }}, {label: "Same as", get: function (d) { return d.b_name; }}, {label: "Similarity", num: true, get: function (d) { return Math.round(d.similarity * 100) + "%"; }}], D.duplicates, {empty: "No copies found."})) +
       bare("Reading engines", table([{label: "Engine", get: function (x) { return x.name; }}, {label: "Status", html: true, get: function (x) { return pill(x.status, /not /.test(x.status) ? "" : "ok"); }}, {label: "Licence", get: function (x) { return x.licence; }}], D.plugins)) + "</div>";
