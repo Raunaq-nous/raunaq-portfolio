@@ -11,11 +11,13 @@ import Rail from '@/components/Rail';
 import { Img, ToolTile } from '@/components/ui';
 import { groups } from '@/data/tools';
 import { studios } from '@/data/studios';
-import { getProject } from '@/data/projects';
+import { getProject, getAnyProject } from '@/data/projects';
+import { SPUR_URL, spurCount, spurHref } from '@/data/spur';
 import { asks, notes, roleShort, sentence } from '@/data/notes';
 import { curiosities } from '@/data/curiosities';
 
-const pins: [string, number, number][] = [['opportunity-map', 17.4, 89], ['generative-scheduler', 38.7, 80.5], ['risk-analysis', 60.5, 71.7], ['cartograph', 82.2, 62]];
+const pins: [string, number, number][] = [['opportunity-map', 17.4, 89], ['generative-scheduler', 38.7, 80.5], ['risk-analysis', 60.5, 71.7], ['cockpit', 82.2, 62]];
+const builds = groups.reduce((n, g) => n + g.slugs.length, 0);
 // Photo positions at 1440 and at 390, both from Figma: left, top, width, height.
 const cloud: { src: string; alt: string; d: number[]; m: number[]; pos?: string }[] = [
   { src: '/media/memories/parikshit/structure.jpg', alt: 'The satellite structure, mid-assembly', d: [150, 220, 220, 310], m: [-30, 80, 120, 170] },
@@ -45,17 +47,17 @@ export default function Home() {
 
       <main id="main" className="page">
         <section className="after-hero" id="builds" aria-label="Selected builds">
-          <div className="tiles even"><ToolTile slug="digital-twin" /><ToolTile slug="risk-analysis" /></div>
+          <div className="tiles even"><ToolTile slug="cartograph" /><ToolTile slug="abacus" /></div>
           <div className="tiles a"><ToolTile slug="bhoomi-setu" /><ToolTile slug="hitman" /></div>
           <div className="set" style={{ marginTop: 56 }}>
-            <h3 className="title">One project.<br />Eighteen AI tools.</h3>
-            <Link href="/work/#capital-projects" className="tile" aria-label="The capital projects set">
+            <h3 className="title">Spur Labs.<br />AI for capital projects.</h3>
+            <a href={SPUR_URL} className="tile" target="_blank" rel="noopener noreferrer" aria-label="Spur Labs, on its own site">
               <div className="vis"><Img className="fill" src="/media/art/stages.webp" alt="One site in four stages, from raw ground to running plant" /></div>
-              <div className="cap"><p className="name" style={{ color: 'inherit', margin: 0 }}>The capital projects set</p><p>Eighteen connected tools, from the first signal to the running plant.</p></div>
-            </Link>
+              <div className="cap"><p className="name" style={{ color: 'inherit', margin: 0 }}>Spur Labs</p><p>{spurCount} connected tools, from the first signal to the running plant. They live on the Spur Labs site.</p></div>
+            </a>
             <PinLayer />
           </div>
-          <div className="tiles b" style={{ marginTop: 56 }}><ToolTile slug="generative-scheduler" /><ToolTile slug="needle" /></div>
+          <div className="tiles b" style={{ marginTop: 56 }}><ToolTile slug="first-draft" /><ToolTile slug="needle" /></div>
           <div className="tiles c"><ToolTile slug="maate" /><ToolTile slug="watchtower" /></div>
         </section>
 
@@ -64,7 +66,7 @@ export default function Home() {
         <GitHub />
 
         <section className="section">
-          <div className="head"><h2 className="display"><Link href="/work/">All 33 builds</Link></h2></div>
+          <div className="head"><h2 className="display"><Link href="/work/">All {builds} builds</Link></h2></div>
           <div className="index">
             {groups.map((g) => (
               <div key={g.id}>
@@ -118,7 +120,7 @@ export default function Home() {
 }
 
 function PinLayer() {
-  return <>{pins.map(([s, x, y]) => <Link key={s} className="pin" href={`/work/${s}/`} style={{ left: `${x}%`, top: `calc((100% - 77px) * ${y / 100})` }}>{studios[s]?.name ?? getProject(s)!.name}</Link>)}</>;
+  return <>{pins.map(([s, x, y]) => <a key={s} className="pin" href={spurHref(s)} target="_blank" rel="noopener noreferrer" style={{ left: `${x}%`, top: `calc((100% - 77px) * ${y / 100})` }}>{studios[s]?.name ?? getAnyProject(s)!.name}</a>)}</>;
 }
 function Think({ href, art, title, sub }: { href: string; art: string; title: string; sub: string }) {
   return <Link href={href} className="tile think"><div className="vis"><Img className="fill" src={`/media/art/${art}.webp`} alt="" /></div><div className="cap"><h3 className="name">{title}</h3><p>{sub}</p></div></Link>;

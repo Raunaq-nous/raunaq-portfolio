@@ -1,7 +1,6 @@
 // How each build is introduced on the site: one plain line, and the order it is listed in.
 export const groups = [
-  { id: 'capital-projects', label: 'Capital projects', title: 'Capital projects', blurb: 'Eighteen connected tools, from the first signal to the running plant.', slugs: ['opportunity-map', 'generative-concepts', 'costline', 'digital-twin', 'generative-scheduler', 't-minus', 'pit', 'risk-analysis', 'precedent', 'outturn-forecast', 'forensic', 'hindsight', 'readiness-checker', 'cartograph', 'pulse', 'cockpit', 'portfolio-dashboard', 'approval-workflow-agents'] },
-  { id: 'work-and-documents', label: 'Work and documents', title: 'Work and documents', blurb: 'Stand-alone tools, each built because a problem at work needed one.', slugs: ['abacus', 'groundwork', 'yardstick', 'watchtower', 'blueprint', 'haus-nous', 'needle', 'first-draft', 'hyper-personalized-learning', 'career-os', 'bhoomi-setu'] },
+  { id: 'work-and-documents', label: 'Work and documents', title: 'Work and documents', blurb: 'Stand-alone tools, each built because a problem at work needed one.', slugs: ['cartograph', 'abacus', 'groundwork', 'yardstick', 'watchtower', 'blueprint', 'haus-nous', 'needle', 'first-draft', 'hyper-personalized-learning', 'career-os', 'bhoomi-setu'] },
   { id: 'everyday-life', label: 'Everyday life', title: 'Everyday life', blurb: 'Built for the joy of it: cricket, routines, family, and finding the words.', slugs: ['hitman', 'maate', 'bolo-english', 'momentum-os'] },
 ];
 export const order = groups.flatMap((g) => g.slugs);

@@ -7,7 +7,7 @@ import { battles } from '@/data/battles';
 import { places } from '@/data/geo';
 
 export const metadata: Metadata = { title: 'Strategy', description: 'Strategy work across energy, infrastructure, consumer, logistics and technology, role by role and project by project.' };
-const toolFor: Record<string, string> = { 'Proposal-Builder': '/work/first-draft/', 'Survey-Tool': '/work/pulse/', 'Haus-Nous': '/work/haus-nous/' };
+const toolFor: Record<string, string> = { 'Proposal-Builder': '/work/first-draft/', 'Survey-Tool': 'https://spurlabsai.com/#tool/alignment-room', 'Haus-Nous': '/work/haus-nous/' };
 
 export default function Strategy() {
   const roles = battles.filter((b) => roleShort[b.id]);

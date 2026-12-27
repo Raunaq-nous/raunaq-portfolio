@@ -7,12 +7,14 @@ import { getProject } from '@/data/projects';
 import { studios } from '@/data/studios';
 import { groups } from '@/data/tools';
 
-export const metadata: Metadata = { title: 'All 33 architectures', description: 'One diagram for every tool: who uses it, what does the work, and what it runs on.' };
+const count = groups.reduce((n, g) => n + g.slugs.length, 0);
+
+export const metadata: Metadata = { title: `All ${count} architectures`, description: 'One diagram for every tool: who uses it, what does the work, and what it runs on.' };
 
 export default function Page() {
   return (
     <Shell>
-      <Top title="All 33 architectures">
+      <Top title={`All ${count} architectures`}>
         <p className="lede">One diagram for every tool, always in the same three layers. Who uses it is on top, what does the work is in the middle, and what it runs on is at the bottom. Open one to zoom in and follow a path.</p>
         <nav className="btns" aria-label="Groups">{groups.map((g) => <a key={g.id} className="btn" href={`#${g.id}`}>{g.label}, {g.slugs.length}</a>)}<Link className="btn" href="/work/">Back to the builds</Link></nav>
       </Top>

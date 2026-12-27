@@ -60,7 +60,7 @@ export const roomBuckets: Record<string, { tier: BuildTier; calm: string; nerd: 
   pit: { tier: 'platform', calm: 'p-test', nerd: 'rag' },
   cockpit: { tier: 'platform', calm: 'p-deliver', nerd: 'vision' },
   pulse: { tier: 'platform', calm: 'p-deliver', nerd: 'llm-agents' },
-  cartograph: { tier: 'platform', calm: 'p-deliver', nerd: 'llm-agents' },
+  cartograph: { tier: 'ai', calm: 'research', nerd: 'llm-agents' },
   // Applied builds
   abacus: { tier: 'ai', calm: 'money', nerd: 'llm-agents' },
   groundwork: { tier: 'ai', calm: 'money', nerd: 'llm-agents' },

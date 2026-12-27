@@ -3,9 +3,10 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { asset } from '@/lib/asset';
 import { studios } from '@/data/studios';
+import { isSpur } from '@/data/spur';
 
 // Every tool, by name, on one moving row. The order mixes colours so neighbours never look alike.
-const order = ['generative-scheduler', 'abacus', 'approval-workflow-agents', 'costline', 'hitman', 'readiness-checker', 'pit', 'needle', 'digital-twin', 'portfolio-dashboard', 'bhoomi-setu', 'watchtower', 'yardstick', 'momentum-os', 'maate', 'career-os', 'forensic', 'bolo-english', 'pulse', 'blueprint', 'groundwork', 'outturn-forecast', 'precedent', 'risk-analysis', 't-minus', 'first-draft', 'cartograph', 'hindsight', 'hyper-personalized-learning', 'generative-concepts', 'opportunity-map', 'cockpit', 'haus-nous'];
+const order = ['generative-scheduler', 'abacus', 'approval-workflow-agents', 'costline', 'hitman', 'readiness-checker', 'pit', 'needle', 'digital-twin', 'portfolio-dashboard', 'bhoomi-setu', 'watchtower', 'yardstick', 'momentum-os', 'maate', 'career-os', 'forensic', 'bolo-english', 'pulse', 'blueprint', 'groundwork', 'outturn-forecast', 'precedent', 'risk-analysis', 't-minus', 'first-draft', 'cartograph', 'hindsight', 'hyper-personalized-learning', 'generative-concepts', 'opportunity-map', 'cockpit', 'haus-nous'].filter((s) => !isSpur(s));
 const W = 400, GAP = 34, STEP = W + GAP, SPAN = order.length * STEP;
 const FAST = 0.13, SLOW = 0.022; // px a millisecond, at 1440: drifting, and while somebody is looking
 
@@ -60,7 +61,7 @@ export default function HeroReel() {
           </Link>
         ))}
       </div>
-      <div className="reelfoot"><p>33 AI tools I designed and built</p><button type="button" onClick={() => setPaused(!paused)}>{paused ? 'Play' : 'Pause'}</button></div>
+      <div className="reelfoot"><p>AI tools I designed and built</p><button type="button" onClick={() => setPaused(!paused)}>{paused ? 'Play' : 'Pause'}</button></div>
     </div>
   );
 }

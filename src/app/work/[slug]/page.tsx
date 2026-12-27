@@ -192,7 +192,7 @@ export default async function Tool({ params }: { params: Promise<{ slug: string 
       )}
 
       <section className="section">
-        <div className="head"><h2 className="title">Next up</h2><Link className="btn" href="/work/">All 33 builds</Link></div>
+        <div className="head"><h2 className="title">Next up</h2><Link className="btn" href="/work/">All the builds</Link></div>
         <div className="tiles three">{near.map((s) => <ToolTile key={s} slug={s} />)}</div>
       </section>
     </Shell>

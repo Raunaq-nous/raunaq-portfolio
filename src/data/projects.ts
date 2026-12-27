@@ -1,5 +1,6 @@
 import { builds, type Build } from './builds';
 import { studios } from './studios';
+import { isSpur } from './spur';
 
 interface ProjectMeta {
   slug: string;
@@ -12,12 +13,12 @@ interface ProjectMeta {
 const meta: Record<string, ProjectMeta> = {
   'financial-modelling': { slug: 'abacus', category: 'Financial modeling' },
   'solar-cost': { slug: 'groundwork', category: 'Investment modeling' },
-  scheduling: { slug: 'digital-twin', category: 'Generative digital twin', featured: 1 },
+  scheduling: { slug: 'digital-twin', category: 'Generative digital twin' },
   'capital-allocation': { slug: 'watchtower', category: 'Portfolio monitoring' },
   'rag-engine': { slug: 'needle', category: 'Document intelligence' },
   workplan: { slug: 'blueprint', category: 'Planning' },
   'haus-nous': { slug: 'haus-nous', category: 'Strategy platform', featured: 4 },
-  survey: { slug: 'pulse', category: 'Stakeholder alignment', featured: 3 },
+  survey: { slug: 'pulse', category: 'Stakeholder alignment' },
   'solar-benchmark': { slug: 'yardstick', category: 'Benchmarking' },
   proposal: { slug: 'first-draft', category: 'Document generation' },
   'bolo-english': { slug: 'bolo-english', category: 'Spoken English' },
@@ -52,12 +53,16 @@ export interface Project extends Build {
   featured?: number;
 }
 
-export const projects: Project[] = builds.map((b, i) => ({
+/** Every build, Spur Labs tools included: for names in write-ups that still mention them. */
+export const allProjects: Project[] = builds.map((b, i) => ({
   ...b,
   ...meta[b.id],
   name: studios[meta[b.id].slug]?.name ?? b.name, // the redesigned tool's name wins
   number: String(i + 1).padStart(2, '0'),
 }));
+
+/** The builds that have a room on this site. Spur Labs tools live on spurlabsai.com instead. */
+export const projects: Project[] = allProjects.filter((p) => !isSpur(p.slug));
 
 export const featuredProjects = projects
   .filter((p) => p.featured)
@@ -65,6 +70,11 @@ export const featuredProjects = projects
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
+}
+
+/** Any build by slug, Spur Labs tools included. */
+export function getAnyProject(slug: string): Project | undefined {
+  return allProjects.find((p) => p.slug === slug);
 }
 
 export function getProjectById(id: string): Project | undefined {
