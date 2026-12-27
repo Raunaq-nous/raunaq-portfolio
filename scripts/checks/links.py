@@ -1,4 +1,4 @@
-# Internal links: every address, image and anchor in out/ must exist. Run after `npm run build`: python3 scripts/checks/links.py
+# Internal links: every address, image and anchor in out/ must exist. Run after `npm run build`: python3 scripts/checks/links.py A # address in a hosted tool is one of its screens, so it is not checked.
 import re,os,sys,html
 from urllib.parse import unquote
 R=os.path.abspath(os.path.join(os.path.dirname(__file__),'../../out')); B='/raunaq-portfolio'
@@ -21,7 +21,7 @@ for p,ls in links.items():
     else: t=os.path.normpath(os.path.join(os.path.dirname(p),u))
     if os.path.isdir(t): t=os.path.join(t,'index.html')
     if not os.path.exists(t): bad.setdefault(l,p)
-    elif h and t in ids and h not in ids[t] and '/classic' not in p: bad.setdefault(l,p)
+    elif h and t in ids and h not in ids[t] and '/classic' not in p and '/tools/' not in t: bad.setdefault(l,p)
 new=[(l,p) for l,p in bad.items() if '/classic/' not in p]; old=[(l,p) for l,p in bad.items() if '/classic/' in p]
 print(len(links),'pages; new bad',len(new),'classic bad',len(old))
 for l,p in new[:25]+old[:12]: print(l,'<-',p[len(R):])

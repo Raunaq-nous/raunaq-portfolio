@@ -6,6 +6,8 @@ import { tone, volume } from '@/data/shelf';
 import { Btn } from '@/components/ui';
 import { notebookHome, notebookTitle, notes } from '@/data/notes';
 import { renderNotebook } from '@/lib/notebooks';
+import { bookletIds } from '@/lib/booklets';
+import BookletHome from '@/components/Booklet';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => Object.values(notebookHome).map((id) => ({ id }));
@@ -15,6 +17,7 @@ const day = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB'
 
 export default async function Notebook({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (bookletIds.includes(id)) return <BookletHome id={id} />;
   const nbId = notes[id].notebook!, nb = renderNotebook(nbId, id);
   return (
     <Shell>

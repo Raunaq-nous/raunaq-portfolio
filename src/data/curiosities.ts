@@ -101,6 +101,63 @@ So I am building a career operating system. You tell it the roles and skills you
     plate: 'pitch',
   },
   {
+    id: 'software-factory',
+    title: 'Software that has to prove itself',
+    role: 'BUILDER + RESEARCHER',
+    year: '2026',
+    status: 'ACTIVE',
+    calm: `AI can write a working tool in minutes. That is not the same as a tool you can trust. The screen opens, the button works, and the total at the bottom is quietly wrong.
+
+So I built a factory that treats proof as the product. You say what you need in one sentence. It asks questions, writes down every requirement with its source, and stops at five gates for your decision. The tests are written and locked before the code exists. Then it attacks its own work with data it has never seen.
+
+It has caught real mistakes this way: invoices that would have been paid twice, and a stock figure that a rejected row could move. The booklet tells the whole story, from the first software factories in 1969 to what each build got wrong.`,
+    nerd: `Workflows in plain code, not autonomous agents. Eight stages, five human gates, frozen acceptance tests, a sealed holdout and invariance tests. Every requirement line carries its origin: seen in a file, inferred, or told by the user.
+
+An integrity seal fingerprints the engine and the frozen tests, so a build cannot pass by editing its own exam. A verifier walks every file. The findings from each build go back into the engine as rules.`,
+    tags: ['AI', 'software factory', 'verification', 'testing', 'python', 'research notebook'],
+    thesis: 'The screen working is not proof.',
+    builds: ['software-factory'],
+    plate: 'layers',
+  },
+  {
+    id: 'forward-deployed',
+    title: 'One engineer, inside the company',
+    role: 'BUILDER + RESEARCHER',
+    year: '2026',
+    status: 'ACTIVE',
+    calm: `Some companies send engineers to live inside a customer’s business and not leave until something works. Palantir made the job famous. The AI labs now hire for it. I wanted to know what those people actually do, and how much of it could be packed in advance.
+
+The booklet starts with the job itself, then the parts every such system shares: who may see what, a map of the business, a safe way to act, and proof that it works. It compares how the leading firms built theirs, and chooses what to build first.
+
+Then it gets built. A platform that ties a company’s systems together, joins the records that mean the same thing, reads the documents, answers with sources and acts only with approval. It is tested on made-up companies designed to break it.`,
+    nerd: `A shared spine (identity, ontology, connectors, action gateway, audit, evals), two cores (a permission-aware knowledge system and a command center) and domain packs on top.
+
+Raw records are hashed and kept by run. The ontology is drafted from the schemas, validated against the data and published by a person. Entity resolution builds golden records with the rule behind each field. Documents are typed by weak supervision and read twice, by text layer and OCR. Adversarial companies, an internal red team and a tamper-evident audit trail test the result.`,
+    tags: ['AI', 'forward deployed engineering', 'ontology', 'entity resolution', 'permissions', 'connectors', 'research notebook'],
+    thesis: 'The demo is easy. The last mile is the job.',
+    builds: ['forward-deployed'],
+    plate: 'branches',
+  },
+  {
+    id: 'teaching-one-person',
+    title: 'Teaching one person at a time',
+    role: 'BUILDER + RESEARCHER',
+    year: '2026',
+    status: 'ACTIVE',
+    calm: `Most teaching is written for an average reader who does not exist. A nurse, a shopkeeper and a cricket fan open the same page, and each has to turn somebody else’s example into something they know.
+
+I have been working on doing that job for them. The idea stays still and the example changes, the way an optician changes the lens and not the chart. The same eight lines every time, from a picture you can see down to the exact version.
+
+The evidence is mixed, and the booklet says so. Comparing, small steps and testing yourself hold up well. Personal examples on their own may not be enough. So the check-ups are part of the plan, not an extra.`,
+    nerd: `Explicit structure mapping, stated limits, concreteness fading, segmenting, retrieval and expanding spacing (1, 3, 7, 16, 35 and 90 days). A five-step hint ladder withholds the full answer until two real attempts.
+
+The toolkit runs planner, researcher, writer, reviewer and glossary as separate model roles, with graded sources, a claim check against each source, a prerequisite graph without cycles, and a half-life for every chapter. Output is one HTML file and an accessible EPUB.`,
+    tags: ['learning', 'personalization', 'analogy', 'retrieval practice', 'AI', 'research notebook'],
+    thesis: 'The idea stays still. The lens moves.',
+    builds: ['learning-toolkit', 'hyper-personalized-learning'],
+    plate: 'radar',
+  },
+  {
     id: 'hyper-personal-compute',
     title: 'Hyper-Personalized Compute and Digital Ecosystems',
     role: 'THINKING ABOUT',
