@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import Shell from '@/components/Shell';
 import Shots from '@/components/Shots';
 import Signature from '@/components/Signature';
-import { Btn, LinkCard, Paras, ToolTile } from '@/components/ui';
+import { Btn, Img, LinkCard, Paras, ToolTile } from '@/components/ui';
 import { asset } from '@/lib/asset';
 import { getProject, parseProcess, projects, relatedProjects, splitSystemLabel } from '@/data/projects';
 import { groupOf, order, statusLine, toolLine } from '@/data/tools';
@@ -13,6 +13,7 @@ import { ToNerd } from '@/components/Mode';
 import { curiosities } from '@/data/curiosities';
 import { notebookTitle, notes, sentence } from '@/data/notes';
 import { studios } from '@/data/studios';
+import { stars } from '@/data/stars';
 import { liveUrl } from '@/data/live';
 import Film from '@/components/Film';
 import Walkthrough, { type Walk } from '@/components/Walkthrough';
@@ -55,6 +56,7 @@ export default async function Tool({ params }: { params: Promise<{ slug: string 
   const extra = [p.punchline, t?.tagline].filter((x, i, a): x is string => !!x && a.indexOf(x) === i && !echoes(x, `${p.calm} ${t?.problem ?? ''} ${toolLine[slug]}`));
   const thoughts = curiosities.filter((c) => notes[c.id].built.includes(slug));
   const tech = nerdBuckets.find((b) => b.id === roomBuckets[slug].nerd)!;
+  const star = stars.find((s) => s.slug === slug);
   const demoCase = shots.some((s) => s.demo);
   const at = order.indexOf(slug);
   const next = order[(at + 1) % order.length];
@@ -140,6 +142,19 @@ export default async function Tool({ params }: { params: Promise<{ slug: string 
         </section>
       ) : null}
 
+      {star?.way && (
+        <section className="section split">
+          <h2 className="title">How it goes to work</h2>
+          <ol className="steps">{star.way.map(([n, x], i) => <li key={n}><span className="n">{i + 1}</span><div className="stack-6"><h3 className="name">{n}</h3><p className="muted">{x}</p></div></li>)}</ol>
+        </section>
+      )}
+      {star?.parts && (
+        <section className="section">
+          <div className="head"><h2 className="title">What it builds first</h2></div>
+          <div className="stars">{star.parts.map((x) => <a key={x.id} id={x.id} href={asset(x.href)} className={`star ${x.id}`}><Img src={`/media/art/${x.art}.webp`} alt="" /><div><h3 className="title">{x.name}</h3><p>{x.line}</p></div></a>)}</div>
+        </section>
+      )}
+
       {log && (
         <section className="section" id="story">
           <div className="head"><h2 className="display long" style={{ maxWidth: '13em' }}>How it was built</h2></div>
@@ -152,7 +167,7 @@ export default async function Tool({ params }: { params: Promise<{ slug: string 
 
       {arch && (
         <section className="section" id="architecture">
-          <div className="head"><div><h2 className="title">The architecture</h2><p className="muted" style={{ marginTop: 10 }}>Who uses it, what does the work, and what it runs on.</p></div><Link className="btn" href="/work/architecture/">All 33 architectures</Link></div>
+          <div className="head"><div><h2 className="title">The architecture</h2><p className="muted" style={{ marginTop: 10 }}>Who uses it, what does the work, and what it runs on.</p></div><Link className="btn" href="/work/architecture/">All 36 architectures</Link></div>
           <Architecture slug={slug} name={studio?.name ?? p.name} title={arch.title} w={arch.w} h={arch.h} />
           <div className="feats two">{arch.notes.map(([h, x]) => <div key={h}><h3 className="name">{h}</h3>{x.map((y) => <p key={y}>{y}</p>)}</div>)}</div>
         </section>
@@ -192,7 +207,7 @@ export default async function Tool({ params }: { params: Promise<{ slug: string 
       )}
 
       <section className="section">
-        <div className="head"><h2 className="title">Next up</h2><Link className="btn" href="/work/">All 33 builds</Link></div>
+        <div className="head"><h2 className="title">Next up</h2><Link className="btn" href="/work/">All 36 builds</Link></div>
         <div className="tiles three">{near.map((s) => <ToolTile key={s} slug={s} />)}</div>
       </section>
     </Shell>

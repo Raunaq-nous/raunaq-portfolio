@@ -47,3 +47,14 @@ for f in glob.glob(R+'/content/blueprints/*.md'):
       c=re.sub(r'\{#[\w-]+\}|\]\([^)]*\)(?=[\s.,;:)|]|$)|^#+ |^\s*(?:[-*>]|\d+\.) ','',c).replace('**','')
       if not re.search(r'https?:|\]\(',c): P.append(c)
 rep('blueprints',P)
+
+# The long booklets: every paragraph, table cell, question, answer, source and term.
+G=[]; bt=''
+for f in glob.glob(R+'/content/booklets/*.json'):
+  b=json.load(open(f)); L=[]
+  walk([b['meta']['title'],b['parts'],b['path'],b['terms'],[[s['title'],s['by'],s['claim']] for s in b['sources']]])
+  for c in b['chapters']: walk([c['title'],c['intro'],[[l['title'],l.get('line'),l['checks'],l['hooks'],[{k:v for k,v in x.items() if k not in('src','t','kind')} for x in l['body']]] for l in c['leaves']]])
+  G+=[re.sub(r'\[([^\]]+)\]\(https?:[^)]+\)',r'\1',re.sub(r'(\[(?:[A-Z]\d+|B\d+-S\d+)\])+','',x)).replace('<','&lt;') for x in L]
+  for h in glob.glob(f"{R}/out/thinking/{os.path.basename(f)[:-5]}/notebook/**/*.html",recursive=True):
+    s=re.sub(r'<script[\s\S]*?</script>|<sup>.*?</sup>','',open(h).read()); bt+=norm(s)+norm(' '.join(re.findall(r'alt="([^"]*)"',s)))+'|'
+allt=bt; rep('booklets',G)

@@ -661,5 +661,80 @@ export const architectures: Record<string, { title: string; w: number; h: number
     ]
    ]
   ]
+ },
+ "software-factory": {
+  "title": "how a sentence becomes a tool you can trust",
+  "w": 1474,
+  "h": 724,
+  "notes": [
+   [
+    "You decide",
+    [
+     "Five times. Nothing moves on without your yes."
+    ]
+   ],
+   [
+    "Tests come first",
+    [
+     "They are locked before the tool is built, so it cannot move the target."
+    ]
+   ],
+   [
+    "Two answers, not one",
+    [
+     "A second version is written another way, and the two must agree."
+    ]
+   ]
+  ]
+ },
+ "forward-deployed": {
+  "title": "how scattered records become an approved action",
+  "w": 1474,
+  "h": 724,
+  "notes": [
+   [
+    "What you may see",
+    [
+     "Permission is checked before the search, not after."
+    ]
+   ],
+   [
+    "A person signs",
+    [
+     "It drafts. A named person says yes, and can take it back."
+    ]
+   ],
+   [
+    "Close calls",
+    [
+     "Two names that might be one company wait for a person."
+    ]
+   ]
+  ]
+ },
+ "learning-toolkit": {
+  "title": "how a topic becomes a book for one person",
+  "w": 1474,
+  "h": 724,
+  "notes": [
+   [
+    "The picture changes, the idea does not",
+    [
+     "Every version ends at the same exact detail."
+    ]
+   ],
+   [
+    "Claims are checked",
+    [
+     "No source, no sentence."
+    ]
+   ],
+   [
+    "Your choice of model",
+    [
+     "Each role can use a different one."
+    ]
+   ]
+  ]
  }
 };

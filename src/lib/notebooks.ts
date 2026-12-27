@@ -13,6 +13,7 @@ interface NB {
   refs: Record<string, { n: number; title: string; url: string; origin: string }>;
   evidence: Record<string, { claims: string[]; terms: string[]; pages: string[]; confidence: string; why: string }>;
 }
+/** The dated lab notebooks. The long booklets are in lib/booklets.ts. */
 export const notebookIds = ['before-the-tender', 'career-os', 'ai-sport'];
 const cache = new Map<string, NB>();
 function load(id: string): NB {

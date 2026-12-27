@@ -10,6 +10,9 @@ interface ProjectMeta {
 }
 
 const meta: Record<string, ProjectMeta> = {
+  'software-factory': { slug: 'software-factory', category: 'Building software' },
+  'forward-deployed': { slug: 'forward-deployed', category: 'Company knowledge and decisions' },
+  'learning-toolkit': { slug: 'learning-toolkit', category: 'Personal learning' },
   'financial-modelling': { slug: 'abacus', category: 'Financial modeling' },
   'solar-cost': { slug: 'groundwork', category: 'Investment modeling' },
   scheduling: { slug: 'digital-twin', category: 'Generative digital twin', featured: 1 },

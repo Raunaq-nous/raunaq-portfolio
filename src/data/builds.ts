@@ -15,6 +15,51 @@ export interface Build {
 
 export const builds: Build[] = [
   {
+    id: 'software-factory',
+    origin: 'independent',
+    name: 'Software Factory',
+    status: 'LIVE',
+    type: 'PLATFORM',
+    tags: ['Claude', 'Python', 'test first', 'acceptance tests', 'evals'],
+    calm: `Most tools on this site started the same way: a problem, a long talk about what was really needed, then a build. The Software Factory turns that into a product.
+
+You say what you want in plain words. It asks about ten things: who will use it, what goes in, what must come out, and what would make it wrong. Then it does the research, writes the plan, builds the tool and tries hard to break it. It stops at five gates, and nothing passes until you say yes.
+
+You can try six tools it made, right on the page. Each one shows the fault the factory found in its own work before anyone used it.`,
+    nerd: '`gated build pipeline for AI coding agents`. Eight stages, five human gates, requirement coverage checks, acceptance tests frozen by hash before the first line of the tool, sealed holdout data, a separately written reference to compare against, security scans and an eval threshold at release. The six example tools run in the browser and match the released Python versions row for row.',
+    punchline: 'You never read the code. You see the proof.',
+  },
+  {
+    id: 'forward-deployed',
+    origin: 'independent',
+    name: 'Forward Deployed',
+    status: 'LIVE',
+    type: 'PLATFORM',
+    tags: ['Python', 'FastAPI', 'ontology', 'entity matching', 'OCR', 'approvals'],
+    calm: `A forward deployed engineer sits with the people who have the problem, and builds the system there, with them. This is the kit for that work.
+
+It connects to what a company already has: its database, mailbox, spreadsheets, policies and paper scans. It joins them into one set of facts, and works out when two names are the same company. Then people can ask a question and see the exact line the answer came from. When something needs doing, it writes the draft and waits for a named person to approve it.
+
+What you may see depends on who you are. Change the person in the demo and the answers change too.`,
+    nerd: '`company ontology with cited answers and approved actions`. Connectors for SQL, email, files, feeds, REST and bank formats, record matching with a steward queue, document extraction with evidence spans, row and document permissions applied before search, actions with approval, undo and an append-only log. 313 tests, checked on nine sample companies. The demo is the platform’s own screens with its recorded answers.',
+    punchline: 'Every fact has a source. Every action has a name on it.',
+  },
+  {
+    id: 'learning-toolkit',
+    origin: 'independent',
+    name: 'Learning Toolkit',
+    status: 'LIVE',
+    type: 'TOOL',
+    tags: ['Python', 'any model', 'learning science', 'EPUB', 'graded sources'],
+    calm: `Type what you want to learn and it writes you a whole notebook, through the world you already know. A cook gets the idea in a kitchen. A nurse gets it on a ward. The idea never changes, only the picture.
+
+Every idea is taught in eight lines, like an eye chart. The first is large and familiar. The last is the exact detail. In between it shows what matches what, and where the picture stops being true. Every claim has a source with a grade, and what you learn comes back before you forget it.
+
+The first version of this idea is Ink, on its own page. This is the one that writes the book.`,
+    nerd: '`multi-agent notebook writer with a pedagogy engine`. Planner, researcher, writer, reviewer and glossary roles, each on any model you choose, including local ones. Live research, claims checked against sources, a prerequisite graph, spaced review, and an EPUB made for listening. Plain Python with no packages to install.',
+    punchline: 'The same idea, in focus for you.',
+  },
+  {
     id: 'financial-modelling',
     origin: 'independent',
     name: 'Abacus',

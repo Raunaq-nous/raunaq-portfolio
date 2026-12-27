@@ -39,6 +39,27 @@ export const notes: Record<string, Note> = {
     doing: 'Good Call, a free decision game across cricket, football, F1, tennis and basketball: make the call at a high-leverage moment, lock it, then get graded on decision quality and calibration, with a receipt for every number. The research behind it lives in a notebook with 146 captured, confidence-rated sources.',
     built: ['hitman'], questions: ['Can a fan’s read be graded fairly before the outcome is known?'], notebook: 'ai-sport',
   },
+  'software-factory': {
+    art: 'star-factory', since: '2026', kind: 'Builder, researcher',
+    hook: 'AI writes software fast. Who checks that it is right?',
+    see: 'Anyone can now ask for a tool and get one in minutes. It opens, it looks finished, and the numbers can still be wrong. The slow part has moved from writing the code to trusting it.',
+    doing: 'A factory with five gates. It writes down what you asked for and where each line came from, locks the tests before it builds, then tries to break its own work. Nothing passes without a person saying yes. Nine builds have been through it, and each one taught it something.',
+    built: ['software-factory'], questions: ['Can someone who cannot read code still know that a tool is right?'], notebook: 'software-factory',
+  },
+  'forward-deployed': {
+    art: 'star-forward', since: '2026', kind: 'Builder, researcher',
+    hook: 'What if one engineer could carry a whole platform into a company?',
+    see: 'Many company AI projects die after the demo. The model is rarely the problem. The records are spread over a dozen systems, permissions are unclear, and nobody owns the last mile.',
+    doing: 'Studying how the best field engineers work, from Palantir to the AI labs, then building what they carry: one place that ties a company’s systems together, answers with sources, and acts only when a person approves.',
+    built: ['forward-deployed'], questions: ['How much of a field engineer’s first month can be packed in advance?'], notebook: 'forward-deployed',
+  },
+  'teaching-one-person': {
+    art: 'star-learn', since: '2026', kind: 'Builder, researcher',
+    hook: 'A hard idea is often a clear idea, seen through someone else’s glasses.',
+    see: 'A nurse and a cricket fan open the same textbook page and see different things. The idea is the same. The example belongs to somebody else.',
+    doing: 'A tool that keeps the idea still and changes the example. It teaches through the world you already know, gives hints before answers, and asks again a week later. The booklet holds the research, including the studies that argue against it.',
+    built: ['learning-toolkit', 'hyper-personalized-learning'], questions: ['Does a familiar example help people remember, or only help them start?'], notebook: 'teaching-one-person',
+  },
   'hyper-personal-compute': {
     sig: 'compute', since: '2026', kind: 'Thinking about',
     hook: 'Most technology is designed for an average user who doesn’t exist.',
@@ -49,8 +70,8 @@ export const notes: Record<string, Note> = {
 };
 /** Curiosity titles in sentence case, to match every other heading. */
 export const sentence = (t: string) => t.replace(/ (Large|Capital|Heavy|Industries|That|Actually|Understands|Sport|Should|Not|Be|Measured|In|Years|Compute|Digital|Ecosystems|Strategy|Consulting|Platform)\b/g, (m) => m.toLowerCase());
-export const notebookTitle: Record<string, string> = { 'before-the-tender': 'Before the Tender', 'career-os': 'Experience Should Not Be Measured in Years', 'ai-sport': 'AI That Actually Understands Sport' };
-export const notebookHome: Record<string, string> = { 'before-the-tender': 'agentic-ai-industries', 'career-os': 'career-os', 'ai-sport': 'ai-sports' };
+export const notebookTitle: Record<string, string> = { 'before-the-tender': 'Before the Tender', 'career-os': 'Experience Should Not Be Measured in Years', 'ai-sport': 'AI That Actually Understands Sport', 'software-factory': 'The Software Factory', 'forward-deployed': 'Forward Deployed', 'teaching-one-person': 'Teaching One Person' };
+export const notebookHome: Record<string, string> = { 'before-the-tender': 'agentic-ai-industries', 'career-os': 'career-os', 'ai-sport': 'ai-sports', 'software-factory': 'software-factory', 'forward-deployed': 'forward-deployed', 'teaching-one-person': 'teaching-one-person' };
 export const threadBuild: Record<string, string> = { 'multi-agent-finance': 'abacus', 'document-intelligence': 'needle', 'portfolio-intelligence': 'watchtower', 'career-simulation': 'career-os' };
 /** Strategy cards on the home page: one engagement, phrased as the question it answered. */
 export const asks = [
