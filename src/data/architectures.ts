@@ -736,5 +736,30 @@ export const architectures: Record<string, { title: string; w: number; h: number
     ]
    ]
   ]
+ },
+ "packaging-compliance": {
+  "title": "how a food pack earns its way to the printer",
+  "w": 1474,
+  "h": 724,
+  "notes": [
+   [
+    "Code decides, people approve",
+    [
+     "AI may suggest, and nothing more."
+    ]
+   ],
+   [
+    "One set of words",
+    [
+     "The artwork is compared with it, line by line."
+    ]
+   ],
+   [
+    "Change one thing",
+    [
+     "Every signature that relied on it is cleared."
+    ]
+   ]
+  ]
  }
 };

@@ -1,7 +1,7 @@
 // How each build is introduced on the site: one plain line, and the order it is listed in.
 export const groups = [
   { id: 'capital-projects', label: 'Capital projects', title: 'Capital projects', blurb: 'Eighteen connected tools, from the first signal to the running plant.', slugs: ['opportunity-map', 'generative-concepts', 'costline', 'digital-twin', 'generative-scheduler', 't-minus', 'pit', 'risk-analysis', 'precedent', 'outturn-forecast', 'forensic', 'hindsight', 'readiness-checker', 'cartograph', 'pulse', 'cockpit', 'portfolio-dashboard', 'approval-workflow-agents'] },
-  { id: 'work-and-documents', label: 'Work and documents', title: 'Work and documents', blurb: 'Stand-alone tools, each built because a problem at work needed one.', slugs: ['software-factory', 'forward-deployed', 'learning-toolkit', 'abacus', 'groundwork', 'yardstick', 'watchtower', 'blueprint', 'haus-nous', 'needle', 'first-draft', 'hyper-personalized-learning', 'career-os', 'bhoomi-setu'] },
+  { id: 'work-and-documents', label: 'Work and documents', title: 'Work and documents', blurb: 'Stand-alone tools, each built because a problem at work needed one.', slugs: ['software-factory', 'forward-deployed', 'learning-toolkit', 'packaging-compliance', 'abacus', 'groundwork', 'yardstick', 'watchtower', 'blueprint', 'haus-nous', 'needle', 'first-draft', 'hyper-personalized-learning', 'career-os', 'bhoomi-setu'] },
   { id: 'everyday-life', label: 'Everyday life', title: 'Everyday life', blurb: 'Built for the joy of it: cricket, routines, family, and finding the words.', slugs: ['hitman', 'maate', 'bolo-english', 'momentum-os'] },
 ];
 export const order = groups.flatMap((g) => g.slugs);
@@ -11,6 +11,7 @@ export const toolLine: Record<string, string> = {
   'software-factory': 'Say what you need. It asks ten questions, builds the tool, and proves that it works.',
   'forward-deployed': 'Ties a company’s systems and files together, so people can ask, and act with a name on every step.',
   'learning-toolkit': 'A hard idea, explained through the world you already know, with a source for every claim.',
+  'packaging-compliance': 'Takes a food pack from recipe to printer, and checks every word and number on the way.',
   'opportunity-map': 'Spots projects forming before they reach a tender, and tells you which can really be built on time.',
   'generative-concepts': 'Draws up and costs every concept a site could support, so the best one wins on evidence.',
   costline: 'Puts every cost of a project on one line you can trace back to its source.',

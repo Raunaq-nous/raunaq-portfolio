@@ -60,6 +60,21 @@ The first version of this idea is Ink, on its own page. This is the one that wri
     punchline: 'The same idea, in focus for you.',
   },
   {
+    id: 'packaging-compliance',
+    origin: 'independent',
+    name: 'Packaging Compliance Workbench',
+    status: 'LIVE',
+    type: 'TOOL',
+    tags: ['Next.js', 'Postgres', 'rules engine', 'PDF checks', 'FSSAI', 'approvals'],
+    calm: `A packet of biscuits carries dozens of facts: what is in it, what it weighs, who made it, what it may claim. One wrong line can mean reprinting the lot, or taking it off the shelf.
+
+This takes a food pack through nine steps, from the recipe to the printer. It checks the numbers against Indian food and weights rules, stops claims the recipe does not support, and fixes the approved words before anyone draws. Then it reads the finished artwork and marks what is wrong on the picture itself.
+
+Each product is drawn as its own carton. It starts as bare board and gets printed as the steps finish. Nobody can send it to print until every person who must sign has signed. The brands and products are made up, so you can try all seven roles.`,
+    nerd: '`rules engine with gated release for food packaging`. 67 rules as reviewable data, each with its clause: 43 run in code, 18 are for a person, 6 can use AI help. PDF text and letter heights are read from the artwork and compared with a hashed content master. Any change clears the sign-offs that relied on it. Next.js, Postgres and an append-only audit log. The live copy runs the same code and a real Postgres inside your browser.',
+    punchline: 'Nothing prints until it is right, and a person has said so.',
+  },
+  {
     id: 'financial-modelling',
     origin: 'independent',
     name: 'Abacus',
