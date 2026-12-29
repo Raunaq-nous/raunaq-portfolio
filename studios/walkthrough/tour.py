@@ -1,7 +1,7 @@
 """scripts/<slug>.txt -> script.json (for the voice) and plan.json (for the camera).
     first line   Name | opening words on screen | closing words on screen | #/start
     = Title      a new screen.   Plain line: spoken.   > act: happens while the line above it is spoken, spread evenly (or at @0.3)
-    acts         go #/hash . click X . point X . type X = words . slide X = 0..1 . drag X = Y . pick X = value (a dropdown) . zoom X = 1.6 . wide . scroll 400|top|end . key Enter . wait 1
+    acts         go #/hash . click X . point X . type X = words . slide X = 0..1 . drag X = Y . pick X = value (a dropdown) . file X = path inside the tool . zoom X = 1.6 . wide . scroll 400|top|end . key Enter . wait 1
     ~ word = say it like this.   X is the visible words of the thing (add " #2" for the second) or css:selector"""
 import json, re, sys
 from pathlib import Path
@@ -13,7 +13,7 @@ for x in L[1:]:
     elif x[0] == "~": a, b = x[1:].split("="); say[a.strip()] = b.strip()
     elif x[0] == ">":
         m = re.match(r"> ?(?:@([\d.]+) )?(\w+) ?(.*)", x); f, d, r = m.groups(); a = dict(do=d, line=len(sc[-1]["lines"]) - 1, frac=float(f) if f else None)
-        if d in ("type", "drag", "pick"): r, a["text"] = r.split(" = ", 1)
+        if d in ("type", "drag", "pick", "file"): r, a["text"] = r.split(" = ", 1)
         if d in ("slide", "zoom") and " = " in r: r, v = r.split(" = "); a["val"] = float(v)
         a["arg"] = r.strip(); sc[-1]["acts"].append(a)
     else: sc[-1]["lines"].append(x)
