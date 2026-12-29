@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { ArrowNE, GITHUB, LINKEDIN } from './links';
 import { ModeToggle } from './Mode';
 
-const items = [['/', 'Home'], ['/work/', 'Builds'], ['/strategy/', 'Strategy'], ['/beyond/', 'Beyond'], ['/thinking/', 'Curiosities']];
+const items = [['/', 'Home'], ['/work/', 'Builds'], ['/design/', 'Design'], ['/strategy/', 'Strategy'], ['/beyond/', 'Beyond'], ['/thinking/', 'Curiosities']];
 
 export default function Nav() {
   const path = usePathname() || '/';
