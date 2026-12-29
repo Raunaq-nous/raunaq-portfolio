@@ -1,4 +1,4 @@
-// The three star products. They sit at the top of the home page and the work page.
+// The two star products. They sit at the top of the home page and the work page.
 export interface Star { slug: string; name: string; line: string; art: string; tone: string; way?: [name: string, text: string][]; parts?: { id: string; name: string; line: string; art: string; href: string }[] }
 export const stars: Star[] = [
   {
@@ -11,8 +11,5 @@ export const stars: Star[] = [
       { id: 'knowledge', name: 'Enterprise knowledge system', line: 'Everything a company knows, in one place that answers.', art: 'star-knowledge', href: '/tools/forward-deployed/index.html#assistant' },
       { id: 'command', name: 'Command centre', line: 'Everything that is happening, on one desk, with the next move.', art: 'star-command', href: '/tools/forward-deployed/index.html#cockpit' },
     ],
-  },
-  {
-    slug: 'learning-toolkit', name: 'Hyperpersonalized Learning', line: 'A hard idea, brought into focus through the world you already know.', art: 'star-learn', tone: 'red',
   },
 ];

@@ -5,7 +5,7 @@ import { asset } from '@/lib/asset';
 import { studios } from '@/data/studios';
 
 // Every tool, by name, on one moving row. The order mixes colours so neighbours never look alike.
-const order = ['software-factory', 'forward-deployed', 'learning-toolkit', 'packaging-compliance', 'generative-scheduler', 'abacus', 'approval-workflow-agents', 'costline', 'hitman', 'readiness-checker', 'pit', 'needle', 'digital-twin', 'portfolio-dashboard', 'bhoomi-setu', 'watchtower', 'yardstick', 'momentum-os', 'maate', 'career-os', 'forensic', 'bolo-english', 'pulse', 'blueprint', 'groundwork', 'outturn-forecast', 'precedent', 'risk-analysis', 't-minus', 'first-draft', 'cartograph', 'hindsight', 'hyper-personalized-learning', 'generative-concepts', 'opportunity-map', 'cockpit', 'haus-nous'];
+const order = ['software-factory', 'forward-deployed', 'generative-scheduler', 'abacus', 'approval-workflow-agents', 'costline', 'hitman', 'readiness-checker', 'pit', 'needle', 'packaging-compliance', 'digital-twin', 'portfolio-dashboard', 'bhoomi-setu', 'watchtower', 'yardstick', 'momentum-os', 'maate', 'career-os', 'forensic', 'learning-toolkit', 'bolo-english', 'pulse', 'blueprint', 'groundwork', 'outturn-forecast', 'precedent', 'risk-analysis', 't-minus', 'first-draft', 'cartograph', 'hindsight', 'hyper-personalized-learning', 'generative-concepts', 'opportunity-map', 'cockpit', 'haus-nous'];
 const W = 400, GAP = 34, STEP = W + GAP, SPAN = order.length * STEP;
 const FAST = 0.13, SLOW = 0.022; // px a millisecond, at 1440: drifting, and while somebody is looking
 
@@ -60,7 +60,7 @@ export default function HeroReel() {
           </Link>
         ))}
       </div>
-      <div className="reelfoot"><p>36 AI tools I designed and built</p><button type="button" onClick={() => setPaused(!paused)}>{paused ? 'Play' : 'Pause'}</button></div>
+      <div className="reelfoot"><p>{order.length} AI tools I designed and built</p><button type="button" onClick={() => setPaused(!paused)}>{paused ? 'Play' : 'Pause'}</button></div>
     </div>
   );
 }

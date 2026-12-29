@@ -18,7 +18,7 @@ export default function Work() {
         <nav className="btns" aria-label="Groups" data-only="calm">{groups.map((g) => <a key={g.id} className="btn" href={`#${g.id}`}>{g.label}, {g.slugs.length}</a>)}<a className="btn" href="#live">Live apps</a></nav>
         <nav className="btns" aria-label="AI technology" data-only="nerd">{tech.map(({ b, slugs }) => <a key={b.id} className="btn" href={`#ai-${b.id}`}>{b.label}, {slugs.length}</a>)}<a className="btn" href="#live">Live apps</a></nav>
       </Top>
-      <section id="stars" style={{ paddingBottom: 'var(--section)' }}><div className="head"><div><h2 className="title">Star products</h2><p className="muted" style={{ marginTop: 10 }}>The three that everything else led to. Open any of them and try it.</p></div></div><Stars /></section>
+      <section id="stars" style={{ paddingBottom: 'var(--section)' }}><div className="head"><div><h2 className="title">Star products</h2><p className="muted" style={{ marginTop: 10 }}>The two that everything else led to. Open either one and try it.</p></div></div><Stars /></section>
       <div style={{ paddingBottom: 'var(--section)' }}><LiveApps /></div>
       <div data-only="nerd">
         <div className="head"><div><h2 className="title">By AI technology</h2><p className="muted" style={{ marginTop: 10 }}>All 37 builds, grouped by the kind of AI each one mostly uses.</p></div></div>
