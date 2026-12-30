@@ -19,7 +19,7 @@ interface Booklet {
   path: { title: string; intro: string; phases?: { name: string; from: number; to: number; what: string }[]; steps: { title: string; what: string; how: string[]; success: string[]; read: string[] }[] };
   terms: { term: string; short: string; plain: string; tech: string; example: string; group: string }[];
 }
-export const bookletIds = ['software-factory', 'forward-deployed', 'teaching-one-person'];
+export const bookletIds = ['software-factory', 'forward-deployed', 'teaching-one-person', 'skills-book'];
 export const extras = ['words', 'practice', 'path'] as const;
 export const grades = { A: 'First-hand', B: 'Second-hand', C: 'Weak' };
 const cache = new Map<string, Booklet>();
