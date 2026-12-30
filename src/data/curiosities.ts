@@ -158,6 +158,25 @@ The booklet reads the trials both ways: AI tutors that worked, one large study w
     plate: 'radar',
   },
   {
+    id: 'skills-book',
+    title: 'The Open Skills Book',
+    role: 'CURATOR + BUILDER',
+    year: '2026',
+    status: 'ACTIVE',
+    calm: `Good workflows vanish inside chat windows. Agent skills solve that simply: one folder, one plain-text SKILL.md playbook, and optional scripts that load only when a job calls for them.
+
+The ecosystem has grown fast across engineering, design, research, science, product and automation — but most directories either dump hundreds of unvetted links or hide them behind email gates.
+
+This booklet collects forty verified open GitHub skill repositories — with live star counts, licenses and plain checks for reading a skill before you install it — alongside the sixty-three consulting playbooks inside Haus Nous.`,
+    nerd: `Forty verified public GitHub repositories checked live on 30 December 2026 across seven shelves: engineering and harnesses, design and motion, research and science, product and vertical domains, browser automation and community catalogs, plus the 63-skill Haus-Nous library (9 method, 12 industry lenses, 40 solution plays, 2 deliverables).
+
+Every external entry links straight to its source repository with SPDX license status and a safety-audit checklist: progressive disclosure, narrow trigger descriptions, script inspection, and commit pinning.`,
+    tags: ['AI', 'agent skills', 'SKILL.md', 'open source', 'workflows', 'research notebook'],
+    thesis: 'One folder, one plain-text playbook, loaded only when the job calls for it.',
+    builds: ['haus-nous'],
+    plate: 'layers',
+  },
+  {
     id: 'hyper-personal-compute',
     title: 'Hyper-Personalized Compute and Digital Ecosystems',
     role: 'THINKING ABOUT',

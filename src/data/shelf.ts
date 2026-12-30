@@ -13,6 +13,7 @@ const look: Record<string, [short: string, spine: string, ink: string, edge: str
   'software-factory': ['The software factory', '#0a4bd8', '#ffffff', '#dfe8fb', 92, 0.97],
   'forward-deployed': ['Forward deployed', '#f0761c', '#1d1206', '#fbe6d2', 102, 0.93],
   'teaching-one-person': ['Teaching one person', '#cf2c1c', '#fff4e6', '#faeedb', 74, 0.98],
+  'skills-book': ['The open skills book', '#0b6e58', '#f5f2e8', '#d9ebe5', 94, 0.99],
   'hyper-personal-compute': ['Compute for one person', '#f5c400', '#14120a', '#fdf1bf', 58, 0.96],
   'build-log': ['What fourteen builds taught me', '#ee4d1c', '#fff4ec', '#dbe6ec', 84, 1],
   models: ['Mental models', '#17174a', '#c6bbff', '#e7e2fb', 72, 0.92],
@@ -24,7 +25,7 @@ const vol = (id: string, href: string, title: string, line: string, kind: string
 const idea = (id: string) => { const c = curiosities.find((x) => x.id === id)!, n = notes[id]; return vol(id, `/thinking/${id}/`, sentence(c.title), n.hook, n.notebook ? 'Idea, with a research notebook inside' : 'Idea'); };
 export const shelf: Volume[] = [
   idea('agentic-ai-industries'), idea('ai-sports'), idea('career-os'), idea('ai-strategy-platform'),
-  idea('software-factory'), idea('forward-deployed'), idea('teaching-one-person'), idea('hyper-personal-compute'),
+  idea('software-factory'), idea('forward-deployed'), idea('teaching-one-person'), idea('skills-book'), idea('hyper-personal-compute'),
   vol('build-log', '/thinking/build-log/', 'What fourteen builds taught me', 'What kept breaking, and what kept saving me.', 'Build log'),
   vol('models', '/thinking/models/', 'Mental models', `${modelFamilies.reduce((a, f) => a + f.models.length, 0)} ideas I keep within reach, one line each.`, 'Reference'),
   vol('method', '/thinking/method/', 'The shared method', 'How the blueprints work, and the vocabulary behind them.', 'Reference'),

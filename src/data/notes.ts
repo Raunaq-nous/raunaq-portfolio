@@ -60,6 +60,13 @@ export const notes: Record<string, Note> = {
     doing: 'Studying how people learn from examples they already know. The aim is to teach any idea through one person’s own world, with hints before answers and a question again a week later. The booklet holds the research, including the studies that argue against it.',
     built: ['learning-toolkit', 'hyper-personalized-learning'], questions: ['Does a familiar example help people remember, or only help them start?'], notebook: 'teaching-one-person',
   },
+  'skills-book': {
+    since: '2026', kind: 'Curator, builder',
+    hook: 'One folder, one plain-text playbook, loaded only when the job calls for it.',
+    see: 'Good agent workflows disappear inside chat threads. When people share them openly, they are often buried in huge unvetted directories or locked behind forms.',
+    doing: 'Collating forty verified open GitHub skill repositories — with live star counts, licenses and a safety-audit checklist — alongside the 63 first-party SKILL.md playbooks inside Haus Nous.',
+    built: ['haus-nous'], questions: ['How small can an active skill shelf stay before routing loses accuracy?'], notebook: 'skills-book',
+  },
   'hyper-personal-compute': {
     sig: 'compute', since: '2026', kind: 'Thinking about',
     hook: 'Most technology is designed for an average user who doesn’t exist.',
@@ -70,8 +77,8 @@ export const notes: Record<string, Note> = {
 };
 /** Curiosity titles in sentence case, to match every other heading. */
 export const sentence = (t: string) => t.replace(/ (Large|Capital|Heavy|Industries|That|Actually|Understands|Sport|Should|Not|Be|Measured|In|Years|Compute|Digital|Ecosystems|Strategy|Consulting|Platform)\b/g, (m) => m.toLowerCase());
-export const notebookTitle: Record<string, string> = { 'before-the-tender': 'Before the Tender', 'career-os': 'Experience Should Not Be Measured in Years', 'ai-sport': 'AI That Actually Understands Sport', 'software-factory': 'The Software Factory', 'forward-deployed': 'Forward Deployed', 'teaching-one-person': 'Teaching One Person' };
-export const notebookHome: Record<string, string> = { 'before-the-tender': 'agentic-ai-industries', 'career-os': 'career-os', 'ai-sport': 'ai-sports', 'software-factory': 'software-factory', 'forward-deployed': 'forward-deployed', 'teaching-one-person': 'teaching-one-person' };
+export const notebookTitle: Record<string, string> = { 'before-the-tender': 'Before the Tender', 'career-os': 'Experience Should Not Be Measured in Years', 'ai-sport': 'AI That Actually Understands Sport', 'software-factory': 'The Software Factory', 'forward-deployed': 'Forward Deployed', 'teaching-one-person': 'Teaching One Person', 'skills-book': 'The Open Skills Book' };
+export const notebookHome: Record<string, string> = { 'before-the-tender': 'agentic-ai-industries', 'career-os': 'career-os', 'ai-sport': 'ai-sports', 'software-factory': 'software-factory', 'forward-deployed': 'forward-deployed', 'teaching-one-person': 'teaching-one-person', 'skills-book': 'skills-book' };
 export const threadBuild: Record<string, string> = { 'multi-agent-finance': 'abacus', 'document-intelligence': 'needle', 'portfolio-intelligence': 'watchtower', 'career-simulation': 'career-os' };
 /** Strategy cards on the home page: one engagement, phrased as the question it answered. */
 export const asks = [
