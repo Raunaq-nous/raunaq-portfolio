@@ -20,6 +20,8 @@ import Walkthrough, { type Walk } from '@/components/Walkthrough';
 import walks from '@/data/walkthroughs.json';
 import Architecture from '@/components/Architecture';
 import { architectures } from '@/data/architectures';
+import FactoryDemoSlide from '@/components/FactoryDemoSlide';
+import { FACTORY_DEMO_SLUGS } from '@/data/factoryDemo';
 import { BLUEPRINT_OF } from '@/lib/blueprints';
 import { logOf, shotsOf, stackOf, studioShots, tourOf } from '@/lib/tours';
 
@@ -78,6 +80,7 @@ export default async function Tool({ params }: { params: Promise<{ slug: string 
         <p className="lede">{studio?.line ?? toolLine[slug]}</p>
         <div className="btns">
           {studio && <a className="btn primary" href={asset(`/tools/${slug}/index.html`)}>{studio.ask}</a>}
+          {FACTORY_DEMO_SLUGS.has(slug) && <Btn href="#factory-demo">Demo slide &amp; video</Btn>}
           {walk && <Btn href="#walkthrough">Watch the walkthrough</Btn>}
           {live && <Btn href={live} primary={!studio}>Open the live app</Btn>}
           {t?.demo && !studio && <Btn href="#demo" primary={!live}>Watch the demo</Btn>}
@@ -90,6 +93,8 @@ export default async function Tool({ params }: { params: Promise<{ slug: string 
 
       {studio ? <Film slug={slug} name={studio.name} /> : <div className="toolhero"><Signature slug={slug} /></div>}
       <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+
+      {FACTORY_DEMO_SLUGS.has(slug) && <FactoryDemoSlide />}
 
       <section className="section split">
         <h2 className="title">{t?.problem ? 'The problem' : 'What it is'}</h2>
